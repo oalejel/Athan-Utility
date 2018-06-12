@@ -8,3 +8,11 @@
 
 
 "Cancel" = "Cancel";
+
+// single letter for fajr, shurooq, etc
+"F_letter" = "F";
+"S_letter" = "S";
+"T_letter" = "T";
+"A_letter" = "A";
+"M_letter" = "M";
+"I_letter" = "I";

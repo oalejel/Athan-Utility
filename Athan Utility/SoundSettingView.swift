@@ -18,18 +18,19 @@ struct SoundSettingView: View {
     @Binding var activeSection: SettingsSectionType
     
     var body: some View {
-        VStack {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Notification sound")
+                .font(.largeTitle)
+                .bold()
+                .foregroundColor(.white)
+                .onAppear {
+                    viewSelectedSound = tempNotificationSettings.selectedSound
+                }
+                .padding([.leading, .trailing, .top])
+
             ScrollView(showsIndicators: true) {
                 VStack(alignment: .leading, spacing: nil) {
                     
-                    Text("Notification sound")
-                        .font(.largeTitle)
-                        .bold()
-                        .foregroundColor(.white)
-                        .padding(.bottom)
-                        .onAppear {
-                            viewSelectedSound = tempNotificationSettings.selectedSound
-                        }
                     ForEach(0..<NotificationSettings.Sounds.allCases.count) { sIndex in
                         ZStack {
                             Button(action: {

@@ -283,7 +283,7 @@
 "feature_calendar_subtitle" = "شهر كامل قابل للتصدير";
 "feature_calendar_detail" = "شاهد مواقيت صلاة الشهر كاملاً في تقويم، وصدّرها إلى CSV لفتحها في Numbers أو Excel.";
 // MARK: - Fajr Alarm (AlarmKit, iOS 26+)
-"Fajr Alarm" = "منبّه الفجر";
+"Fajr Alarm" = "منبّهات الصلاة";
 "fajr.alarm.description" = "يُنشئ منبّهات حقيقية في نظام iOS تتزامن تلقائيًا مع الصلوات التي تختارها طوال السنة. يتطلّب iOS 26.";
 "fajr.alarm.entry.description" = "اجعل منبّهات الآيفون تتتبّع أوقات صلاتك يوميًا بشكل تلقائي.";
 "fajr.alarm.offset.description" = "اضبط كل منبّه قبل صلاته أو بعدها — أخّر منبّه الفجر ليوقظك قرب الشروق، أو قدّمه لقيام الليل أو السحور.";

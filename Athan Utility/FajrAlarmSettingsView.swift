@@ -128,12 +128,8 @@ struct FajrAlarmSettingsView: View {
         }
     }
 
-    // Prayers offered as rows. Sunrise only appears for someone who set it
-    // up in an earlier version, so they can see it and turn it off.
     private var prayerRows: [FajrAlarmTarget] {
-        alarms.contains { $0.target == .sunrise }
-            ? [.fajr, .sunrise, .dhuhr, .asr, .maghrib, .isha]
-            : FajrAlarmTarget.selectable
+        FajrAlarmTarget.selectable
     }
 
     private var prayersSection: some View {

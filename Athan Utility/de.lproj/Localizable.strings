@@ -300,7 +300,7 @@
 "zoom_out" = "Verkleinern";
 "zoom_reset" = "Tatsächliche Größe";
 
-"Fajr Alarm" = "Fajr-Alarm";
+"Fajr Alarm" = "Gebetswecker";
 "fajr.alarm.description" = "Plane echte iOS-Wecker, die sich das ganze Jahr über automatisch an die gewählten Gebete anpassen. Erfordert iOS 26.";
 "fajr.alarm.entry.description" = "Hält iOS-Wecker automatisch an deine täglichen Gebetszeiten gekoppelt.";
 "fajr.alarm.offset.description" = "Stelle jeden Wecker vor oder nach seinem Gebet – Fajr später, um nahe dem Sonnenaufgang aufzuwachen, oder früher für Tahajjud oder Suhoor.";

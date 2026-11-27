@@ -297,7 +297,7 @@
 "zoom_out" = "Perkecil";
 "zoom_reset" = "Ukuran Sebenarnya";
 
-"Fajr Alarm" = "Alarm Subuh";
+"Fajr Alarm" = "Alarm Salat";
 "fajr.alarm.description" = "Jadwalkan alarm iOS sungguhan yang selalu sinkron dengan salat pilihan Anda seiring perubahan waktu sepanjang tahun. Memerlukan iOS 26.";
 "fajr.alarm.entry.description" = "Otomatis menjaga alarm iOS tetap terikat pada waktu salat Anda.";
 "fajr.alarm.offset.description" = "Atur setiap alarm sebelum atau sesudah salatnya — mundurkan alarm Subuh untuk bangun menjelang matahari terbit, atau majukan untuk tahajud atau sahur.";

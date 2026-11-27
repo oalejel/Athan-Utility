@@ -275,7 +275,7 @@
 "feature_calendar_subtitle" = "Un mes completo, exportable";
 "feature_calendar_detail" = "Consulta las horarios de oración de todo el mes en un calendario y expórtalas a CSV para abrirlas en Numbers o Excel.";
 // MARK: - Fajr Alarm (AlarmKit, iOS 26+)
-"Fajr Alarm" = "Alarma de Fajr";
+"Fajr Alarm" = "Alarmas de oración";
 "fajr.alarm.description" = "Programa alarmas reales de iOS que se sincronizan con las oraciones que elijas a medida que cambian los horarios durante el año. Requiere iOS 26.";
 "fajr.alarm.entry.description" = "Mantén automáticamente alarmas de iOS vinculadas a tus horarios de oración.";
 "fajr.alarm.offset.description" = "Ajusta cada alarma antes o después de su oración: retrasa Fajr para despertar cerca del amanecer, o adelántala para el tahajjud o el suhoor.";

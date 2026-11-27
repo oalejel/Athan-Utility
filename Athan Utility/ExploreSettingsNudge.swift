@@ -31,8 +31,9 @@ enum ExploreSettingsNudge {
         // Kill any nudge already sitting in the pending queue from before this fix —
         // its content was captured at schedule time with the old placeholder strings
         // baked in, so simply updating the app does not correct one already scheduled.
-        // Safe to call even when nothing is pending.
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [notificationIdentifier])
+        // Safe to call even when nothing is pending. Off the main thread: this
+        // waits on the notification daemon, and launch must not block on it.
+        removePendingNudge()
 
         guard let currentVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String else { return }
         let lastSeenVersion = store?.string(forKey: lastSeenVersionKey)
@@ -65,6 +66,12 @@ enum ExploreSettingsNudge {
     /// Call whenever the user explores any Settings feature — cancels the pending nudge
     /// since the condition it exists to address no longer applies.
     static func cancel() {
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [notificationIdentifier])
+        removePendingNudge()
+    }
+
+    private static func removePendingNudge() {
+        DispatchQueue.global(qos: .utility).async {
+            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [notificationIdentifier])
+        }
     }
 }

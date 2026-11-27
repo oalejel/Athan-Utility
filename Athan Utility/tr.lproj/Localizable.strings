@@ -185,7 +185,7 @@
 
 "Search City" = "Şehir ara";
 // MARK: - İmsak Alarmı (AlarmKit, iOS 26+)
-"Fajr Alarm" = "İmsak Alarmı";
+"Fajr Alarm" = "Namaz Alarmları";
 "fajr.alarm.description" = "Seçtiğiniz namaz vakitleriyle yıl boyunca otomatik olarak senkronize kalan gerçek iOS alarmları kurun. iOS 26 gerektirir.";
 "fajr.alarm.entry.description" = "iOS alarmlarını otomatik olarak günlük namaz vakitlerinize bağlı tutun.";
 "fajr.alarm.offset.description" = "Her alarmı namazından önce veya sonra ayarlayın — güneşin doğuşuna yakın uyanmak için sabah alarmını geciktirin ya da teheccüd veya sahur için öne alın.";

@@ -186,7 +186,7 @@
 
 "Search City" = "Rechercher une ville";
 // MARK: - Fajr Alarm (AlarmKit, iOS 26+)
-"Fajr Alarm" = "Alarme Fejr";
+"Fajr Alarm" = "Alarmes de prière";
 "fajr.alarm.description" = "Programmez de vraies alarmes iOS qui restent synchronisées avec les prières choisies au fil de l’année. Nécessite iOS 26.";
 "fajr.alarm.entry.description" = "Gardez automatiquement des alarmes iOS calées sur vos heures de prière.";
 "fajr.alarm.offset.description" = "Réglez chaque alarme avant ou après sa prière : plus tard pour Fajr afin de vous réveiller vers le lever du soleil, ou plus tôt pour le tahajjud ou le suhoor.";

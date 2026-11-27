@@ -19,10 +19,9 @@ enum FajrAlarmTarget: Int, Codable, CaseIterable {
     case maghrib = 4
     case isha = 5
 
-    // What the settings screen offers. Sunrise is left out: an alarm around
-    // sunrise is Fajr with a later offset. It stays a valid case so an alarm
-    // saved by an older version keeps firing until the user turns it off.
-    static let selectable: [FajrAlarmTarget] = [.fajr, .dhuhr, .asr, .maghrib, .isha]
+    // What the settings screen offers. Sunrise is its own anchor rather than
+    // Fajr plus an offset, because the gap between the two shifts through the year.
+    static let selectable: [FajrAlarmTarget] = [.fajr, .sunrise, .dhuhr, .asr, .maghrib, .isha]
 
     // Equivalent Prayer for reusing existing localized + user-custom names.
     var prayer: Prayer {

@@ -160,7 +160,7 @@ class Strings {
     static var fajrAlarmOpenSettings = NSLocalizedString("Open Settings", comment: "Button to open the system Settings app")
     // Format string for the alarm presentation title, e.g. "Fajr Alarm" / "منبّه الفجر".
     // %@ is the localized (or user-custom) prayer name.
-    static var fajrAlarmTitleFormat = NSLocalizedString("fajr.alarm.title.format", comment: "%@ is replaced with the prayer name (Fajr or Sunrise)")
+    static var fajrAlarmTitleFormat = NSLocalizedString("fajr.alarm.title.format", comment: "%@ is replaced with the prayer name, e.g. Fajr or Sunrise")
     // Format strings. Format specifiers must be preserved in translations.
     static var fajrAlarmOffsetZero = NSLocalizedString("fajr.alarm.offset.zero", comment: "At %@ time — exact offset of zero")
     static var fajrAlarmOffsetAfter = NSLocalizedString("fajr.alarm.offset.after", comment: "%1$d min after %2$@")

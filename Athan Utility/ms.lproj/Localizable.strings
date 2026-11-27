@@ -298,7 +298,7 @@
 "mac_section_settings" = "Tetapan";
 "appearance_section" = "Penampilan";
 
-"Fajr Alarm" = "Penggera Subuh";
+"Fajr Alarm" = "Penggera Solat";
 "fajr.alarm.description" = "Jadualkan penggera iOS sebenar yang sentiasa selari dengan solat pilihan anda apabila waktu berubah sepanjang tahun. Memerlukan iOS 26.";
 "fajr.alarm.entry.description" = "Pastikan penggera iOS sentiasa terikat dengan waktu solat anda secara automatik.";
 "fajr.alarm.offset.description" = "Tetapkan setiap penggera sebelum atau selepas solatnya — lewatkan penggera Subuh untuk bangun hampir waktu syuruk, atau awalkan untuk tahajud atau sahur.";

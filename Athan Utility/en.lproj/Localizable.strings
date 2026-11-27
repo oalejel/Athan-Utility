@@ -192,7 +192,7 @@
 // "What's New" listed feature titles and subtitles
 
 // MARK: - Fajr Alarm (AlarmKit, iOS 26+)
-"Fajr Alarm" = "Fajr Alarm";
+"Fajr Alarm" = "Prayer Alarms";
 "fajr.alarm.description" = "Schedule real iOS alarms that stay in sync with your chosen prayers as times shift throughout the year. Requires iOS 26.";
 "fajr.alarm.entry.description" = "Automatically keep iOS alarms locked to your prayer times.";
 "fajr.alarm.offset.description" = "Set each alarm before or after its prayer — set Fajr later to wake near sunrise, or earlier for tahajjud or suhoor.";

@@ -8,7 +8,7 @@ You are translating UI strings for **Athan Utility**, an iOS/watchOS/macOS Musli
 - Keep every format specifier (`%@`, `%d`, `%1$@`, `%%`) — same count, same order where the language allows reordering use positional `%1$@`/`%2$@`.
 - Never use a raw `"` inside a value. Use the language's typographic quotes (« », „ “, “ ”, ‹ ›) or drop them.
 - Keep `\n` escapes as-is.
-- APPEND your translated lines to `Athan Utility/<lang>.lproj/Localizable.strings` in the repo at `/Users/omaralejel/Athan-Utility-Working`. Do not touch existing lines. Do not add keys not in your todo file.
+- APPEND your translated lines to `Athan Utility/<lang>.lproj/Localizable.strings` in the repo. Do not touch existing lines. Do not add keys not in your todo file.
 - When done run `plutil -lint "Athan Utility/<lang>.lproj/Localizable.strings"` — it MUST print OK. Fix and re-lint if not.
 - Also verify: no key you appended already exists elsewhere in the file (`grep -c '"key"'` should be 1). Duplicates are a bug.
 

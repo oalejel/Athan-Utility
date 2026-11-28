@@ -19,21 +19,31 @@ struct OptionalScrollView<Content: View>: View {
             ScrollView(.vertical) {
                 content
             }
+        } else if #available(iOS 16.0, *) {
+            // Scroll only when the content doesn't fit the space the window actually
+            // gives it. Window size, not screen size: on iPhone Duo the window moves
+            // between two displays, and in iPad split view it's a fraction of the screen.
+            ViewThatFits(in: .vertical) {
+                content
+                ScrollView(.vertical) {
+                    content
+                }
+            }
         } else {
             content
         }
     }
-    
+
     private func shouldUseScrollView() -> Bool {
-        let screenHeight = UIScreen.main.bounds.height
         let isAccessibilitySize = sizeCategory.isAccessibilityCategory
         let smallFonts: Set<ContentSizeCategory> = Set([.small, .extraSmall, .medium])
         let isLargeFont = !smallFonts.contains(sizeCategory)
 
         let iPhone14ProHeight: CGFloat = 800
 
-        // Check if screen size is smaller than iPhone 14 Pro's dimensions
-        if screenHeight < iPhone14ProHeight {
+        // iOS 15 has no ViewThatFits, so fall back to checking the screen height
+        // against an iPhone 14 Pro's.
+        if #unavailable(iOS 16.0), UIScreen.main.bounds.height < iPhone14ProHeight {
             return true
         }
 

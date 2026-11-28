@@ -10,6 +10,7 @@ import SwiftUI
 import Adhan
 import Combine
 import StoreKit
+import MessageUI
 
 // Top-level section state enum
 enum PresentedSectionType {
@@ -67,6 +68,9 @@ struct MainSwiftUI: View {
     // Two-column (moon beside the times) only on iPad regular width. Mac keeps the
     // single-column iPhone layout, centered with growing spacers, per design.
     private var useTwoColumn: Bool { _horizontalSizeClass == .regular && !isMac }
+    /// The two-pane layout on iPhone hardware, which today means the opened iPhone Duo.
+    /// Duo-only additions (prayer log, feedback button) key off this, not iPad.
+    private var isDuoOpen: Bool { useTwoColumn && UIDevice.current.userInterfaceIdiom == .phone }
     // MARK: - Combine Properties
     // necessary to allow ARC to throw out unused values
     var dragCancellable: AnyCancellable?
@@ -89,10 +93,17 @@ struct MainSwiftUI: View {
     @State var settingsToggled = false
     @State var locationSettingsToggled = false
     @State var showCalendar = false
+    @State private var showFeedbackMail = false
+    @State private var showMailUnavailable = false
+    @State private var feedbackMailResult: Result<MFMailComposeResult, Error>? = nil
+    @State private var feedbackPromptVisible = false
+    /// The Duo feedback prompt shows once, on the first launch with the device open.
+    @AppStorage("duoFeedbackPromptShown") private var duoFeedbackPromptShown = false
     @State var showDiscovery = false
     @State var discoverySeen = FeatureDiscovery.hasSeen
     // section that the Settings view should open to (e.g. deep-linked from the auto-method pill)
     @State var settingsInitialSection: SettingsSectionType = .General
+    @State var settingsScrollTarget: SettingsScrollTarget?
     // ensures the launch-time method suggestion is only evaluated once per app session
     @State private var didEvaluateStartupSuggestion = false
     
@@ -318,7 +329,7 @@ struct MainSwiftUI: View {
                     GradientView(currentPrayer: $dayProgressState.nonOptionalPreviewPrayer, appearance: $manager.appearance)
                         .equatable()
                         .ignoresSafeArea()
-                    SettingsView(parentSession: $currentView, initialSection: settingsInitialSection)
+                    SettingsView(parentSession: $currentView, initialSection: settingsInitialSection, scrollTarget: settingsScrollTarget)
                 }
             }
         case .discover:
@@ -439,6 +450,569 @@ struct MainSwiftUI: View {
         }
     }
 
+    // MARK: - iOS main screen pieces
+    // Shared by the single-column (compact width) and two-pane (regular width) layouts,
+    // so each piece exists once whichever layout the window is in.
+
+    private func moon(size: CGFloat, offsetY: CGFloat) -> some View {
+        HStack(alignment: .center, spacing: 0) {
+            Spacer()
+            MoonView3D()
+                .frame(width: size, height: size, alignment: .center)
+                .offset(y: offsetY)
+                .shadow(radius: 3)
+                .flipsForRightToLeftLayoutDirection(false)
+            Spacer()
+        }
+    }
+
+    /// Prayer symbol and name on the left, Qibla pointer and time left on the right.
+    private func prayerHeader(qiblaSize: CGFloat) -> some View {
+                                            HStack(alignment: .lastTextBaseline) {
+                                                VStack(alignment: .leading) {
+                                                    PrayerSymbol(prayerType: dayProgressState.nonOptionalPreviewPrayer)
+                                                        .foregroundColor(.white)
+                                                        .font(Font.system(.title).weight(.medium))
+
+                                                    Text(dayProgressState.nonOptionalPreviewPrayer.localizedOrCustomString())
+                                                        .font(.largeTitle)
+                                                        .bold()
+                                                        .foregroundColor(.white)
+                                                        .id("title" + dayProgressState.nonOptionalPreviewPrayer.stringValue())
+                                                }
+                                                .animation(.linear, value: dayProgressState.nonOptionalPreviewPrayer)
+
+                                                Spacer() // space title | qibla
+
+                                                VStack(alignment: .trailing, spacing: 0) {
+                                                    QiblaPointerView(angle: $manager.currentHeading,
+                                                                     qiblaAngle: $manager.qiblaHeading)
+                                                        .frame(width: qiblaSize, height: qiblaSize, alignment: .center)
+                                                        .offset(x: qiblaSize * 0.15, y: 0) // offset to let pointer go out
+
+                                                    // for now, time remaining will only show seconds on ios >=14
+                                                    if #available(iOS 14.0, *) {
+                                                        // for now, only allow english to use "x minutes left". others will just have time stated
+                                                        TimeLeftView(id: $relativeDateId)
+                                                            .opacity(dayProgressState.isDragging ? 0.2 : 1)
+                                                            .onReceive(secondsTimer) { _ in
+                                                                relativeDateId += 1
+                                                            }
+                                                    } else {
+                                                        // Fallback on earlier versions
+                                                        Text("\(relativeTimeStr)")
+                                                            .fontWeight(.bold)
+                                                            .autocapitalization(.none)
+                                                            .foregroundColor(Color(.lightText))
+                                                            .multilineTextAlignment(.trailing)
+                                                            .minimumScaleFactor(0.01)
+                                                            .fixedSize(horizontal: false, vertical: true)
+                                                            .lineLimit(1)
+                                                            .opacity(dayProgressState.isDragging ? 0.2 : 1)
+                                                            .onReceive(secondsTimer) { _ in
+        //                                                        print("fire second timer")
+                                                                relativeTimeStr = relativeTime()
+                                                            }
+                                                    }
+                                                }
+                                            }
+    }
+
+    /// The current prayer's progress. Also owns the minute timers that keep it current,
+    /// so it must appear exactly once in either layout.
+    private var currentPrayerProgressBar: some View {
+        ProgressBar(progress: CGFloat(dayProgressState.previewPrayerProgress), lineWidth: 10,
+                    outlineColor: .init(white: 1, opacity: 0.2), colors: [.white, .white])
+            .onAppear(perform: { // wake update timers that will update progress
+                dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
+                nextRoundMinuteTimer = {
+                    // this gets called again when the view appears -- have it invalidated on appear
+                    let comps = Calendar.current.dateComponents([.second], from: Date())
+                    let secondsTilNextMinute = 60 - comps.second!
+                    return Timer.scheduledTimer(withTimeInterval: TimeInterval(secondsTilNextMinute),
+                                                repeats: false) { _ in
+                        dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
+                        minuteTimer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true, block: { _ in
+                            dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
+                        })
+                    }
+                }()
+
+                if !IntroSetupFlags.hasCompletedCalculationSetup {
+                    withAnimation {
+                        currentView = .IntroSettings
+                    }
+                }
+            })
+            .onDisappear {
+                minuteTimer?.invalidate()
+                nextRoundMinuteTimer?.invalidate()
+                minuteTimer?.invalidate()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+                minuteTimer?.invalidate()
+                nextRoundMinuteTimer?.invalidate()
+                minuteTimer?.invalidate()
+                print("moving to background!")
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
+                print("Moving back to the foreground!")
+
+                // if user has entered the app from a blank state exactly 5 times, ask them if they are willing to review the app
+                let checkCount = UserDefaults.standard.integer(forKey: "rating-req-ct")
+                if checkCount == 3 {
+                    Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { t in
+                        SKStoreReviewController.requestReview()
+                    }
+                    UserDefaults.standard.setValue(checkCount + 1, forKey: "rating-req-ct")
+                } else if checkCount < 3 {
+                    UserDefaults.standard.setValue(checkCount + 1, forKey: "rating-req-ct")
+                }
+
+
+                dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
+                nextRoundMinuteTimer = {
+                    // this gets called again when the view appears -- have it invalidated on appear
+                    let comps = Calendar.current.dateComponents([.second], from: Date())
+                    let secondsTilNextMinute = 60 - comps.second!
+                    return Timer.scheduledTimer(withTimeInterval: TimeInterval(secondsTilNextMinute),
+                                                repeats: false) { _ in
+                        dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
+                        minuteTimer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true, block: { _ in
+                            dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
+                        })
+                    }
+                }()
+            }
+    }
+
+    private func prayerTimeFormatter() -> DateFormatter {
+        let df = DateFormatter()
+        df.timeStyle = .short
+        if Locale.preferredLanguages.first?.hasPrefix("ar") ?? false {
+            df.locale = Locale(identifier: "ar_SY")
+        }
+        df.timeZone = LocationSettings.shared.timeZone
+        return df
+    }
+
+    private func timesList(cellFont: Font) -> some View {
+        let timeFormatter = prayerTimeFormatter()
+        return ZStack {
+            Rectangle()
+                .foregroundColor(.init(.sRGB, white: 1, opacity: 0.000001)) // to allow gestures from middle of box
+                // Tapping anywhere in the times box reveals the day
+                // arrows beside the Hijri date; tapping again puts
+                // it back on today.
+                .onTapGesture { dayBrowse.toggle() }
+
+            VStack(alignment: .leading, spacing: 0) { // bottom of prayer names
+                ForEach(0..<6) { pIndex in
+                    let p = Prayer(index: pIndex)
+                    let highlight: PrayerHighlightType = {
+                        var h = PrayerHighlightType.present
+                        if p == dayProgressState.previewPrayer {
+                            h = .present
+                        } else if dayProgressState.previewPrayer == nil {
+                            h = .future
+                        } else {
+                            h = p.rawValue() < manager.currentPrayer.rawValue() ? .past : .future
+                        }
+                        return h
+                    }()
+
+                    // While peeking at another day every row reads
+                    // the same muted gray — the current/past/future
+                    // highlight is about *now*, and would be a lie
+                    // on a day that isn't today.
+                    let browsedTimes: PrayerTimes = dayBrowse.times ?? manager.todayTimes
+                    let rowColor: Color = dayBrowse.offset != 0
+                        ? Color.gray.opacity(0.8)
+                        : highlight.color()
+
+                    HStack {
+                        Text(p.localizedOrCustomString())
+                            .foregroundColor(rowColor)
+                            .font(cellFont)
+                            .bold()
+
+                        Spacer()
+                        Text(timeFormatter.string(from: browsedTimes.time(for: p)))
+                            // replace 3 with current prayer index
+                            .foregroundColor(rowColor)
+                            .font(cellFont)
+                            .bold()
+                    }
+                    .animation(.linear(duration: 0.2), value: manager.currentPrayer)
+                    .accessibilityElement(children: .combine)
+                        Spacer()
+                }
+            }
+        }
+    }
+
+    private var solarArc: some View {
+        ZStack() {
+            // calculate progress of day
+            let _dayProg: CGFloat = {
+                var todayDhuhrReference = CGFloat(0.5 + athanNow().timeIntervalSince(manager.todayTimes.dhuhr) / 86400)
+                if todayDhuhrReference < 0 {
+                    todayDhuhrReference += 1
+                }
+                return todayDhuhrReference
+            }()
+            SolarView(dayProgress: .constant(_dayProg),
+                      manualDayProgress: $dayProgressState.manualDayProgress,
+                      isDragging: $dayProgressState.isDragging,
+                      sunlightFraction: CGFloat(manager.todayTimes.maghrib.timeIntervalSince(manager.todayTimes.sunrise) / 86400),
+                      hidingCircle: true,
+                      dhuhrTime: manager.todayTimes.dhuhr,
+                      sunriseTime: manager.todayTimes.sunrise)
+                .equatable()
+                .onDisappear {
+                    dayProgressState.manualDayProgress = 0
+                    dayProgressState.isDragging = false
+                }
+        }
+    }
+
+    /// Location on the left; calendar and settings on the right.
+    private var navRow: some View {
+        HStack(alignment: .center) {
+            // Location button
+            Button(action: {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                withAnimation {
+                    currentView = (currentView != .Main) ? .Main : .Location
+                }
+            }) {
+                HStack(spacing: 1) {
+                    Image(systemName: manager.locationPermissionsGranted && manager.usingCurrentLocation ? "location.fill" : "location.slash")
+                        .foregroundColor(Color(.lightText))
+                        .font(Font.body)
+
+                    // Use "Edit Location" string if location name empty
+                    Text("\(manager.locationName.isEmpty ? Strings.editLocationButtonTitle : manager.locationName)")
+                        .foregroundColor(Color(.lightText))
+                        .font(Font.body.weight(.bold))
+                        .lineLimit(1)
+                }
+            }
+            .padding(12)
+            .offset(x: -14, y: 12)
+            .accessibilityLabel("acc_location_settings")
+            .accessibilityIdentifier("locationButton")
+
+            Spacer()
+
+            HStack {
+                // calendar button
+                Button(action: {
+                    let lightImpactFeedbackGenerator = UIImpactFeedbackGenerator(style: .light)
+                    lightImpactFeedbackGenerator.impactOccurred()
+                    withAnimation {
+                        showCalendar = true
+                    }
+                }) {
+                    Image(systemName: "calendar")
+                }
+                .foregroundColor(Color(.lightText))
+                .font(Font.body.weight(.bold))
+                .accessibilityLabel("acc_calendar")
+                .accessibilityIdentifier("calendarButton")
+
+                // Settings button
+                Button(action: {
+                    let lightImpactFeedbackGenerator = UIImpactFeedbackGenerator(style: .light)
+                    lightImpactFeedbackGenerator.impactOccurred()
+                    settingsInitialSection = .General // normal gear tap opens General
+                    settingsScrollTarget = nil
+                    withAnimation {
+                        currentView = (currentView != .Main) ? .Main : .Settings // if we were in location, go back to main
+                    }
+                }) {
+                    Image(systemName: "gear")
+                        .padding(12)
+                }
+                .foregroundColor(Color(.lightText))
+                .font(Font.body.weight(.bold))
+                .accessibilityLabel("acc_settings")
+                .accessibilityIdentifier("settingsButton")
+            }
+
+
+            .offset(x: 12, y: 12)
+        }
+        .padding([.leading, .trailing, .bottom])
+        .padding([.leading, .trailing, .bottom])
+    }
+
+    /// Compact width: everything stacked in one column, as on every iPhone.
+    private func singleColumnLayout(_ g: GeometryProxy) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 12) {
+                    moon(size: g.size.width / 3, offsetY: 18)
+                    prayerHeader(qiblaSize: g.size.width * 0.2)
+                    currentPrayerProgressBar
+                    timesList(cellFont: Font.system(size: min(50, g.size.width * 0.06)))
+                }
+                .padding([.leading, .trailing])
+                .padding([.leading, .trailing])
+                // The name -> progress bar gap is the enclosing VStack's
+                // spacing of 12; below the bar it was 0, so the bar sat
+                // noticeably closer to Fajr than to the prayer name.
+                .padding(.top, 10)
+                solarArc
+                    .frame(height: max(80, g.size.height * 0.1))
+                    // 20pt more clearance below the arc than above it, so the
+                    // graph sits off the bottom of the stack rather than on it.
+                    .padding(.top, 12)
+                    .padding(.bottom, 32)
+                navRow
+            }
+        }
+    }
+
+    /// Regular width (iPhone Duo's inner display, iPad): two panes meeting in the middle,
+    /// which on iPhone Duo is where the fold is, over a day ribbon spanning both.
+    /// Leading: the current prayer, its progress, and what the times are calculated with.
+    /// Trailing: the date, the Qibla, and the day's schedule. Sized off the window, never
+    /// the screen or orientation: the inner display ignores supported orientations and
+    /// can be either way up.
+    private func twoPaneLayout(_ g: GeometryProxy) -> some View {
+        let gutter = min(80, g.size.width * 0.084)
+        let pane = (g.size.width - 84 - gutter) / 2
+        let cellFont = Font.system(size: min(32, pane * 0.076), weight: .bold)
+        let browsing = dayBrowse.offset != 0
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top, spacing: gutter) {
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(alignment: .center, spacing: 16) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(dayProgressState.nonOptionalPreviewPrayer.localizedOrCustomString())
+                                .font(.system(size: min(48, pane * 0.115), weight: .bold))
+                                .foregroundColor(.white)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.6)
+                                .id("title" + dayProgressState.nonOptionalPreviewPrayer.stringValue())
+                            countdownLine
+                        }
+                        Spacer(minLength: 0)
+                        MoonView3D()
+                            .frame(width: min(96, pane * 0.24), height: min(96, pane * 0.24))
+                            .shadow(radius: 3)
+                            .flipsForRightToLeftLayoutDirection(false)
+                    }
+                    currentPrayerProgressBar
+                        .frame(height: 10)
+                    Spacer(minLength: 0)
+                    SettingsSummaryGrid(refreshKey: manager.todayTimes.asr,
+                                        showsPrayerLog: isDuoOpen) { section, target in
+                        settingsInitialSection = section
+                        settingsScrollTarget = target
+                        withAnimation { currentView = .Settings }
+                    }
+                    .equatable()
+                }
+                .frame(width: pane)
+                .frame(maxHeight: .infinity, alignment: .top)
+
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(alignment: .top) {
+                        TwoPaneDateHeader()
+                        Spacer(minLength: 8)
+                        VStack(alignment: .trailing, spacing: 4) {
+                            QiblaPointerView(angle: $manager.currentHeading, qiblaAngle: $manager.qiblaHeading)
+                                .frame(width: 52, height: 52)
+                            Text(String(format: NSLocalizedString("qibla_degrees", value: "Qibla %d°", comment: "Qibla bearing from north"),
+                                        Int(manager.qiblaHeading.rounded())).uppercased())
+                                .font(.system(size: 12, weight: .semibold))
+                                .tracking(0.5)
+                                .foregroundColor(.white.opacity(0.7))
+                                .fixedSize()
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                    .zIndex(1) // the Hijri callout drops over the list below
+                    timesList(cellFont: cellFont)
+                        .padding(.top, 6)
+                }
+                .frame(width: pane)
+                .frame(maxHeight: .infinity, alignment: .top)
+            }
+            .frame(maxHeight: .infinity)
+            .zIndex(1)
+
+            DayRibbonView(times: dayBrowse.times ?? manager.todayTimes,
+                          now: browsing ? nil : athanNow(),
+                          current: browsing ? nil : manager.currentPrayer,
+                          timeZone: LocationSettings.shared.timeZone)
+                .equatable()
+
+            twoPaneFooter
+        }
+        .padding(.leading, 44)
+        .padding(.trailing, 40)
+        .padding(.top, 20)
+        .padding(.bottom, 4)
+    }
+
+    /// "1 hr, 5 min left · Isha 6:04 PM"
+    private var countdownLine: some View {
+        let next = manager.currentPrayer.next()
+        let at = prayerTimeFormatter().string(from: AthanManager.shared.guaranteedNextPrayerTime())
+        return HStack(spacing: 0) {
+            TimeLeftView(id: $relativeDateId)
+                .onReceive(secondsTimer) { _ in relativeDateId += 1 }
+            Text(" · \(next.localizedOrCustomString()) \(at)")
+                .fontWeight(.semibold)
+        }
+        .font(.system(size: 17))
+        .foregroundColor(.white.opacity(0.78))
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Location on the left; the athan sound control, calendar and settings on the right.
+    /// The sound control lives here rather than pinned top-trailing, where the Qibla is.
+    private var twoPaneFooter: some View {
+        HStack(spacing: 4) {
+            Button(action: {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                withAnimation { currentView = (currentView != .Main) ? .Main : .Location }
+            }) {
+                HStack(spacing: 4) {
+                    Image(systemName: manager.locationPermissionsGranted && manager.usingCurrentLocation ? "location.fill" : "location.slash")
+                    Text(manager.locationName.isEmpty ? Strings.editLocationButtonTitle : manager.locationName)
+                        .fontWeight(.bold)
+                        .lineLimit(1)
+                }
+                .foregroundColor(Color(.lightText))
+                .frame(minHeight: 44)
+            }
+            .accessibilityLabel("acc_location_settings")
+            .accessibilityIdentifier("locationButton")
+
+            Spacer(minLength: 12)
+
+            if isDuoOpen && feedbackPromptVisible {
+                Button(action: openFeedback) {
+                    Text(NSLocalizedString("duo_feedback_prompt", value: "Please share feedback on iPhone Duo experience", comment: "Shown briefly in the iPhone Duo footer on first launch"))
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(.white.opacity(0.85))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+                .buttonStyle(.plain)
+                .transition(.opacity)
+                .accessibilityIdentifier("duoFeedbackPrompt")
+                Spacer(minLength: 12)
+            }
+
+            if !discoverySeen {
+                Button(action: {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    FeatureDiscovery.hasSeen = true
+                    discoverySeen = true
+                    showDiscovery = true
+                }) {
+                    Image(systemName: "lightbulb.fill").frame(width: 44, height: 44)
+                }
+                .foregroundColor(Color(.lightText))
+                .accessibilityLabel(Text(Strings.discoverFeatures))
+                .accessibilityIdentifier("discoverButton")
+            }
+            AthanPlayView(currentPrayer: $manager.currentPrayer)
+                .equatable()
+                .frame(minWidth: 44, minHeight: 44)
+            if isDuoOpen {
+                Button(action: openFeedback) {
+                    Image(systemName: "envelope").frame(width: 44, height: 44)
+                }
+                .foregroundColor(Color(.lightText))
+                .accessibilityLabel(Text(Strings.sendFeedback))
+                .accessibilityIdentifier("feedbackButton")
+                .sheet(isPresented: $showFeedbackMail) {
+                    MailView(result: $feedbackMailResult) { composer in
+                        composer.setToRecipients([Self.feedbackAddress])
+                        composer.setSubject(NSLocalizedString("duo_feedback_subject", value: "Athan Utility on iPhone Duo", comment: "Feedback email subject"))
+                        composer.setMessageBody("\n\n\n" + Self.deviceSummary, isHTML: false)
+                    }
+                    .ignoresSafeArea()
+                }
+                .alert(Strings.sendFeedback, isPresented: $showMailUnavailable) {
+                    Button(NSLocalizedString("copy_email_address", value: "Copy Address", comment: "")) {
+                        UIPasteboard.general.string = Self.feedbackAddress
+                    }
+                    Button(Strings.done, role: .cancel) {}
+                } message: {
+                    Text(Self.feedbackAddress)
+                }
+            }
+            Button(action: {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                withAnimation { showCalendar = true }
+            }) {
+                Image(systemName: "calendar").frame(width: 44, height: 44)
+            }
+            .foregroundColor(Color(.lightText))
+            .accessibilityLabel("acc_calendar")
+            .accessibilityIdentifier("calendarButton")
+            Button(action: {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                settingsInitialSection = .General
+                settingsScrollTarget = nil
+                withAnimation { currentView = (currentView != .Main) ? .Main : .Settings }
+            }) {
+                Image(systemName: "gear").frame(width: 44, height: 44)
+            }
+            .foregroundColor(Color(.lightText))
+            .accessibilityLabel("acc_settings")
+            .accessibilityIdentifier("settingsButton")
+        }
+        .font(Font.body.weight(.bold))
+        .onAppear(perform: showFeedbackPromptIfNeeded)
+    }
+
+    static let feedbackAddress = "athan.utility@gmail.com"
+
+    /// Appended to feedback mail so reports say which build and device they came from.
+    static var deviceSummary: String {
+        var sys = utsname()
+        uname(&sys)
+        let machine = withUnsafeBytes(of: &sys.machine) { raw in
+            String(decoding: raw.prefix { $0 != 0 }, as: UTF8.self)
+        }
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "Athan Utility \(version) (\(build)) · \(machine) · iOS \(UIDevice.current.systemVersion)"
+    }
+
+    private func openFeedback() {
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        if MFMailComposeViewController.canSendMail() {
+            showFeedbackMail = true
+        } else {
+            showMailUnavailable = true
+        }
+    }
+
+    /// Fades the feedback prompt in beside the footer buttons, then out again.
+    private func showFeedbackPromptIfNeeded() {
+        let demo = CommandLine.arguments.contains("-UITEST_DEMO")
+        guard isDuoOpen, !duoFeedbackPromptShown || demo else { return }
+        if !demo { duoFeedbackPromptShown = true }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            withAnimation(.easeInOut(duration: 0.8)) { feedbackPromptVisible = true }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + (demo ? 30 : 9)) {
+            withAnimation(.easeInOut(duration: 0.8)) { feedbackPromptVisible = false }
+        }
+    }
+
     var coreBody: some View {
         ZStack {
             GeometryReader { g in
@@ -474,330 +1048,17 @@ struct MainSwiftUI: View {
                         IntroSettingsView(parentSession: $currentView)
                         
                     case .Settings:
-                        SettingsView(parentSession: $currentView, initialSection: settingsInitialSection)
+                        SettingsView(parentSession: $currentView, initialSection: settingsInitialSection, scrollTarget: settingsScrollTarget)
                             .transition(.opacity)
                     case .Main:
                         Group {
                         if isMac {
                             macTimesLayout(g)
                         } else {
-                        HStack {
-                            if useTwoColumn {
-                                HStack(alignment: .center, spacing: 0) {
-                                    Spacer()
-                                    MoonView3D()
-                                        .frame(width: g.size.width / 3, height: g.size.width / 3, alignment: .center)
-                                        .offset(y: 12)
-                                        .shadow(radius: 3)
-                                        .flipsForRightToLeftLayoutDirection(false)
-                                    Spacer()
-                                }
-                            }
-                            if isMac { Spacer(minLength: 0) }   // center the iPhone-style column on Mac
-                            VStack(alignment: .leading, spacing: 0) {
-                                VStack(alignment: .leading, spacing: 12) {
-                                    if !useTwoColumn {
-                                        HStack(alignment: .center, spacing: 0) {
-
-                                            Spacer()
-                                            MoonView3D()
-                                                .frame(width: g.size.width / 3, height: g.size.width / 3, alignment: .center)
-                                                .offset(y: 18)
-                                                .shadow(radius: 3)
-                                                .flipsForRightToLeftLayoutDirection(false)
-                                            Spacer()
-                                        }
-                                    }
-                                    
-                                    HStack(alignment: .lastTextBaseline) {
-                                        VStack(alignment: .leading) {
-                                            PrayerSymbol(prayerType: dayProgressState.nonOptionalPreviewPrayer)
-                                                .foregroundColor(.white)
-                                                .font(Font.system(.title).weight(.medium))
-                                            
-                                            Text(dayProgressState.nonOptionalPreviewPrayer.localizedOrCustomString())
-                                                .font(.largeTitle)
-                                                .bold()
-                                                .foregroundColor(.white)
-                                                .id("title" + dayProgressState.nonOptionalPreviewPrayer.stringValue())
-                                        }
-                                        .animation(.linear, value: dayProgressState.nonOptionalPreviewPrayer)
-                                        
-                                        Spacer() // space title | qibla
-                                        
-                                        VStack(alignment: .trailing, spacing: 0) {
-                                            QiblaPointerView(angle: $manager.currentHeading,
-                                                             qiblaAngle: $manager.qiblaHeading)
-                                                .frame(width: g.size.width * 0.2, height: g.size.width * 0.2, alignment: .center)
-                                                .offset(x: g.size.width * 0.03, y: 0) // offset to let pointer go out
-                                            
-                                            // for now, time remaining will only show seconds on ios >=14
-                                            if #available(iOS 14.0, *) {
-                                                // for now, only allow english to use "x minutes left". others will just have time stated
-                                                TimeLeftView(id: $relativeDateId)
-                                                    .opacity(dayProgressState.isDragging ? 0.2 : 1)
-                                                    .onReceive(secondsTimer) { _ in
-                                                        relativeDateId += 1
-                                                    }
-                                            } else {
-                                                // Fallback on earlier versions
-                                                Text("\(relativeTimeStr)")
-                                                    .fontWeight(.bold)
-                                                    .autocapitalization(.none)
-                                                    .foregroundColor(Color(.lightText))
-                                                    .multilineTextAlignment(.trailing)
-                                                    .minimumScaleFactor(0.01)
-                                                    .fixedSize(horizontal: false, vertical: true)
-                                                    .lineLimit(1)
-                                                    .opacity(dayProgressState.isDragging ? 0.2 : 1)
-                                                    .onReceive(secondsTimer) { _ in
-//                                                        print("fire second timer")
-                                                        relativeTimeStr = relativeTime()
-                                                    }
-                                            }
-                                        }
-                                    }
-                                    
-                                    ProgressBar(progress: CGFloat(dayProgressState.previewPrayerProgress), lineWidth: 10,
-                                                outlineColor: .init(white: 1, opacity: 0.2), colors: [.white, .white])
-                                        .onAppear(perform: { // wake update timers that will update progress
-                                            dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
-                                            nextRoundMinuteTimer = {
-                                                // this gets called again when the view appears -- have it invalidated on appear
-                                                let comps = Calendar.current.dateComponents([.second], from: Date())
-                                                let secondsTilNextMinute = 60 - comps.second!
-                                                return Timer.scheduledTimer(withTimeInterval: TimeInterval(secondsTilNextMinute),
-                                                                            repeats: false) { _ in
-                                                    dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
-                                                    minuteTimer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true, block: { _ in
-                                                        dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
-                                                    })
-                                                }
-                                            }()
-                                            
-                                            if !IntroSetupFlags.hasCompletedCalculationSetup {
-                                                withAnimation {
-                                                    currentView = .IntroSettings
-                                                }
-                                            }
-                                        })
-                                        .onDisappear {
-                                            minuteTimer?.invalidate()
-                                            nextRoundMinuteTimer?.invalidate()
-                                            minuteTimer?.invalidate()
-                                        }
-                                        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
-                                            minuteTimer?.invalidate()
-                                            nextRoundMinuteTimer?.invalidate()
-                                            minuteTimer?.invalidate()
-                                            print("moving to background!")
-                                        }
-                                        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
-                                            print("Moving back to the foreground!")
-                                            
-                                            // if user has entered the app from a blank state exactly 5 times, ask them if they are willing to review the app
-                                            let checkCount = UserDefaults.standard.integer(forKey: "rating-req-ct")
-                                            if checkCount == 3 {
-                                                Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { t in
-                                                    SKStoreReviewController.requestReview()
-                                                }
-                                                UserDefaults.standard.setValue(checkCount + 1, forKey: "rating-req-ct")
-                                            } else if checkCount < 3 {
-                                                UserDefaults.standard.setValue(checkCount + 1, forKey: "rating-req-ct")
-                                            }
-
-                                            
-                                            dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
-                                            nextRoundMinuteTimer = {
-                                                // this gets called again when the view appears -- have it invalidated on appear
-                                                let comps = Calendar.current.dateComponents([.second], from: Date())
-                                                let secondsTilNextMinute = 60 - comps.second!
-                                                return Timer.scheduledTimer(withTimeInterval: TimeInterval(secondsTilNextMinute),
-                                                                            repeats: false) { _ in
-                                                    dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
-                                                    minuteTimer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true, block: { _ in
-                                                        dayProgressState.truthCurrentPrayerProgress = getPercentComplete()
-                                                    })
-                                                }
-                                            }()
-                                        }
-                                    
-                                    let cellFont = Font.system(size: min(50, g.size.width * 0.06))
-                                    let timeFormatter: DateFormatter = {
-                                        let df = DateFormatter()
-                                        df.timeStyle = .short
-                                        if Locale.preferredLanguages.first?.hasPrefix("ar") ?? false {
-                                            df.locale = Locale(identifier: "ar_SY")
-                                        }
-                                        df.timeZone = LocationSettings.shared.timeZone
-                                        return df
-                                    }()
-                                    
-                                    ZStack {
-                                        Rectangle()
-                                            .foregroundColor(.init(.sRGB, white: 1, opacity: 0.000001)) // to allow gestures from middle of box
-                                            // Tapping anywhere in the times box reveals the day
-                                            // arrows beside the Hijri date; tapping again puts
-                                            // it back on today.
-                                            .onTapGesture { dayBrowse.toggle() }
-
-                                        VStack(alignment: .leading, spacing: 0) { // bottom of prayer names
-                                            ForEach(0..<6) { pIndex in
-                                                let p = Prayer(index: pIndex)
-                                                let highlight: PrayerHighlightType = {
-                                                    var h = PrayerHighlightType.present
-                                                    if p == dayProgressState.previewPrayer {
-                                                        h = .present
-                                                    } else if dayProgressState.previewPrayer == nil {
-                                                        h = .future
-                                                    } else {
-                                                        h = p.rawValue() < manager.currentPrayer.rawValue() ? .past : .future
-                                                    }
-                                                    return h
-                                                }()
-                                                
-                                                // While peeking at another day every row reads
-                                                // the same muted gray — the current/past/future
-                                                // highlight is about *now*, and would be a lie
-                                                // on a day that isn't today.
-                                                let browsedTimes: PrayerTimes = dayBrowse.times ?? manager.todayTimes
-                                                let rowColor: Color = dayBrowse.offset != 0
-                                                    ? Color.gray.opacity(0.8)
-                                                    : highlight.color()
-
-                                                HStack {
-                                                    Text(p.localizedOrCustomString())
-                                                        .foregroundColor(rowColor)
-                                                        .font(cellFont)
-                                                        .bold()
-
-                                                    Spacer()
-                                                    Text(timeFormatter.string(from: browsedTimes.time(for: p)))
-                                                        // replace 3 with current prayer index
-                                                        .foregroundColor(rowColor)
-                                                        .font(cellFont)
-                                                        .bold()
-                                                }
-                                                .animation(.linear(duration: 0.2), value: manager.currentPrayer)
-                                                .accessibilityElement(children: .combine)
-                                                    Spacer()
-                                            }
-                                        }
-                                    }
-                                }
-                                .padding([.leading, .trailing])
-                                .padding([.leading, .trailing])
-                                // The name -> progress bar gap is the enclosing VStack's
-                                // spacing of 12; below the bar it was 0, so the bar sat
-                                // noticeably closer to Fajr than to the prayer name.
-                                .padding(.top, isMac ? 0 : 10)
-                                ZStack() {
-                                    // calculate progress of day
-                                    let _dayProg: CGFloat = {
-                                        var todayDhuhrReference = CGFloat(0.5 + athanNow().timeIntervalSince(manager.todayTimes.dhuhr) / 86400)
-                                        if todayDhuhrReference < 0 {
-                                            todayDhuhrReference += 1
-                                        }
-                                        return todayDhuhrReference
-                                    }()
-                                    SolarView(dayProgress: .constant(_dayProg),
-                                              manualDayProgress: $dayProgressState.manualDayProgress,
-                                              isDragging: $dayProgressState.isDragging,
-                                              sunlightFraction: CGFloat(manager.todayTimes.maghrib.timeIntervalSince(manager.todayTimes.sunrise) / 86400),
-                                              hidingCircle: true,
-                                              dhuhrTime: manager.todayTimes.dhuhr,
-                                              sunriseTime: manager.todayTimes.sunrise)
-                                        .equatable()
-                                        .onDisappear {
-                                            dayProgressState.manualDayProgress = 0
-                                            dayProgressState.isDragging = false
-                                        }
-                                }
-                                .frame(height: max(80, g.size.height * 0.1))
-
-                                // 20pt more clearance below the arc than above it, so the
-                                // graph sits off the bottom of the stack rather than on it.
-                                .padding(.top, 12)
-                                .padding(.bottom, 32)
-                                ZStack {
-                                    VStack {
-//                                        Spacer()
-                                        // On Mac these live in the sidebar, so hide the in-content nav row.
-                                        if !isMac {
-                                        HStack(alignment: .center) {
-                                            // Location button
-                                            Button(action: {
-                                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                                                withAnimation {
-                                                    currentView = (currentView != .Main) ? .Main : .Location
-                                                }
-                                            }) {
-                                                HStack(spacing: 1) {
-                                                    Image(systemName: manager.locationPermissionsGranted && manager.usingCurrentLocation ? "location.fill" : "location.slash")
-                                                        .foregroundColor(Color(.lightText))
-                                                        .font(Font.body)
-                                                    
-                                                    // Use "Edit Location" string if location name empty
-                                                    Text("\(manager.locationName.isEmpty ? Strings.editLocationButtonTitle : manager.locationName)")
-                                                        .foregroundColor(Color(.lightText))
-                                                        .font(Font.body.weight(.bold))
-                                                        .lineLimit(1)
-                                                }
-                                            }
-                                            .padding(12)
-                                            .offset(x: -14, y: 12)
-                                            .accessibilityLabel("acc_location_settings")
-                                            .accessibilityIdentifier("locationButton")
-                                            
-                                            Spacer()
-                                            
-                                            HStack {
-                                                // calendar button
-                                                Button(action: {
-                                                    let lightImpactFeedbackGenerator = UIImpactFeedbackGenerator(style: .light)
-                                                    lightImpactFeedbackGenerator.impactOccurred()
-                                                    withAnimation {
-                                                        showCalendar = true
-                                                    }
-                                                }) {
-                                                    Image(systemName: "calendar")
-                                                }
-                                                .foregroundColor(Color(.lightText))
-                                                .font(Font.body.weight(.bold))
-                                                .accessibilityLabel("acc_calendar")
-                                                .accessibilityIdentifier("calendarButton")
-                                                
-                                                // Settings button
-                                                Button(action: {
-                                                    let lightImpactFeedbackGenerator = UIImpactFeedbackGenerator(style: .light)
-                                                    lightImpactFeedbackGenerator.impactOccurred()
-                                                    settingsInitialSection = .General // normal gear tap opens General
-                                                    withAnimation {
-                                                        currentView = (currentView != .Main) ? .Main : .Settings // if we were in location, go back to main
-                                                    }
-                                                }) {
-                                                    Image(systemName: "gear")
-                                                        .padding(12)
-                                                }
-                                                .foregroundColor(Color(.lightText))
-                                                .font(Font.body.weight(.bold))
-                                                .accessibilityLabel("acc_settings")
-                                                .accessibilityIdentifier("settingsButton")
-                                            }
-                                            
-                                            
-                                            .offset(x: 12, y: 12)
-                                        }
-                                        .padding([.leading, .trailing, .bottom])
-                                        .padding([.leading, .trailing, .bottom])
-                                        } // if !isMac
-                                    }
-                                }
-                            }
-                            // cap the reading column on iPad/Mac so prayer rows don't stretch edge-to-edge
-                            .frame(maxWidth: _horizontalSizeClass == .regular ? 620 : .infinity)
-                            .padding(_horizontalSizeClass == .regular ? 24 : 0)
-
+                        if useTwoColumn {
+                            twoPaneLayout(g)
+                        } else {
+                            singleColumnLayout(g)
                         }
                         } // else (iOS/iPad layout)
                         } // Group
@@ -814,6 +1075,7 @@ struct MainSwiftUI: View {
                 
                 // top right corner gets a sound control button
                 VStack {
+                    if !(useTwoColumn && currentView == .Main) {
                     HStack(spacing: 10) {
                         Spacer()
                         // Feature-discovery hint — only until the user opens it once.
@@ -838,6 +1100,7 @@ struct MainSwiftUI: View {
                     .padding()
                     .padding()
                     .offset(x: g.size.width * 0.03) // right-edge align with the Qibla compass
+                    } // two-pane main screen puts these in its footer
                     Spacer()
                 }
                 .sheet(isPresented: $showDiscovery) {

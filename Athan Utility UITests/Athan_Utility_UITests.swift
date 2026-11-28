@@ -158,3 +158,142 @@ class Athan_Utility_UITests: XCTestCase {
         add(screenshot)
     }
 }
+
+// MARK: - Two-pane layout (iPhone Duo inner display, iPad)
+
+extension Athan_Utility_UITests {
+
+    /// Taps every control on the two-pane main screen and checks each one opens its
+    /// screen and returns to the main screen. Run it with the device open.
+    func testTwoPaneControls() {
+        continueAfterFailure = true
+        let app = XCUIApplication()
+        app.launchArguments += ["-UITEST_DEMO"]
+        app.launch()
+
+        let settings = app.buttons["settingsButton"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 20), "Main screen did not appear")
+        attach(app, "00 main")
+        if app.buttons["feedbackButton"].exists {
+            XCTAssertTrue(app.buttons["duoFeedbackPrompt"].waitForExistence(timeout: 5), "feedback prompt not shown")
+        }
+
+        func backToMain(_ step: String) {
+            for _ in 0..<5 where !settings.isHittable {
+                let done = ["settingsDoneButton", "locationDoneButton", "discoverDone", "calendarCloseButton"]
+                    .map { app.buttons[$0] }.first { $0.exists && $0.isHittable }
+                if let done { done.tap() } else if app.buttons["Done"].firstMatch.exists {
+                    app.buttons["Done"].firstMatch.tap()
+                } else {
+                    app.swipeDown(velocity: .fast)
+                }
+                sleep(1)
+            }
+            XCTAssertTrue(settings.waitForExistence(timeout: 5) && settings.isHittable, "\(step): did not return to main")
+        }
+
+        func open(_ element: XCUIElement, _ step: String, expect: XCUIElement? = nil) {
+            guard element.waitForExistence(timeout: 5) else { XCTFail("\(step): control missing"); return }
+            element.tap()
+            sleep(1)
+            if let expect { XCTAssertTrue(expect.waitForExistence(timeout: 5), "\(step): destination did not appear") }
+            XCTAssertFalse(settings.isHittable, "\(step): tap did nothing")
+            attach(app, step)
+            backToMain(step)
+        }
+
+        open(settings, "01 settings", expect: app.buttons["settingsDoneButton"])
+        open(app.buttons["locationButton"], "02 location", expect: app.buttons["locationDoneButton"])
+        open(app.buttons["calendarButton"], "03 calendar")
+
+        // Duo feedback: the first-launch prompt sits in the footer, and the envelope
+        // falls back to an address alert when no mail account is set up (the simulator).
+        if app.buttons["feedbackButton"].waitForExistence(timeout: 3) {
+            XCTAssertLessThan(app.buttons["feedbackButton"].frame.maxX,
+                              app.buttons["calendarButton"].frame.minX, "envelope not left of calendar")
+            app.buttons["feedbackButton"].tap()
+            let alert = app.alerts.firstMatch
+            if alert.waitForExistence(timeout: 5) {
+                XCTAssertTrue(alert.staticTexts.containing(NSPredicate(format: "label CONTAINS 'athan.utility@gmail.com'")).firstMatch.exists)
+                sleep(1)
+                alert.buttons.element(boundBy: alert.buttons.count - 1).tap()
+            } else {
+                backToMain("03b feedback mail")
+            }
+            XCTAssertTrue(settings.waitForExistence(timeout: 5))
+            sleep(1)
+        }
+
+        // Each tile must land with its own setting on screen, not just open Settings.
+        // On the Duo the prayer log replaces the Asr tile.
+        let hasPrayerLog = app.buttons["prayerLogMore"].waitForExistence(timeout: 3)
+        var tiles: [(String, String)] = [("Method", "Calculation Method"), ("Asr", "Madhab"),
+                                         ("Athan alerts", "Notifications"), ("Reminders", "Notifications"),
+                                         ("High latitude rule", "High Latitude Rule"), ("Adjustments", "Notifications")]
+        if hasPrayerLog { tiles.removeAll { $0.0 == "Asr" } }
+        for (i, (tile, heading)) in tiles.enumerated() {
+            let el = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH[c] %@", tile + ":")).firstMatch
+            let step = String(format: "%02d tile %@", 4 + i, tile)
+            guard el.waitForExistence(timeout: 5) else { XCTFail("\(step): control missing"); continue }
+            el.tap()
+            sleep(2)
+            let header = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", heading)).firstMatch
+            XCTAssertTrue(header.waitForExistence(timeout: 5) && app.windows.firstMatch.frame.contains(header.frame),
+                          "\(step): \(heading) is not on screen")
+            backToMain(step)
+        }
+
+        if hasPrayerLog { checkPrayerLog(app) }
+
+        // Hijri date toggles the callout in place; tapping again dismisses it.
+        let hijri = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "AH")).firstMatch
+        if hijri.waitForExistence(timeout: 3) {
+            hijri.tap(); sleep(1); attach(app, "10 hijri callout"); hijri.tap(); sleep(1)
+        }
+        attach(app, "11 back on main")
+    }
+
+    /// Demo time is after Maghrib and before Isha, with nothing marked yet today.
+    private func checkPrayerLog(_ app: XCUIApplication) {
+        let mark = app.buttons["prayerLogMark"]
+        XCTAssertTrue(mark.waitForExistence(timeout: 5), "prayer log: no mark button before anything is marked")
+        XCTAssertEqual(mark.label, "Mark Maghrib completed")
+        mark.tap()
+        sleep(1)
+
+        let maghrib = app.buttons["prayerLogCheck_maghrib"]
+        XCTAssertTrue(maghrib.waitForExistence(timeout: 3), "prayer log: checklist did not appear")
+        XCTAssertEqual(maghrib.value as? String, "Completed")
+        XCTAssertFalse(mark.exists, "prayer log: mark button still showing")
+
+        let fajr = app.buttons["prayerLogCheck_fajr"]
+        fajr.tap()
+        XCTAssertEqual(fajr.value as? String, "Completed")
+        XCTAssertFalse(app.buttons["prayerLogCheck_isha"].isEnabled, "prayer log: Isha can be marked before its time")
+        XCTAssertTrue(app.staticTexts["2 of 5 today"].exists, "prayer log: count did not update")
+        sleep(1)
+
+        app.buttons["prayerLogMore"].tap()
+        let done = app.buttons["prayerLogHistoryDone"]
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "prayer log: history did not open")
+        XCTAssertTrue(app.staticTexts["Today"].exists, "prayer log: history has no Today row")
+        XCTAssertTrue(app.staticTexts["4 of 5"].exists, "prayer log: demo history days missing")
+        sleep(2)
+        done.tap()
+        let closed = NSPredicate(format: "exists == false")
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation(for: closed, evaluatedWith: done)], timeout: 5), .completed,
+                       "prayer log: history did not close")
+        // The Method tile must keep its half of the row once the checklist shows.
+        let method = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Method:'")).firstMatch
+        let more = app.buttons["prayerLogMore"]
+        XCTAssertLessThan(abs(method.frame.width - (more.frame.maxX - method.frame.maxX - 8) - 12), 30,
+                          "prayer log: tiles in the row are not the same width")
+    }
+
+    private func attach(_ app: XCUIApplication, _ name: String) {
+        let a = XCTAttachment(screenshot: app.screenshot())
+        a.name = name
+        a.lifetime = .keepAlways
+        add(a)
+    }
+}

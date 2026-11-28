@@ -23,7 +23,8 @@ class OptionsNavigatonController: UINavigationController {
         
         
         let fxView = UIVisualEffectView(effect: fx)
-        fxView.frame = UIScreen.main.bounds
+        fxView.frame = view.bounds
+        fxView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.insertSubview(fxView, at: 0)
         view.backgroundColor = UIColor.clear
         //show what is behind!

@@ -58,6 +58,7 @@ struct GeneralSettingView: View {
     
     @State var contentOffset = CGFloat(0)
     @Binding var savedOffset: CGFloat
+    @Binding var scrollTarget: SettingsScrollTarget?
     @State var scrollHeight = CGFloat(300) // to be adjusted on appearance
     // Single source of truth for every settings modal (see GeneralSettingsSheet).
     @State private var activeSheet: GeneralSettingsSheet?
@@ -329,6 +330,7 @@ struct GeneralSettingView: View {
                                             Divider()
                                                 .background(Color.white)
                                         }
+                                        .id(SettingsScrollTarget.madhab)
                                         
                                         Picker(selection: $tempPrayerSettings.madhab, label: Text("Picker"), content: {
                                             ForEach(0..<madhabs.count) { mIndex in
@@ -360,6 +362,7 @@ struct GeneralSettingView: View {
                                             Divider()
                                                 .background(Color.white)
                                         }
+                                        .id(SettingsScrollTarget.highLatitude)
                                         
                                         HStack {
                                             Spacer()
@@ -436,6 +439,7 @@ struct GeneralSettingView: View {
                                             Divider()
                                                 .background(Color.white)
                                         }
+                                        .id(SettingsScrollTarget.notifications)
                                         
                                         let prayers = Prayer.allCases
                                         ForEach(prayers, id: \.self) { p in
@@ -686,6 +690,15 @@ struct GeneralSettingView: View {
                                         // savedOffset/scrollHeight fraction and scrolling the title
                                         // out of view on load.
                                         scrollHeight = contentG.size.height
+                                        // Opened from a summary tile: show that tile's setting.
+                                        if #available(iOS 14.0, *), let target = scrollTarget {
+                                            scrollTarget = nil
+                                            DispatchQueue.main.async {
+                                                // Not flush with the top edge, where the header would sit under the status bar.
+                                                withAnimation { (proxy as? ScrollViewProxy)?.scrollTo(target, anchor: UnitPoint(x: 0.5, y: 0.08)) }
+                                            }
+                                            return
+                                        }
                                         // Only restore a previously-saved scroll position. On the
                                         // first open savedOffset is ~0; scrolling to reference id 0
                                         // (which sits below a leading Spacer in the marker stack)

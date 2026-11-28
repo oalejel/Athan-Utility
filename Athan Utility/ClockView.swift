@@ -221,7 +221,7 @@ class ClockView: UIView {
         secondsLayer.frame.origin = CGPoint(x: (width / 2) - (armWidth / 2), y: (height / 2) - (armHeight - anchorOffset))
         secondsLayer.allowsEdgeAntialiasing = true
         layer.addSublayer(secondsLayer)
-        secondsLayer.contentsScale = UIScreen.main.scale
+        secondsLayer.contentsScale = traitCollection.displayScale
         //do animation work
         let anim = CABasicAnimation(keyPath: "transform.rotation")
         anim.duration = 60

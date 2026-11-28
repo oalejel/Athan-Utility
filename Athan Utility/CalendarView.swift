@@ -253,6 +253,7 @@ struct CalendarView: View, Equatable {
                                     .foregroundColor(Color(.tertiaryLabel))
                                     .font(Font.system(size: 25).bold())
                             })
+                            .accessibilityIdentifier("calendarCloseButton")
                             Spacer()
                         }
                     }

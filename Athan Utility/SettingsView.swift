@@ -15,6 +15,11 @@ enum SettingsSectionType {
     case General, Sounds, Prayer(Prayer), CalculationMethod, CustomNames, Colors, FajrAlarm
 }
 
+/// A group on the General settings page that can be scrolled to when Settings opens.
+enum SettingsScrollTarget: String {
+    case madhab, highLatitude, notifications
+}
+
 @available(iOS 13.0.0, *)
 struct SettingsView: View {
     @EnvironmentObject var manager: ObservableAthanManager
@@ -35,8 +40,13 @@ struct SettingsView: View {
     let calculationMethods = PrayerMethod.allMethods
     let madhabs = Madhab.allCases
     @State var savedOffset = CGFloat(0)
+    // Used once, when General first appears; cleared so coming back from a
+    // subsection restores the saved scroll position instead.
+    @State var scrollTarget: SettingsScrollTarget?
 
-    init(parentSession: Binding<PresentedSectionType>, initialSection: SettingsSectionType = .General) {
+    init(parentSession: Binding<PresentedSectionType>, initialSection: SettingsSectionType = .General,
+         scrollTarget: SettingsScrollTarget? = nil) {
+        self._scrollTarget = State(initialValue: scrollTarget)
         self._parentSession = parentSession
         self._activeSection = State(initialValue: initialSection)
     }
@@ -47,7 +57,7 @@ struct SettingsView: View {
             case .General:
                 ScrollViewReader { proxy in
                     GeneralSettingView(tempLocationSettings: $tempLocationSettings, tempNotificationSettings: $tempNotificationSettings, tempPrayerSettings: $tempPrayerSettings, tempAppearanceSettings: $tempAppearanceSettings, parentSession: $parentSession, activeSettingsSection: $activeSection, dismissSounds: $dismissSounds, settingsState: activeSection,
-                                       savedOffset: $savedOffset, proxy: proxy)
+                                       savedOffset: $savedOffset, scrollTarget: $scrollTarget, proxy: proxy)
                 }
             case .Sounds:
                 SoundSettingView(tempNotificationSettings: $tempNotificationSettings, activeSection: $activeSection)

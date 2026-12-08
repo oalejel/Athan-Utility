@@ -248,6 +248,7 @@ struct PrayerSettingsView: View {
                     setting.athanSoundEnabled = athanSoundEnabled
                     setting.reminderAlertEnabled = reminderAlertEnabled
                     setting.reminderOffset = reminderOffset
+                    setting.reminderRepeatInterval = noteSettings.settings[prayer]?.reminderRepeatInterval ?? 0
                     setting.athanOffset = athanMinutesOffset
                     setting.playExtendedSound = play30Seconds
                     noteSettings.settings[prayer] = setting

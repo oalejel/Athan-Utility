@@ -108,8 +108,11 @@ struct GeneralSettingView: View {
     var body: some View {
         GeometryReader { g in
             VStack(spacing: 0) {
+                // Keep the white inside the hairline. The plain .background(Color)
+                // fills into the safe area, and this divider touches the top edge,
+                // so it painted a white band behind the status bar in Settings.
                 Divider()
-                    .background(Color.white)
+                    .background(Color.white, ignoresSafeAreaEdges: [])
                     .onAppear {
                         print(tempNotificationSettings.selectedSound)
                     }
@@ -136,7 +139,7 @@ struct GeneralSettingView: View {
                                             .foregroundColor(.white)
                                             .padding(.top)
                                         Divider()
-                                            .background(Color.white)
+                                            .background(Color.white, ignoresSafeAreaEdges: [])
                                     }
                                     SettingsFeatureGrid(onSelect: { activeSheet = .feature($0) })
                                         .padding(.top, 8)
@@ -151,7 +154,7 @@ struct GeneralSettingView: View {
                                                 .foregroundColor(.white)
                                                 .padding(.top)
                                             Divider()
-                                                .background(Color.white)
+                                                .background(Color.white, ignoresSafeAreaEdges: [])
                                         }
                                         
                                         
@@ -258,7 +261,7 @@ struct GeneralSettingView: View {
                                                 .foregroundColor(.white)
                                             
                                             Divider()
-                                                .background(Color.white)
+                                                .background(Color.white, ignoresSafeAreaEdges: [])
                                         }
                                         
                                         Button(action: { // calculation method button
@@ -328,7 +331,7 @@ struct GeneralSettingView: View {
                                                 .bold()
                                                 .foregroundColor(.white)
                                             Divider()
-                                                .background(Color.white)
+                                                .background(Color.white, ignoresSafeAreaEdges: [])
                                         }
                                         .id(SettingsScrollTarget.madhab)
                                         
@@ -360,7 +363,7 @@ struct GeneralSettingView: View {
                                                 .bold()
                                                 .foregroundColor(.white)
                                             Divider()
-                                                .background(Color.white)
+                                                .background(Color.white, ignoresSafeAreaEdges: [])
                                         }
                                         .id(SettingsScrollTarget.highLatitude)
                                         
@@ -398,7 +401,7 @@ struct GeneralSettingView: View {
                                                 .bold()
                                                 .foregroundColor(.white)
                                             Divider()
-                                                .background(Color.white)
+                                                .background(Color.white, ignoresSafeAreaEdges: [])
                                         }
                                         
                                         Button(action: {
@@ -437,7 +440,7 @@ struct GeneralSettingView: View {
                                                 .foregroundColor(.white)
                                                 .padding(.top)
                                             Divider()
-                                                .background(Color.white)
+                                                .background(Color.white, ignoresSafeAreaEdges: [])
                                         }
                                         .id(SettingsScrollTarget.notifications)
                                         
@@ -498,7 +501,7 @@ struct GeneralSettingView: View {
                                                 .foregroundColor(.white)
                                                 .padding(.top)
                                             Divider()
-                                                .background(Color.white)
+                                                .background(Color.white, ignoresSafeAreaEdges: [])
                                         }
 
                                         Button(action: {
@@ -541,12 +544,12 @@ struct GeneralSettingView: View {
 
                                     VStack(spacing: 8) {
                                         Divider()
-                                            .background(Color.white)
+                                            .background(Color.white, ignoresSafeAreaEdges: [])
 
                                         IntentIntegratedController()
                                             .frame(height: 50)
                                         Divider()
-                                            .background(Color.white)
+                                            .background(Color.white, ignoresSafeAreaEdges: [])
                                     }
                                     
                                     
@@ -738,7 +741,7 @@ struct GeneralSettingView: View {
 
                 // footer divider
                 Divider()
-                    .background(Color.white)
+                    .background(Color.white, ignoresSafeAreaEdges: [])
                 
                 HStack(alignment: .center) {
                     Spacer()

@@ -90,7 +90,7 @@ struct PrayerSettingsView: View {
                                 .bold()
                                 .foregroundColor(.white)
                             Divider()
-                                .background(Color.white)
+                                .background(Color.white, ignoresSafeAreaEdges: [])
                             
                             VStack(alignment: .leading) {
                                 Toggle(isOn: athanOn, label: {
@@ -191,7 +191,7 @@ struct PrayerSettingsView: View {
                                 .bold()
                                 .foregroundColor(.white)
                             Divider()
-                                .background(Color.white)
+                                .background(Color.white, ignoresSafeAreaEdges: [])
                             VStack(alignment: .leading) {
                                 Toggle(isOn: reminderOn, label: {
                                     Text(Strings.enabled)

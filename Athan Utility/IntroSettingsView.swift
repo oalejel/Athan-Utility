@@ -109,7 +109,7 @@ struct IntroSettingsView: View {
                                 }
                                 .foregroundColor(.white)
                                 Divider()
-                                    .background(Color.white)
+                                    .background(Color.white, ignoresSafeAreaEdges: [])
                             }
                             
                             HStack {
@@ -178,7 +178,7 @@ struct IntroSettingsView: View {
                                 }
                                 .foregroundColor(.white)
                                 Divider()
-                                    .background(Color.white)
+                                    .background(Color.white, ignoresSafeAreaEdges: [])
                             }
                             
                             Picker(selection: $selectedMadhab, label: Text("Picker"), content: {
@@ -212,7 +212,7 @@ struct IntroSettingsView: View {
                                 }
                                 .foregroundColor(.white)
                                 Divider()
-                                    .background(Color.white)
+                                    .background(Color.white, ignoresSafeAreaEdges: [])
                             }
                             
                             HStack {

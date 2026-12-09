@@ -148,7 +148,7 @@ struct ColorsView: View {
                 }
                     
                     Divider()
-                        .background(Color.white)
+                        .background(Color.white, ignoresSafeAreaEdges: [])
                 }
                 .padding([.leading, .trailing])
                 .padding([.leading, .trailing])

@@ -99,6 +99,7 @@ struct SolarView: View, Equatable {
         }
         .accessibilityLabel(MainSwiftUI.hijriDateString(date: browse.displayDate, isAccessibilityLabel: true))
         .accessibilityHint(Text(NSLocalizedString("hijri_tap_hint", value: "Double-tap to show today's Gregorian date and calendar options", comment: "")))
+        .accessibilityIdentifier("hijriDateLabel")
     }
 
     /// A day-stepping chevron. Occupies its slot at all times so revealing the arrows

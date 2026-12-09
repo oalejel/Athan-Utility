@@ -362,6 +362,7 @@ struct LocationSettingsView: View, Equatable {
                     })
                     .buttonStyle(ScalingButtonStyle())
                     .opacity(usingCurrentLocation || locationPermissionGranted ? 1 : 0.85) // still tappable — taps request permission
+                    .accessibilityIdentifier("useCurrentLocationButton")
                     
                     Spacer()
                     
@@ -407,8 +408,7 @@ struct LocationSettingsView: View, Equatable {
                             }
                         }) {
                             Text(Strings.done)
-                                .foregroundColor(Color(.lightText))
-                                .font(Font.body.weight(.bold))
+                                .footerDoneStyle()
                         }
                         .disabled(textFieldText.trimmingCharacters(in: .whitespaces).isEmpty)
                         .opacity(textFieldText.trimmingCharacters(in: .whitespaces).isEmpty ? 0.4 : 1)

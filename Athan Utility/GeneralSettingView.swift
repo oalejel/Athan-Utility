@@ -775,8 +775,7 @@ struct GeneralSettingView: View {
                         }
                     }) {
                         Text(Strings.done)
-                            .foregroundColor(Color(.lightText))
-                            .font(Font.body.weight(.bold))
+                            .footerDoneStyle()
                     }
                     .accessibilityIdentifier("settingsDoneButton")
                 }
@@ -838,4 +837,20 @@ struct GeneralSettingView: View {
         SettingsView(parentSession: .constant(.Settings))
     }
     .environmentObject(ObservableAthanManager.shared)
+}
+
+extension View {
+    /// The bottom-corner "Done" on every settings screen. As bare text its tap target
+    /// was the word itself: fine for "Done", but Arabic "تم" is two glyphs, about
+    /// 18pt wide, and people tapping a few points off got nothing and were stuck in
+    /// Settings. 64x44 keeps the word against the screen edge (trailing alignment
+    /// flips in right-to-left) and the negative padding keeps the footer's height.
+    func footerDoneStyle() -> some View {
+        self
+            .foregroundColor(Color(.lightText))
+            .font(Font.body.weight(.bold))
+            .frame(minWidth: 64, minHeight: 44, alignment: .trailing)
+            .contentShape(Rectangle())
+            .padding(.vertical, -11)
+    }
 }

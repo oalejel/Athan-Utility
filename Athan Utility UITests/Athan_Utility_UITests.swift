@@ -165,7 +165,73 @@ extension Athan_Utility_UITests {
 
     /// Taps every control on the two-pane main screen and checks each one opens its
     /// screen and returns to the main screen. Run it with the device open.
-    func testTwoPaneControls() {
+    // Reported in Arabic: Settings' Done worked once, then stopped responding on the
+    // next visit. Round-trip several times in both directions.
+    func testSettingsDoneRepeatedly() {
+        for lang in ["ar", "en"] {
+            let app = XCUIApplication()
+            app.launchArguments += ["-UITEST_DEMO", "-AppleLanguages", "(\(lang))", "-AppleLocale", lang == "ar" ? "ar_SA" : "en_US"]
+            app.launch()
+            let settings = app.buttons["settingsButton"]
+            XCTAssertTrue(settings.waitForExistence(timeout: 20), "\(lang): main screen did not appear")
+            for round in 1...4 {
+                settings.tap()
+                if round == 1 {
+                    // Open a Featured tile first, as a real user would have: it then
+                    // collapses to a pill (demo seeding starts with all four full size).
+                    let tile = app.buttons["feature_widgets"]
+                    XCTAssertTrue(tile.waitForExistence(timeout: 5))
+                    tile.tap()
+                    let close = app.navigationBars.buttons.firstMatch
+                    XCTAssertTrue(close.waitForExistence(timeout: 5), "\(lang): widgets sheet did not open")
+                    sleep(1)
+                    close.tap()
+                    sleep(2)
+                }
+                let done = app.buttons["settingsDoneButton"]
+                XCTAssertTrue(done.waitForExistence(timeout: 5), "\(lang) round \(round): settings did not open")
+                sleep(1)
+                if round == 2 { app.swipeUp(); sleep(1) }
+                done.tap()
+                let back = settings.waitForExistence(timeout: 5) && settings.isHittable
+                if !back { attach(app, "\(lang) stuck round \(round)") }
+                XCTAssertTrue(back, "\(lang) round \(round): Done did not return to main")
+                if !back { break }
+                sleep(1)
+            }
+            app.terminate()
+        }
+    }
+
+    // A finger lands near a button, not on the pixel centre XCUITest uses. "تم" is two
+    // glyphs, so a tap a few points off missed the bare-text Done and left people stuck
+    // in Settings. Tap off-centre, toward the middle of the screen and a little low.
+    func testSettingsDoneForgivingTap() {
+        for lang in ["ar", "en"] {
+            let app = XCUIApplication()
+            app.launchArguments += ["-UITEST_DEMO", "-AppleLanguages", "(\(lang))"]
+            app.launch()
+            let settings = app.buttons["settingsButton"]
+            XCTAssertTrue(settings.waitForExistence(timeout: 20))
+            for round in 1...3 {
+                settings.tap()
+                let done = app.buttons["settingsDoneButton"]
+                XCTAssertTrue(done.waitForExistence(timeout: 5))
+                sleep(1)
+                let towardCentre: CGFloat = lang == "ar" ? 16 : -16
+                done.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                    .withOffset(CGVector(dx: towardCentre, dy: 9)).tap()
+                let back = settings.waitForExistence(timeout: 4) && settings.isHittable
+                if !back { attach(app, "\(lang) missed round \(round)") }
+                XCTAssertTrue(back, "\(lang) round \(round): off-centre tap on Done did nothing")
+                if !back { break }
+                sleep(1)
+            }
+            app.terminate()
+        }
+    }
+
+    func testTwoPaneControls() throws {
         continueAfterFailure = true
         let app = XCUIApplication()
         app.launchArguments += ["-UITEST_DEMO"]
@@ -174,6 +240,11 @@ extension Athan_Utility_UITests {
         let settings = app.buttons["settingsButton"]
         XCTAssertTrue(settings.waitForExistence(timeout: 20), "Main screen did not appear")
         attach(app, "00 main")
+        // Two-pane only: iPad, or an iPhone Duo that is unfolded. A phone (or a folded
+        // Duo) shows the single-column screen, which has no summary tiles.
+        let methodTile = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Method:")).firstMatch
+        try XCTSkipUnless(methodTile.waitForExistence(timeout: 5), "single-column layout")
         if app.buttons["feedbackButton"].exists {
             XCTAssertTrue(app.buttons["duoFeedbackPrompt"].waitForExistence(timeout: 5), "feedback prompt not shown")
         }

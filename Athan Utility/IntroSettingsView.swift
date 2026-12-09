@@ -374,8 +374,7 @@ struct IntroSettingsView: View {
                         }
                     }) {
                         Text(Strings.done)
-                            .foregroundColor(Color(.lightText))
-                            .font(Font.body.weight(.bold))
+                            .footerDoneStyle()
                     }
                 }
             }

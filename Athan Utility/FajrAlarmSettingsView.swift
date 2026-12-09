@@ -102,8 +102,7 @@ struct FajrAlarmSettingsView: View {
             Spacer()
             Button(action: saveAndExit) {
                 Text(Strings.done)
-                    .foregroundColor(Color(.lightText))
-                    .font(Font.body.weight(.bold))
+                    .footerDoneStyle()
             }
         }
         .padding()

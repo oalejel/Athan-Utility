@@ -20,8 +20,16 @@ struct MacSettingsView: View {
     @State private var isDynamic: Bool
     @State private var bellVersion = 0
     @State private var isPreviewingSound = false
+    @State private var remindersEnabled: Bool
+    @State private var reminderLeadMinutes: Int
+    @State private var reminderRepeatEnabled: Bool
+    @State private var reminderRepeatMinutes: Int
+    @State private var reminderPrayerVersion = 0
+    @State private var showReminderPrayers = false
 
     private let methods = PrayerMethod.allMethods
+    private let leadPresets = [15, 20, 25, 30]
+    private let repeatPresets = [5, 10, 15]
 
     init() {
         let ps = AthanManager.shared.prayerSettings
@@ -30,6 +38,18 @@ struct MacSettingsView: View {
         _latRule = State(initialValue: ps.latitudeRule ?? .middleOfTheNight)
         _sound = State(initialValue: AthanManager.shared.notificationSettings.selectedSound)
         _isDynamic = State(initialValue: AthanManager.shared.appearanceSettings.isDynamic)
+
+        let allSettings = AthanManager.shared.notificationSettings.settings
+        let ishaEndOn = AthanManager.shared.notificationSettings.ishaEndReminderEnabled
+            ?? (allSettings[.isha]?.reminderAlertEnabled ?? true)
+        let anyReminderOn = ishaEndOn || Prayer.allCases.contains { allSettings[$0]?.reminderAlertEnabled == true }
+        let reference = Prayer.allCases.compactMap { allSettings[$0] }.first(where: { $0.reminderAlertEnabled }) ?? allSettings[.fajr]
+        let lead = min(120, max(1, reference?.reminderOffset ?? 15))
+        let repeatVal = reference?.reminderRepeatInterval ?? 0
+        _remindersEnabled = State(initialValue: anyReminderOn)
+        _reminderLeadMinutes = State(initialValue: lead)
+        _reminderRepeatEnabled = State(initialValue: repeatVal > 0)
+        _reminderRepeatMinutes = State(initialValue: repeatVal > 0 ? min(60, repeatVal) : 5)
     }
 
     var body: some View {
@@ -102,6 +122,75 @@ struct MacSettingsView: View {
                     }
                 }
 
+                Section(
+                    header: Text(NSLocalizedString("before_prayer_ends_section", value: "Before Prayer Ends", comment: "")),
+                    footer: Text(reminderSummaryText)
+                ) {
+                    Toggle(NSLocalizedString("before_prayer_ends_toggle", value: "Notify before prayer ends", comment: ""), isOn: $remindersEnabled)
+                        .onChange(of: remindersEnabled) { enabled in
+                            applyRemindersMasterToggle(enabled)
+                        }
+
+                    if remindersEnabled {
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                Text(NSLocalizedString("before_prayer_start_label", value: "Start before next prayer", comment: ""))
+                                Spacer()
+                                Text("\(reminderLeadMinutes) min")
+                                    .foregroundColor(.secondary)
+                                    .monospacedDigit()
+                                Stepper("", value: $reminderLeadMinutes, in: 1...120)
+                                    .labelsHidden()
+                                    .onChange(of: reminderLeadMinutes) { _ in applyReminderTiming() }
+                            }
+                            HStack(spacing: 6) {
+                                ForEach(leadPresets, id: \.self) { mins in
+                                    presetPill(label: "\(mins)m", selected: reminderLeadMinutes == mins) {
+                                        reminderLeadMinutes = mins
+                                        applyReminderTiming()
+                                    }
+                                }
+                                Spacer()
+                            }
+                        }
+
+                        Toggle(NSLocalizedString("before_prayer_repeat_toggle", value: "Repeat until prayer time", comment: ""), isOn: $reminderRepeatEnabled)
+                            .onChange(of: reminderRepeatEnabled) { _ in applyReminderTiming() }
+
+                        if reminderRepeatEnabled {
+                            VStack(alignment: .leading, spacing: 8) {
+                                HStack {
+                                    Text(NSLocalizedString("before_prayer_repeat_label", value: "Repeat every", comment: ""))
+                                    Spacer()
+                                    Text("\(reminderRepeatMinutes) min")
+                                        .foregroundColor(.secondary)
+                                        .monospacedDigit()
+                                    Stepper("", value: $reminderRepeatMinutes, in: 1...60)
+                                        .labelsHidden()
+                                        .onChange(of: reminderRepeatMinutes) { _ in applyReminderTiming() }
+                                }
+                                HStack(spacing: 6) {
+                                    ForEach(repeatPresets, id: \.self) { mins in
+                                        presetPill(label: "Every \(mins)m", selected: reminderRepeatMinutes == mins) {
+                                            reminderRepeatMinutes = mins
+                                            applyReminderTiming()
+                                        }
+                                    }
+                                    Spacer()
+                                }
+                            }
+                        }
+
+                        DisclosureGroup(NSLocalizedString("before_prayer_apply_prayers", value: "Apply to Prayers", comment: ""), isExpanded: $showReminderPrayers) {
+                            ForEach(0..<6, id: \.self) { i in
+                                let p = Prayer(index: i)
+                                Toggle(reminderPrayerRowLabel(p), isOn: reminderPrayerBinding(p))
+                            }
+                            Toggle(midnightRowLabel, isOn: ishaEndReminderBinding)
+                        }
+                    }
+                }
+
                 Section(NSLocalizedString("appearance_section", value: "Appearance", comment: "")) {
                     Toggle(NSLocalizedString("dynamic_colors", value: "Dynamic colors by prayer", comment: ""), isOn: $isDynamic)
                         .onChange(of: isDynamic) { _ in applyAppearance() }
@@ -142,6 +231,51 @@ struct MacSettingsView: View {
     private var appVersion: String {
         let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—"
         return v
+    }
+
+    private var reminderSummaryText: String {
+        guard remindersEnabled else {
+            return "Off. Enable to receive notifications before each prayer window ends."
+        }
+        let interval = reminderRepeatEnabled ? reminderRepeatMinutes : 0
+        let offsets = NotificationsManager.reminderOffsets(
+            leadMinutes: reminderLeadMinutes,
+            repeatInterval: interval,
+            maxGapMinutes: nil
+        )
+        if offsets.count <= 1 {
+            let m = offsets.first ?? reminderLeadMinutes
+            return "Sends 1 notification at \(m) min before the next prayer comes in."
+        }
+        let list = offsets.map { "\($0)" }.joined(separator: ", ")
+        return "Sends \(offsets.count) notifications at \(list) min before the next prayer comes in."
+    }
+
+    private func reminderPrayerRowLabel(_ p: Prayer) -> String {
+        if p == .dhuhr || p == .fajr {
+            return p.localizedOrCustomString()
+        }
+        return "\(p.localizedOrCustomString()) (\(p.previous().localizedOrCustomString()) ends)"
+    }
+
+    private var midnightRowLabel: String {
+        let midnight = NSLocalizedString("ribbon_midnight", value: "Midnight", comment: "Islamic midnight, halfway from Maghrib to Fajr")
+        return "\(midnight) (\(Prayer.isha.localizedOrCustomString()) ends)"
+    }
+
+    @ViewBuilder
+    private func presetPill(label: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(label)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundColor(selected ? .white : .secondary)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+                .background(
+                    Capsule().fill(selected ? Color.accentColor : Color.secondary.opacity(0.18))
+                )
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Apply
@@ -211,6 +345,72 @@ struct MacSettingsView: View {
                 AthanManager.shared.notificationSettings = ns
                 AthanManager.shared.reloadSettingsAndNotifications()
                 bellVersion += 1
+            }
+        )
+    }
+
+    private func applyRemindersMasterToggle(_ enabled: Bool) {
+        guard let ns = AthanManager.shared.notificationSettings.copy() as? NotificationSettings else { return }
+        let interval = reminderRepeatEnabled ? reminderRepeatMinutes : 0
+        for p in Prayer.allCases {
+            guard let s = ns.settings[p] else { continue }
+            s.reminderAlertEnabled = enabled
+            s.reminderOffset = reminderLeadMinutes
+            s.reminderRepeatInterval = interval
+        }
+        ns.ishaEndReminderEnabled = enabled
+        AthanManager.shared.notificationSettings = ns
+        AthanManager.shared.reloadSettingsAndNotifications()
+        reminderPrayerVersion += 1
+    }
+
+    private func applyReminderTiming() {
+        guard let ns = AthanManager.shared.notificationSettings.copy() as? NotificationSettings else { return }
+        let interval = reminderRepeatEnabled ? reminderRepeatMinutes : 0
+        for p in Prayer.allCases {
+            guard let s = ns.settings[p] else { continue }
+            s.reminderOffset = reminderLeadMinutes
+            s.reminderRepeatInterval = interval
+        }
+        AthanManager.shared.notificationSettings = ns
+        AthanManager.shared.reloadSettingsAndNotifications()
+    }
+
+    private func reminderPrayerBinding(_ p: Prayer) -> Binding<Bool> {
+        Binding(
+            get: {
+                _ = reminderPrayerVersion
+                return AthanManager.shared.notificationSettings.settings[p]?.reminderAlertEnabled ?? false
+            },
+            set: { newVal in
+                guard let ns = AthanManager.shared.notificationSettings.copy() as? NotificationSettings,
+                      let s = ns.settings[p] else { return }
+                s.reminderAlertEnabled = newVal
+                s.reminderOffset = reminderLeadMinutes
+                s.reminderRepeatInterval = reminderRepeatEnabled ? reminderRepeatMinutes : 0
+                AthanManager.shared.notificationSettings = ns
+                AthanManager.shared.reloadSettingsAndNotifications()
+                reminderPrayerVersion += 1
+                let ishaEndOn = ns.ishaEndReminderEnabled ?? (ns.settings[.isha]?.reminderAlertEnabled ?? true)
+                remindersEnabled = ishaEndOn || Prayer.allCases.contains { ns.settings[$0]?.reminderAlertEnabled == true }
+            }
+        )
+    }
+
+    private var ishaEndReminderBinding: Binding<Bool> {
+        Binding(
+            get: {
+                _ = reminderPrayerVersion
+                let ns = AthanManager.shared.notificationSettings
+                return ns.ishaEndReminderEnabled ?? (ns.settings[.isha]?.reminderAlertEnabled ?? true)
+            },
+            set: { newVal in
+                guard let ns = AthanManager.shared.notificationSettings.copy() as? NotificationSettings else { return }
+                ns.ishaEndReminderEnabled = newVal
+                AthanManager.shared.notificationSettings = ns
+                AthanManager.shared.reloadSettingsAndNotifications()
+                reminderPrayerVersion += 1
+                remindersEnabled = newVal || Prayer.allCases.contains { ns.settings[$0]?.reminderAlertEnabled == true }
             }
         )
     }

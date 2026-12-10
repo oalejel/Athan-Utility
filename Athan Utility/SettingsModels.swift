@@ -36,6 +36,8 @@ class AlarmSetting: Codable {
     var athanSoundEnabled = true
     var reminderAlertEnabled = true
     var reminderOffset = 15
+    // Minutes between repeated pre-prayer reminders (0 or nil = fire once at reminderOffset).
+    var reminderRepeatInterval: Int? = 0
     var athanOffset: Int? = 0
     var playExtendedSound: Bool? = false
 }
@@ -218,6 +220,9 @@ class NotificationSettings: Codable, NSCopying {
     
     var selectedSound: Sounds
     var settings: [Prayer:AlarmSetting]
+    // Separate toggle for "Isha ends" reminders anchored to Islamic midnight
+    // (midpoint between Maghrib and next day's Fajr). Optional for archive compatibility.
+    var ishaEndReminderEnabled: Bool? = true
     static let archiveName = "notificationsettings"
 
     /// One switch for "notify me, but don't play the athan". The notification still
@@ -240,6 +245,7 @@ class NotificationSettings: Codable, NSCopying {
 
     func copy(with zone: NSZone? = nil) -> Any {
         let copy = NotificationSettings(settings: settings, selectedSound: selectedSound)
+        copy.ishaEndReminderEnabled = ishaEndReminderEnabled
         return copy
     }
     

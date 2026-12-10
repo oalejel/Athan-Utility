@@ -424,3 +424,20 @@
 "duo_feedback_prompt" = "欢迎分享你在 iPhone Duo 上的使用体验";
 "duo_feedback_subject" = "iPhone Duo 上的 Athan Utility";
 "copy_email_address" = "拷贝地址";
+
+/* Large clock (iPad / iPhone Duo main screen) */
+"large_clock_title" = "大时钟";
+"large_clock_main_screen" = "主屏幕";
+"large_clock_panel_clock" = "大时钟";
+"large_clock_panel_summary" = "设置摘要";
+"large_clock_style" = "样式";
+"large_clock_style_glass" = "玻璃";
+"large_clock_style_light" = "浅色";
+"large_clock_style_clear" = "透明";
+"large_clock_numerals" = "数字";
+"large_clock_numerals_western" = "西方";
+"large_clock_numerals_arabic" = "阿拉伯";
+"large_clock_numerals_persian" = "波斯和乌尔都";
+"large_clock_color" = "颜色";
+"large_clock_seconds" = "秒针";
+"large_clock_digital" = "中间显示数字时间";

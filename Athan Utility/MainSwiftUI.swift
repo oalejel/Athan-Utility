@@ -88,6 +88,7 @@ struct MainSwiftUI: View {
     @ObservedObject var dayProgressState = DayProgressState()
     @ObservedObject var dayBrowse = DayBrowseState.shared
     @ObservedObject var hijriCallout = HijriCalloutState.shared
+    @ObservedObject var largeClock = LargeClockSettings.shared
     @State var minuteTimer: Timer? = nil
     
     @State var settingsToggled = false
@@ -780,32 +781,89 @@ struct MainSwiftUI: View {
     /// Trailing: the date, the Qibla, and the day's schedule. Sized off the window, never
     /// the screen or orientation: the inner display ignores supported orientations and
     /// can be either way up.
+    /// iPad with the big clock: headers on top, then the clock and the six times side by
+    /// side in one square-high row, so the times keep their natural spacing.
+    private var showsPadClock: Bool { !isDuoOpen && largeClock.panel == .clock }
+
+    private func paneLeadingHeader(_ pane: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .center, spacing: 16) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(dayProgressState.nonOptionalPreviewPrayer.localizedOrCustomString())
+                        .font(.system(size: min(48, pane * 0.115), weight: .bold))
+                        .foregroundColor(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .id("title" + dayProgressState.nonOptionalPreviewPrayer.stringValue())
+                    countdownLine
+                }
+                Spacer(minLength: 0)
+                MoonView3D()
+                    .frame(width: min(96, pane * 0.24), height: min(96, pane * 0.24))
+                    .shadow(radius: 3)
+                    .flipsForRightToLeftLayoutDirection(false)
+            }
+            currentPrayerProgressBar
+                .frame(height: 10)
+        }
+    }
+
+    private var paneTrailingHeader: some View {
+        HStack(alignment: .top) {
+            TwoPaneDateHeader()
+            Spacer(minLength: 8)
+            VStack(alignment: .trailing, spacing: 4) {
+                QiblaPointerView(angle: $manager.currentHeading, qiblaAngle: $manager.qiblaHeading)
+                    .frame(width: 52, height: 52)
+                Text(String(format: NSLocalizedString("qibla_degrees", value: "Qibla %d°", comment: "Qibla bearing from north"),
+                            Int(manager.qiblaHeading.rounded())).uppercased())
+                    .font(.system(size: 12, weight: .semibold))
+                    .tracking(0.5)
+                    .foregroundColor(.white.opacity(0.7))
+                    .fixedSize()
+            }
+            .accessibilityElement(children: .combine)
+        }
+    }
+
     private func twoPaneLayout(_ g: GeometryProxy) -> some View {
         let gutter = min(80, g.size.width * 0.084)
         let pane = (g.size.width - 84 - gutter) / 2
         let cellFont = Font.system(size: min(32, pane * 0.076), weight: .bold)
         let browsing = dayBrowse.offset != 0
         return VStack(alignment: .leading, spacing: 14) {
+            if showsPadClock {
+                HStack(alignment: .top, spacing: gutter) {
+                    paneLeadingHeader(pane).frame(width: pane)
+                    paneTrailingHeader.frame(width: pane)
+                }
+                .zIndex(1) // the Hijri callout drops over the times below
+
+                GeometryReader { row in
+                    let side = max(0, min(pane - 24, row.size.height - 16))
+                    HStack(alignment: .center, spacing: gutter) {
+                        // Tapping the clock opens its settings (style, numerals, color).
+                        Button {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            settingsInitialSection = .LargeClock
+                            settingsScrollTarget = nil
+                            withAnimation { currentView = .Settings }
+                        } label: {
+                            LargeClockView(timeZone: LocationSettings.shared.timeZone)
+                                .frame(width: side, height: side)
+                        }
+                        .buttonStyle(.plain)
+                        .frame(width: pane)
+                        timesList(cellFont: cellFont)
+                            .frame(width: pane, height: side)
+                    }
+                    .frame(width: row.size.width, height: row.size.height)
+                }
+                .transition(.opacity)
+            } else {
             HStack(alignment: .top, spacing: gutter) {
                 VStack(alignment: .leading, spacing: 14) {
-                    HStack(alignment: .center, spacing: 16) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(dayProgressState.nonOptionalPreviewPrayer.localizedOrCustomString())
-                                .font(.system(size: min(48, pane * 0.115), weight: .bold))
-                                .foregroundColor(.white)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.6)
-                                .id("title" + dayProgressState.nonOptionalPreviewPrayer.stringValue())
-                            countdownLine
-                        }
-                        Spacer(minLength: 0)
-                        MoonView3D()
-                            .frame(width: min(96, pane * 0.24), height: min(96, pane * 0.24))
-                            .shadow(radius: 3)
-                            .flipsForRightToLeftLayoutDirection(false)
-                    }
-                    currentPrayerProgressBar
-                        .frame(height: 10)
+                    paneLeadingHeader(pane)
                     Spacer(minLength: 0)
                     SettingsSummaryGrid(refreshKey: manager.todayTimes.asr,
                                         showsPrayerLog: isDuoOpen) { section, target in
@@ -819,22 +877,8 @@ struct MainSwiftUI: View {
                 .frame(maxHeight: .infinity, alignment: .top)
 
                 VStack(alignment: .leading, spacing: 10) {
-                    HStack(alignment: .top) {
-                        TwoPaneDateHeader()
-                        Spacer(minLength: 8)
-                        VStack(alignment: .trailing, spacing: 4) {
-                            QiblaPointerView(angle: $manager.currentHeading, qiblaAngle: $manager.qiblaHeading)
-                                .frame(width: 52, height: 52)
-                            Text(String(format: NSLocalizedString("qibla_degrees", value: "Qibla %d°", comment: "Qibla bearing from north"),
-                                        Int(manager.qiblaHeading.rounded())).uppercased())
-                                .font(.system(size: 12, weight: .semibold))
-                                .tracking(0.5)
-                                .foregroundColor(.white.opacity(0.7))
-                                .fixedSize()
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
-                    .zIndex(1) // the Hijri callout drops over the list below
+                    paneTrailingHeader
+                        .zIndex(1) // the Hijri callout drops over the list below
                     timesList(cellFont: cellFont)
                         .padding(.top, 6)
                 }
@@ -843,6 +887,8 @@ struct MainSwiftUI: View {
             }
             .frame(maxHeight: .infinity)
             .zIndex(1)
+            .transition(.opacity)
+            }
 
             DayRibbonView(times: dayBrowse.times ?? manager.todayTimes,
                           now: browsing ? nil : athanNow(),

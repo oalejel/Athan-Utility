@@ -419,3 +419,20 @@
 "duo_feedback_prompt" = "Lütfen iPhone Duo deneyimiyle ilgili geri bildiriminizi paylaşın";
 "duo_feedback_subject" = "iPhone Duo'da Athan Utility";
 "copy_email_address" = "Adresi Kopyala";
+
+/* Large clock (iPad / iPhone Duo main screen) */
+"large_clock_title" = "Büyük Saat";
+"large_clock_main_screen" = "Ana ekran";
+"large_clock_panel_clock" = "Büyük saat";
+"large_clock_panel_summary" = "Ayarlar özeti";
+"large_clock_style" = "Stil";
+"large_clock_style_glass" = "Cam";
+"large_clock_style_light" = "Açık";
+"large_clock_style_clear" = "Saydam";
+"large_clock_numerals" = "Rakamlar";
+"large_clock_numerals_western" = "Batı";
+"large_clock_numerals_arabic" = "Arapça";
+"large_clock_numerals_persian" = "Farsça ve Urduca";
+"large_clock_color" = "Renk";
+"large_clock_seconds" = "Saniye ibresi";
+"large_clock_digital" = "Ortada dijital saat";

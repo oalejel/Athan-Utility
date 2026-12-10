@@ -57,6 +57,7 @@ struct GeneralSettingView: View {
     let latitudeRules = HighLatitudeRule.allCases
     
     @State var contentOffset = CGFloat(0)
+    @Environment(\.horizontalSizeClass) private var hSizeClass
     @Binding var savedOffset: CGFloat
     @Binding var scrollTarget: SettingsScrollTarget?
     @State var scrollHeight = CGFloat(300) // to be adjusted on appearance
@@ -209,6 +210,36 @@ struct GeneralSettingView: View {
                                         })
                                         .buttonStyle(ScalingButtonStyle())
                                         
+                                        // The big clock is on the iPad's two-pane main screen only;
+                                        // iPhone Duo keeps its summary.
+                                        if hSizeClass == .regular && !isMac && UIDevice.current.userInterfaceIdiom == .pad {
+                                            Button(action: {
+                                                withAnimation {
+                                                    activeSettingsSection = .LargeClock
+                                                }
+                                            }, label: {
+                                                HStack {
+                                                    Text(Strings.largeClock)
+                                                        .font(.headline)
+                                                        .bold()
+                                                        .foregroundColor(.white)
+                                                        .lineLimit(1)
+
+                                                    Spacer()
+
+                                                    Image(systemName: "clock")
+                                                        .foregroundColor(.white.opacity(0.8))
+                                                    Image(systemName: "chevron.right")
+                                                        .foregroundColor(.white)
+                                                        .font(Font.headline.weight(.bold))
+                                                        .flipsForRightToLeftLayoutDirection(true)
+                                                }
+                                                .padding()
+                                            })
+                                            .buttonStyle(ScalingButtonStyle())
+                                            .accessibilityIdentifier("largeClockSettingsRow")
+                                        }
+
                                         Button(action: {
                                             withAnimation {
                                                 activeSettingsSection = .CustomNames

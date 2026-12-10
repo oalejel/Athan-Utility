@@ -399,3 +399,20 @@
 "duo_feedback_prompt" = "Bitte teile uns dein Feedback zum iPhone Duo mit";
 "duo_feedback_subject" = "Athan Utility auf dem iPhone Duo";
 "copy_email_address" = "Adresse kopieren";
+
+/* Large clock (iPad / iPhone Duo main screen) */
+"large_clock_title" = "Große Uhr";
+"large_clock_main_screen" = "Hauptbildschirm";
+"large_clock_panel_clock" = "Große Uhr";
+"large_clock_panel_summary" = "Übersicht der Einstellungen";
+"large_clock_style" = "Stil";
+"large_clock_style_glass" = "Glas";
+"large_clock_style_light" = "Hell";
+"large_clock_style_clear" = "Klar";
+"large_clock_numerals" = "Ziffern";
+"large_clock_numerals_western" = "Westlich";
+"large_clock_numerals_arabic" = "Arabisch";
+"large_clock_numerals_persian" = "Persisch und Urdu";
+"large_clock_color" = "Farbe";
+"large_clock_seconds" = "Sekundenzeiger";
+"large_clock_digital" = "Digitale Uhrzeit in der Mitte";

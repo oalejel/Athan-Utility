@@ -12,6 +12,7 @@ class Strings {
     static var appearance = NSLocalizedString("Appearance", comment: "")
     static var colors = NSLocalizedString("Colors", comment: "")
     static var customPrayerNames = NSLocalizedString("custom.names", comment: "")
+    static var largeClock = NSLocalizedString("large_clock_title", value: "Large Clock", comment: "Settings page for the big clock on iPad / iPhone Duo")
     
     static var customNamesDescription = NSLocalizedString("custom.names.description", comment: "")
     

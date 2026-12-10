@@ -138,6 +138,11 @@ enum SnapshotSupport {
         // so a machine that had explored some features produced a half-shrunken grid in
         // the Settings screenshot. Reset it so the set is identical everywhere.
         AdoptedFeature.saveDone([])
+        // Default large-clock look, so iPad screenshots don't inherit a previous run's
+        // style or numerals.
+        for k in ["largeClock.panel", "largeClock.style", "largeClock.numerals", "largeClock.tint", "largeClock.seconds"] {
+            UserDefaults.standard.removeObject(forKey: k)
+        }
 
         // A notice persisted by an earlier ordinary run would still surface on launch.
         AthanManager.shared.acknowledgeMethodUpdate()

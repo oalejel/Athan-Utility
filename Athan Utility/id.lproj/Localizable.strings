@@ -396,3 +396,20 @@
 "duo_feedback_prompt" = "Silakan bagikan masukan tentang pengalaman di iPhone Duo";
 "duo_feedback_subject" = "Athan Utility di iPhone Duo";
 "copy_email_address" = "Salin Alamat";
+
+/* Large clock (iPad / iPhone Duo main screen) */
+"large_clock_title" = "Jam Besar";
+"large_clock_main_screen" = "Layar utama";
+"large_clock_panel_clock" = "Jam besar";
+"large_clock_panel_summary" = "Ringkasan pengaturan";
+"large_clock_style" = "Gaya";
+"large_clock_style_glass" = "Kaca";
+"large_clock_style_light" = "Terang";
+"large_clock_style_clear" = "Transparan";
+"large_clock_numerals" = "Angka";
+"large_clock_numerals_western" = "Latin";
+"large_clock_numerals_arabic" = "Arab";
+"large_clock_numerals_persian" = "Persia & Urdu";
+"large_clock_color" = "Warna";
+"large_clock_seconds" = "Jarum detik";
+"large_clock_digital" = "Waktu digital di tengah";

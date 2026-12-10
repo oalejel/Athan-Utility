@@ -231,6 +231,54 @@ extension Athan_Utility_UITests {
         }
     }
 
+
+    // iPad: the big clock replaces the summary tiles; tapping it opens its settings,
+    // and every style, numeral and color choice applies live.
+    func testLargeClock() throws {
+        for lang in ["en", "ar"] {
+            let app = XCUIApplication()
+            app.launchArguments += ["-UITEST_DEMO", "-AppleLanguages", "(\(lang))"]
+            app.launch()
+            let clock = app.descendants(matching: .any)["largeClock"].firstMatch
+            guard app.buttons["settingsButton"].waitForExistence(timeout: 20) else { XCTFail("no main screen"); return }
+            if lang == "en" {
+                try XCTSkipUnless(clock.waitForExistence(timeout: 5), "no large clock on this layout")
+            }
+            sleep(2)
+            attach(app, "\(lang) main clock")
+            clock.tap()
+            XCTAssertTrue(app.buttons["largeClockDoneButton"].waitForExistence(timeout: 5), "clock settings did not open")
+            sleep(1)
+            attach(app, "\(lang) clock settings")
+            for id in ["largeClockStyle_light", "largeClockNumerals_arabic", "largeClockStyle_clear",
+                       "largeClockTint_gold", "largeClockNumerals_persian", "largeClockStyle_glass",
+                       "largeClockTint_mint", "largeClockNumerals_western", "largeClockStyle_light"] {
+                let b = app.buttons[id]
+                XCTAssertTrue(b.waitForExistence(timeout: 3), "\(id) missing")
+                b.tap()
+                usleep(900_000)
+                if id == "largeClockNumerals_arabic" || id == "largeClockStyle_clear" { attach(app, "\(lang) \(id)") }
+            }
+            let digital = app.switches["largeClockDigitalToggle"]
+            XCTAssertTrue(digital.waitForExistence(timeout: 3), "digital toggle missing")
+            digital.switches.firstMatch.exists ? digital.switches.firstMatch.tap() : digital.tap()
+            sleep(1)
+            attach(app, "\(lang) light digital")
+            app.buttons["largeClockDoneButton"].tap()
+            XCTAssertTrue(app.buttons["settingsDoneButton"].waitForExistence(timeout: 5), "did not return to Settings")
+            XCTAssertTrue(app.buttons["largeClockSettingsRow"].exists, "Large Clock row missing in Settings")
+            app.buttons["settingsDoneButton"].tap()
+            XCTAssertTrue(clock.waitForExistence(timeout: 5), "clock gone after settings")
+            sleep(2)
+            attach(app, "\(lang) main after")
+            XCUIDevice.shared.orientation = .landscapeLeft
+            sleep(2)
+            attach(app, "\(lang) main landscape")
+            XCUIDevice.shared.orientation = .portrait
+            app.terminate()
+        }
+    }
+
     func testTwoPaneControls() throws {
         continueAfterFailure = true
         let app = XCUIApplication()

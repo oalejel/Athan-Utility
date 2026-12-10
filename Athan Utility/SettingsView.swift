@@ -12,7 +12,7 @@ import StoreKit
 
 
 enum SettingsSectionType {
-    case General, Sounds, Prayer(Prayer), CalculationMethod, CustomNames, Colors, FajrAlarm
+    case General, Sounds, Prayer(Prayer), CalculationMethod, CustomNames, Colors, FajrAlarm, LargeClock
 }
 
 /// A group on the General settings page that can be scrolled to when Settings opens.
@@ -82,6 +82,10 @@ struct SettingsView: View {
                     .interactiveBack(offset: $backDrag, width: g.size.width) { activeSection = .General }
             case .FajrAlarm:
                 FajrAlarmSettingsView(activeSection: $activeSection)
+                    .transition(.move(edge: .trailing))
+                    .interactiveBack(offset: $backDrag, width: g.size.width) { activeSection = .General }
+            case .LargeClock:
+                LargeClockSettingsView(activeSection: $activeSection)
                     .transition(.move(edge: .trailing))
                     .interactiveBack(offset: $backDrag, width: g.size.width) { activeSection = .General }
             }

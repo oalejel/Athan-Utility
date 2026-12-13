@@ -490,6 +490,9 @@ class AthanManager: NSObject, CLLocationManagerDelegate {
         //        print("new prayer | \(currentPrayer!) -> \(todayTimes.nextPrayer() ?? .fajr)")
         //        assert(currentPrayer != (todayTimes.nextPrayer() ?? .fajr))
         watchForImminentPrayerUpdate()
+        #if targetEnvironment(macCatalyst)
+        reloadSettingsAndNotifications()
+        #endif
     }
     
     @objc func fifteenMinsLeft() {

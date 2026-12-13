@@ -43,6 +43,36 @@ class NotificationsManager {
 //        return nil
 //    }
     
+    /// Computes reminder offsets (in minutes before prayer time) starting at `leadMinutes`
+    /// and stepping down by `repeatInterval` until reaching 0. `repeatInterval <= 0` fires once.
+    static func reminderOffsets(leadMinutes: Int, repeatInterval: Int, maxGapMinutes: Int?) -> [Int] {
+        guard leadMinutes > 0 else { return [] }
+        var effectiveLead = leadMinutes
+        if let gap = maxGapMinutes, gap > 0, effectiveLead >= gap {
+            effectiveLead = max(1, gap - 1)
+        }
+        guard repeatInterval > 0 else { return [effectiveLead] }
+        var offsets: [Int] = []
+        var current = effectiveLead
+        while current > 0 {
+            offsets.append(current)
+            current -= repeatInterval
+        }
+        return offsets
+    }
+
+    static func reminderTitle(for incomingPrayer: Prayer, minutesLeft: String) -> String {
+        if incomingPrayer == .dhuhr || incomingPrayer == .fajr {
+            return "\(incomingPrayer.localizedOrCustomString()) in \(minutesLeft)m"
+        }
+        return "\(incomingPrayer.previous().localizedOrCustomString()) ends in \(minutesLeft)m"
+    }
+
+    /// Islamic midnight: exact midpoint between Maghrib and the following day's Fajr.
+    static func islamicMidnight(maghrib: Date, nextFajr: Date) -> Date {
+        maghrib.addingTimeInterval(nextFajr.timeIntervalSince(maghrib) / 2.0)
+    }
+
     // generate as many notificiations as possible for the prayer
     static func createNotifications(coordinate: CLLocationCoordinate2D,
                                     calculationMethod: CalculationMethod,
@@ -94,8 +124,70 @@ class NotificationsManager {
                 #warning("change this to use a number formatter or something")
                 
                 // loop over 5 days worth of times
-                var noteCount = 0
+                // Collect and sort chronologically before capping to stay within the
+                // 64-pending-notification system limit when repeating reminders are enabled.
+                var scheduledRequests: [(Date, UNNotificationRequest)] = []
+                let now = Date()
                 let lastOffset = 4
+                let midnightEnabled = noteSettings.ishaEndReminderEnabled
+                    ?? (noteSettings.settings[.isha]?.reminderAlertEnabled ?? true)
+                let midnightLabel = NSLocalizedString("ribbon_midnight", value: "Midnight", comment: "Islamic midnight, halfway from Maghrib to Fajr")
+
+                func enqueueIshaEndReminders(nightTimes: PrayerTimes, nextMorningTimes: PrayerTimes, locationCalendar: Calendar) {
+                    guard midnightEnabled, let ishaSetting = noteSettings.settings[.isha] else { return }
+                    let midnightDate = islamicMidnight(maghrib: nightTimes.maghrib, nextFajr: nextMorningTimes.fajr)
+                    guard midnightDate > now else { return }
+
+                    let gapMinutes: Int? = midnightDate > nightTimes.isha
+                        ? Int(midnightDate.timeIntervalSince(nightTimes.isha) / 60)
+                        : nil
+                    let offsets = reminderOffsets(
+                        leadMinutes: ishaSetting.reminderOffset,
+                        repeatInterval: ishaSetting.reminderRepeatInterval ?? 0,
+                        maxGapMinutes: gapMinutes
+                    )
+                    let midnightDateString = df.string(from: midnightDate)
+                    for minuteOffset in offsets {
+                        let preDate = midnightDate.addingTimeInterval(TimeInterval(-minuteOffset * 60))
+                        guard preDate > now else { continue }
+
+                        let preNoteContent = UNMutableNotificationContent()
+                        preNoteContent.categoryIdentifier = "reminder"
+                        preNoteContent.userInfo = ["intendedFireDate": preDate, "intendedDate": midnightDate]
+                        let preNoteComponents = locationCalendar.dateComponents([.year, .month, .day, .hour, .minute, .second, .timeZone, .calendar], from: preDate)
+                        let preNoteTrigger = UNCalendarNotificationTrigger(dateMatching: preNoteComponents, repeats: false)
+
+                        #if targetEnvironment(macCatalyst)
+                        preNoteContent.sound = noteSettings.silentMode ? nil : .default
+                        #else
+                        preNoteContent.sound = .default
+                        #endif
+
+                        let localizedMinutes = NumberFormatter.localizedString(from: NSNumber(value: minuteOffset), number: .none)
+                        preNoteContent.title = "\(Prayer.isha.localizedOrCustomString()) ends in \(localizedMinutes)m"
+                        preNoteContent.body = String(format: Strings.reminderNotificationMessage,
+                                                     localizedMinutes,
+                                                     midnightLabel,
+                                                     shortLocationName,
+                                                     midnightDateString)
+
+                        let preNoteID = "pre_note_IshaEnd_\(preNoteComponents.day!)_\(preNoteComponents.hour!)_\(preNoteComponents.minute!)_\(minuteOffset)"
+                        let preNoteRequest = UNNotificationRequest(identifier: preNoteID, content: preNoteContent, trigger: preNoteTrigger)
+                        scheduledRequests.append((preDate, preNoteRequest))
+                    }
+                }
+
+                // Handle the case where yesterday's Islamic midnight falls after 12:00 AM today.
+                if midnightEnabled {
+                    var yesterdayCal = Calendar.current
+                    yesterdayCal.timeZone = AthanManager.shared.locationSettings.timeZone
+                    if let yesterdayDate = Calendar.current.date(byAdding: .day, value: -1, to: now),
+                       let yesterdayTimes = AthanManager.shared.calculateTimes(referenceDate: yesterdayDate, customCoordinate: coordinate, customTimeZone: AthanManager.shared.locationSettings.timeZone, adjustments: noteSettings.adjustments()),
+                       let todayTimesForMidnight = AthanManager.shared.calculateTimes(referenceDate: now, customCoordinate: coordinate, customTimeZone: AthanManager.shared.locationSettings.timeZone, adjustments: noteSettings.adjustments()) {
+                        enqueueIshaEndReminders(nightTimes: yesterdayTimes, nextMorningTimes: todayTimesForMidnight, locationCalendar: yesterdayCal)
+                    }
+                }
+
                 for dayOffset in 0..<(lastOffset + 1) {
                     let calcDate = Calendar.current.date(byAdding: .day, value: dayOffset, to: Date())!
                     let isFinalDayOfNotifications = lastOffset == dayOffset
@@ -142,7 +234,7 @@ class NotificationsManager {
                         // change, including toggling a single bell — delivered an athan
                         // for a prayer that was hours ago. Skips the pre-prayer reminder
                         // below too, since that fires even earlier.
-                        guard prayerDate > Date() else { continue }
+                        guard prayerDate > now else { continue }
 
                         let dateString = df.string(from: prayerDate)
                         
@@ -200,67 +292,62 @@ class NotificationsManager {
                             // create request, and make sure it is added on the main thread (there was an issue before with the old UINotificationCenter. test for whether this is needed)
                             let noteID = "standard_note_\(dateComp.day!)_\(dateComp.hour!)_\(dateComp.minute!)"
                             let noteRequest = UNNotificationRequest(identifier: noteID, content: noteContent, trigger: noteTrigger)
-                            center.add(noteRequest) {_ in /*print(p.localizedOrCustomString(), "d: ", dateComp.day!, " \(dateComp.hour!):\(dateComp.minute!)")*/ }
-                            noteCount += 1
+                            scheduledRequests.append((prayerDate, noteRequest))
                         }
                         
-                        // if user would ALSO like to get notified 15 minutes prior
+                        // Pre-prayer / before-prayer-ends reminders (single or repeating)
                         if setting.reminderAlertEnabled {
-                            // adding a reminder for 15 minutes before the actual prayer time
-                            
-                            // if the offset is too large, then default to 15 minutes
-                            var minuteOffset = setting.reminderOffset
-                            if p.previous() != .isha { // almost always safe to assume time between isha and fajr is large enough
+                            var gapMinutes: Int? = nil
+                            if p.previous() != .isha {
                                 let previousDate = times.time(for: p.previous())
-                                let interval = Int(prayerDate.timeIntervalSince(previousDate) / 60)
-                                if interval < minuteOffset {
-                                    if interval > 15 {
-                                        minuteOffset = 15
-                                    } else {
-                                        minuteOffset = interval / 2
-                                    }
-                                }
+                                gapMinutes = Int(prayerDate.timeIntervalSince(previousDate) / 60)
                             }
-                           
-                            let preNoteContent = UNMutableNotificationContent()
-                            preNoteContent.categoryIdentifier = "reminder"
-                            let preDate = Calendar.current.date(byAdding: .minute, value: -1 * minuteOffset, to: prayerDate)!
-                            preNoteContent.userInfo = ["intendedFireDate": preDate]
-                            let preNoteComponents = locationCalendar.dateComponents([.year, .month, .day, .hour, .minute, .second, .timeZone, .calendar], from: preDate)
-                            
-                            let preNoteTrigger = UNCalendarNotificationTrigger(dateMatching: preNoteComponents, repeats: false)
-                            
-                            // Standard tone for the reminder. On Mac, a prayer whose athan is off (Silent mode)
-                            // keeps its reminder silent too.
-                            #if targetEnvironment(macCatalyst)
-                            preNoteContent.sound = setting.athanSoundEnabled ? .default : nil
-                            #else
-                            preNoteContent.sound = .default
-                            #endif
-                            
-                            let localizedMinutes = NumberFormatter.localizedString(from: NSNumber(value: setting.reminderOffset), number: .none)
-                            let reminderMessage = Strings.reminderNotificationMessage
-                            var alertString = String(format: reminderMessage,
-                                                 localizedMinutes,
-                                                 p.localizedString(),
-                                                 shortLocationName,
-                                                 dateString)
-                            
-                            preNoteContent.body = alertString
-                            
-                            // hold onto the intended date for notification so that local notes can be handled in an accurate alert view
-                            preNoteContent.userInfo["intendedDate"] = prayerDate
-                            
-                            //create a unique time based id
-                            let preNoteID = "pre_note_\(preNoteComponents.day!)_\(preNoteComponents.hour!)_\(preNoteComponents.minute!)"
-                            
-                            let preNoteRequest = UNNotificationRequest(identifier: preNoteID, content: preNoteContent, trigger: preNoteTrigger)
-                            center.add(preNoteRequest) {_ in /*print("R: ", p.localizedString(), "d: ", preNoteComponents.day!, " \(preNoteComponents.hour!):\(preNoteComponents.minute!)")*/ }
-                            noteCount += 1
+                            let offsets = reminderOffsets(
+                                leadMinutes: setting.reminderOffset,
+                                repeatInterval: setting.reminderRepeatInterval ?? 0,
+                                maxGapMinutes: gapMinutes
+                            )
+                            for minuteOffset in offsets {
+                                let preDate = prayerDate.addingTimeInterval(TimeInterval(-minuteOffset * 60))
+                                guard preDate > now else { continue }
+
+                                let preNoteContent = UNMutableNotificationContent()
+                                preNoteContent.categoryIdentifier = "reminder"
+                                preNoteContent.userInfo = ["intendedFireDate": preDate, "intendedDate": prayerDate]
+                                let preNoteComponents = locationCalendar.dateComponents([.year, .month, .day, .hour, .minute, .second, .timeZone, .calendar], from: preDate)
+                                let preNoteTrigger = UNCalendarNotificationTrigger(dateMatching: preNoteComponents, repeats: false)
+
+                                // Standard tone for the reminder. On Mac, Silent mode silences reminders too;
+                                // Sunrise has athanSoundEnabled=false by default, so follow global silentMode for it.
+                                #if targetEnvironment(macCatalyst)
+                                let playReminderSound = (p == .sunrise) ? !noteSettings.silentMode : setting.athanSoundEnabled
+                                preNoteContent.sound = playReminderSound ? .default : nil
+                                #else
+                                preNoteContent.sound = .default
+                                #endif
+
+                                let localizedMinutes = NumberFormatter.localizedString(from: NSNumber(value: minuteOffset), number: .none)
+                                preNoteContent.title = reminderTitle(for: p, minutesLeft: localizedMinutes)
+                                let reminderMessage = Strings.reminderNotificationMessage
+                                preNoteContent.body = String(format: reminderMessage,
+                                                             localizedMinutes,
+                                                             p.localizedOrCustomString(),
+                                                             shortLocationName,
+                                                             dateString)
+
+                                let preNoteID = "pre_note_\(p.stringValue())_\(preNoteComponents.day!)_\(preNoteComponents.hour!)_\(preNoteComponents.minute!)_\(minuteOffset)"
+                                let preNoteRequest = UNNotificationRequest(identifier: preNoteID, content: preNoteContent, trigger: preNoteTrigger)
+                                scheduledRequests.append((preDate, preNoteRequest))
+                            }
                         }
                     }
+                    enqueueIshaEndReminders(nightTimes: times, nextMorningTimes: sequentialDayTimes, locationCalendar: locationCalendar)
                 }
-                print(noteCount, " NOTIFICATIONS SUBMITTED TO NC")
+                let sorted = scheduledRequests.sorted { $0.0 < $1.0 }.prefix(60)
+                for (_, req) in sorted {
+                    center.add(req) { _ in }
+                }
+                print(sorted.count, " NOTIFICATIONS SUBMITTED TO NC")
             }
         }
     }
@@ -294,9 +381,10 @@ class NotificationsManager {
         print("supported=\(WCSession.isSupported()) isPaired=\(session?.isPaired ?? false) isWatchAppInstalled=\(session?.isWatchAppInstalled ?? false) isReachable=\(session?.isReachable ?? false) activationState=\(String(describing: session?.activationState.rawValue))")
 
         print("=== NotificationSettings.shared.settings (offset in minutes) ===")
+        print("ishaEndReminderEnabled=\(String(describing: NotificationSettings.shared.ishaEndReminderEnabled))")
         for p in Prayer.allCases {
             guard let s = NotificationSettings.shared.settings[p] else { continue }
-            print("\(p.stringValue()): athanAlertEnabled=\(s.athanAlertEnabled) reminderAlertEnabled=\(s.reminderAlertEnabled) reminderOffset=\(s.reminderOffset) athanOffset=\(s.athanOffset ?? 0)")
+            print("\(p.stringValue()): athanAlertEnabled=\(s.athanAlertEnabled) reminderAlertEnabled=\(s.reminderAlertEnabled) reminderOffset=\(s.reminderOffset) repeatInterval=\(s.reminderRepeatInterval ?? 0) athanOffset=\(s.athanOffset ?? 0)")
         }
 
         UNUserNotificationCenter.current().getPendingNotificationRequests { requests in

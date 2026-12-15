@@ -464,14 +464,15 @@ struct DayRibbonView: View, Equatable {
     let now: Date?
     let current: Prayer?
     let timeZone: TimeZone
+    /// Taller on iPad, where there is room for it.
+    var stripHeight: CGFloat = 64
 
     static func == (l: Self, r: Self) -> Bool {
-        l.times.fajr == r.times.fajr && l.times.isha == r.times.isha && l.times.asr == r.times.asr
+        l.stripHeight == r.stripHeight && l.times.fajr == r.times.fajr && l.times.isha == r.times.isha && l.times.asr == r.times.asr
             && l.current == r.current && l.timeZone == r.timeZone
             && l.now.map { Int($0.timeIntervalSince1970 / 60) } == r.now.map { Int($0.timeIntervalSince1970 / 60) }
     }
 
-    static let stripHeight: CGFloat = 64
     private static let rowPitch: CGFloat = 19
     private static let labelFont = UIFont.systemFont(ofSize: 12, weight: .bold)
 
@@ -542,14 +543,14 @@ struct DayRibbonView: View, Equatable {
                 let placed = place(marks, width: w)
                 ZStack(alignment: .topLeading) {
                     strip(width: w)
-                        .frame(width: w, height: Self.stripHeight)
+                        .frame(width: w, height: stripHeight)
                         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     ForEach(placed.indices, id: \.self) { i in
                         let p = placed[i]
                         Rectangle()
                             .fill(Color.white.opacity(0.4))
                             .frame(width: 1, height: 4 + CGFloat(p.row) * Self.rowPitch)
-                            .offset(x: p.x, y: Self.stripHeight)
+                            .offset(x: p.x, y: stripHeight)
                         Text(p.mark.name)
                             .font(Font(Self.labelFont))
                             .foregroundColor(p.mark.isLastThird ? Color(red: 1, green: 0.82, blue: 0.65) : .white)
@@ -558,11 +559,11 @@ struct DayRibbonView: View, Equatable {
                             .padding(.horizontal, 7)
                             .padding(.vertical, 1)
                             .background(Capsule().fill(Color.white.opacity(p.mark.isCurrent ? 0.2 : 0)))
-                            .position(x: p.center, y: Self.stripHeight + 4 + CGFloat(p.row) * Self.rowPitch + 9)
+                            .position(x: p.center, y: stripHeight + 4 + CGFloat(p.row) * Self.rowPitch + 9)
                     }
                 }
             }
-            .frame(height: Self.stripHeight + labelsHeight(width: nil))
+            .frame(height: stripHeight + labelsHeight(width: nil))
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(summary))
@@ -601,7 +602,7 @@ struct DayRibbonView: View, Equatable {
     }
 
     private func strip(width w: CGFloat) -> some View {
-        let h = Self.stripHeight
+        let h = stripHeight
         let sunrise = hour(times.sunrise), maghrib = hour(times.maghrib), dhuhr = hour(times.dhuhr)
         let fajr = hour(times.fajr)
         var isha = hour(times.isha)

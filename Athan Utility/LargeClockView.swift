@@ -66,6 +66,19 @@ final class LargeClockSettings: ObservableObject {
 }
 
 extension LargeClockSettings.Tint {
+    /// On the white face the pale colors would vanish, so it gets deeper versions
+    /// (and "white" becomes a classic red second hand).
+    func color(on style: LargeClockSettings.Style) -> Color {
+        guard style == .light else { return color }
+        switch self {
+        case .white: return Color(.sRGB, red: 0.86, green: 0.2, blue: 0.16, opacity: 1)
+        case .gold:  return Color(.sRGB, red: 0.86, green: 0.56, blue: 0.0, opacity: 1)
+        case .mint:  return Color(.sRGB, red: 0.0, green: 0.62, blue: 0.47, opacity: 1)
+        case .sky:   return Color(.sRGB, red: 0.1, green: 0.45, blue: 0.9, opacity: 1)
+        case .rose:  return Color(.sRGB, red: 0.88, green: 0.22, blue: 0.4, opacity: 1)
+        }
+    }
+
     var color: Color {
         switch self {
         case .white: return .white
@@ -161,7 +174,7 @@ struct LargeClockView: View {
             }
 
             if settings.showsDigital {
-                Text(digitalTime(now))
+                Text(faceTime(now))
                     .font(.system(size: r * 0.12, weight: .semibold, design: .rounded))
                     .monospacedDigit()
                     .foregroundColor(ink.opacity(0.85))
@@ -176,10 +189,19 @@ struct LargeClockView: View {
             hand(length: r * 0.72, width: r * 0.034, color: ink)
                 .rotationEffect(.degrees(min * 6))
             if settings.showsSeconds {
-                hand(length: r * 0.82, width: r * 0.012, color: settings.tint.color, tail: r * 0.16)
-                    .rotationEffect(.degrees(sec * 6))
+                // Thick enough to find across a room, with a round counterweight so the
+                // hand reads as one shape even when it crosses the others.
+                let second = settings.tint.color(on: settings.style)
+                ZStack {
+                    hand(length: r * 0.84, width: r * 0.024, color: second, tail: r * 0.2)
+                    Circle().fill(second)
+                        .frame(width: r * 0.07, height: r * 0.07)
+                        .offset(y: r * 0.17)
+                }
+                .shadow(color: .black.opacity(settings.style == .light ? 0.2 : 0.5), radius: r * 0.012)
+                .rotationEffect(.degrees(sec * 6))
             }
-            Circle().fill(settings.showsSeconds ? settings.tint.color : ink).frame(width: r * 0.075, height: r * 0.075)
+            Circle().fill(settings.showsSeconds ? settings.tint.color(on: settings.style) : ink).frame(width: r * 0.09, height: r * 0.09)
             Circle().fill(settings.style == .light ? Color(white: 0.97) : Color.black.opacity(0.6)).frame(width: r * 0.025, height: r * 0.025)
         }
         .frame(width: side, height: side)
@@ -209,11 +231,23 @@ struct LargeClockView: View {
             .shadow(color: .black.opacity(settings.style == .light ? 0.15 : 0.3), radius: width * 0.6, y: width * 0.3)
     }
 
+    /// Full time with AM/PM, for VoiceOver.
     private func digitalTime(_ now: Date) -> String {
         let df = DateFormatter()
         df.locale = settings.locale
         df.timeZone = timeZone
         df.setLocalizedDateFormatFromTemplate("jmm")
+        return df.string(from: now)
+    }
+
+    /// The time in the middle of the face: no AM/PM, since the dial already reads as a
+    /// 12-hour clock and the label would clash with digits from another script.
+    private func faceTime(_ now: Date) -> String {
+        let df = DateFormatter()
+        df.locale = settings.locale
+        df.timeZone = timeZone
+        let pattern = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: settings.locale) ?? "h"
+        df.dateFormat = pattern.contains("H") || pattern.contains("k") ? "HH:mm" : "h:mm"
         return df.string(from: now)
     }
 }
@@ -290,7 +324,7 @@ struct LargeClockSettingsView: View {
                             ForEach(LargeClockSettings.Tint.allCases, id: \.self) { t in
                                 Button { settings.tint = t } label: {
                                     Circle()
-                                        .fill(t.color)
+                                        .fill(t.color(on: settings.style))
                                         .frame(width: 36, height: 36)
                                         .overlay(Circle().strokeBorder(Color.white, lineWidth: settings.tint == t ? 3 : 0).padding(-5))
                                         .frame(width: 46, height: 46)

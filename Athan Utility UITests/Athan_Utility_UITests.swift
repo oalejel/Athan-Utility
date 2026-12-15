@@ -279,6 +279,59 @@ extension Athan_Utility_UITests {
         }
     }
 
+    // Not an assertion test: captures every face and second-hand color for review.
+    func testClockGallery() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-UITEST_DEMO", "-AppleLanguages", "(en)"]
+        app.launch()
+        let clock = app.descendants(matching: .any)["largeClock"].firstMatch
+        try XCTSkipUnless(clock.waitForExistence(timeout: 20), "no large clock on this layout")
+        clock.tap()
+        XCTAssertTrue(app.buttons["largeClockDoneButton"].waitForExistence(timeout: 5))
+        for style in ProcessInfo.processInfo.environment["GALLERY_NUMERALS_ONLY"] == nil ? ["glass", "light", "clear"] : [] {
+            app.buttons["largeClockStyle_\(style)"].tap()
+            for tint in ["white", "gold", "mint", "sky", "rose"] {
+                app.buttons["largeClockTint_\(tint)"].tap()
+                usleep(700_000)
+                attach(app, "gallery \(style) \(tint)")
+            }
+        }
+        app.buttons["largeClockTint_white"].tap()
+        for numerals in ["arabic", "persian"] {
+            app.buttons["largeClockNumerals_\(numerals)"].tap()
+            for style in ["glass", "light", "clear"] {
+                app.buttons["largeClockStyle_\(style)"].tap()
+                usleep(1_200_000)
+                attach(app, "gallery \(style) \(numerals)")
+            }
+        }
+    }
+
+    // Not an assertion test: full-screen captures of the main screen in both orientations.
+    func testLayoutTour() throws {
+        for lang in ["en", "ar"] {
+            let app = XCUIApplication()
+            app.launchArguments += ["-UITEST_DEMO", "-AppleLanguages", "(\(lang))"]
+            XCUIDevice.shared.orientation = .portrait
+            app.launch()
+            XCTAssertTrue(app.buttons["settingsButton"].waitForExistence(timeout: 20))
+            sleep(3)
+            screen("tour \(lang) portrait")
+            XCUIDevice.shared.orientation = .landscapeLeft
+            sleep(4)
+            screen("tour \(lang) landscape")
+            XCUIDevice.shared.orientation = .portrait
+            app.terminate()
+        }
+    }
+
+    private func screen(_ name: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = name
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
     func testTwoPaneControls() throws {
         continueAfterFailure = true
         let app = XCUIApplication()

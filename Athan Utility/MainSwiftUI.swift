@@ -827,40 +827,184 @@ struct MainSwiftUI: View {
     }
 
     private func twoPaneLayout(_ g: GeometryProxy) -> some View {
+        Group {
+            if showsPadClock {
+                if g.size.height > g.size.width { padPortraitLayout(g) } else { padLandscapeLayout(g) }
+            } else {
+                summaryTwoPaneLayout(g)
+            }
+        }
+    }
+
+    // MARK: iPad with the big clock
+
+    private func padInsets(_ g: GeometryProxy) -> CGFloat { max(56, min(110, g.size.width * 0.08)) }
+
+    private var padClock: some View {
+        Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            settingsInitialSection = .LargeClock
+            settingsScrollTarget = nil
+            withAnimation { currentView = .Settings }
+        } label: {
+            LargeClockView(timeZone: LocationSettings.shared.timeZone)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var padQibla: some View {
+        VStack(spacing: 4) {
+            QiblaPointerView(angle: $manager.currentHeading, qiblaAngle: $manager.qiblaHeading)
+                .frame(width: 52, height: 52)
+            Text(String(format: NSLocalizedString("qibla_degrees", value: "Qibla %d°", comment: "Qibla bearing from north"),
+                        Int(manager.qiblaHeading.rounded())).uppercased())
+                .font(.system(size: 12, weight: .semibold))
+                .tracking(0.5)
+                .foregroundColor(.white.opacity(0.7))
+                .fixedSize()
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Current prayer, time left and next prayer, and the progress bar.
+    private func padPrayerBlock(width: CGFloat, titleSize: CGFloat, centered: Bool, moon: CGFloat?) -> some View {
+        VStack(alignment: centered ? .center : .leading, spacing: 12) {
+            HStack(alignment: .center, spacing: 16) {
+                VStack(alignment: centered ? .center : .leading, spacing: 4) {
+                    Text(dayProgressState.nonOptionalPreviewPrayer.localizedOrCustomString())
+                        .font(.system(size: titleSize, weight: .bold))
+                        .foregroundColor(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .id("title" + dayProgressState.nonOptionalPreviewPrayer.stringValue())
+                    countdownLine
+                }
+                if let moon = moon {
+                    Spacer(minLength: 0)
+                    MoonView3D()
+                        .frame(width: moon, height: moon)
+                        .shadow(radius: 3)
+                        .flipsForRightToLeftLayoutDirection(false)
+                }
+            }
+            currentPrayerProgressBar
+                .frame(height: 10)
+        }
+        .frame(width: width)
+    }
+
+    private func padRibbon(stripHeight: CGFloat) -> some View {
+        let browsing = dayBrowse.offset != 0
+        return DayRibbonView(times: dayBrowse.times ?? manager.todayTimes,
+                             now: browsing ? nil : athanNow(),
+                             current: browsing ? nil : manager.currentPrayer,
+                             timeZone: LocationSettings.shared.timeZone,
+                             stripHeight: stripHeight)
+            .equatable()
+    }
+
+    /// Portrait: clock and moon side by side, then the current prayer and the times
+    /// centred under them, then the sky and the buttons at the width of the pair.
+    private func padPortraitLayout(_ g: GeometryProxy) -> some View {
+        let inset = padInsets(g)
+        let width = g.size.width - inset * 2
+        let gutter = max(40, width * 0.07)
+        let rowFont = min(30, width * 0.036)
+        let rowHeight = rowFont * 1.75
+        // Everything below the pair, so the pair takes what is left (up to half the width each).
+        let below = 70 + 120 + rowHeight * 6 + 96 + 60 + 44 + 5 * 26 + 60
+        let side = max(160, min((width - gutter) / 2, g.size.height - below))
+        let group = side * 2 + gutter
+        let column = min(width, max(group * 0.62, 380))
+        return VStack(spacing: 26) {
+            HStack(alignment: .top, spacing: gutter) {
+                VStack(spacing: 14) {
+                    padClock.frame(width: side, height: side)
+                    TwoPaneDateHeader()
+                        .fixedSize(horizontal: true, vertical: false)
+                        .frame(width: side)
+                }
+                VStack(spacing: 14) {
+                    MoonView3D()
+                        .frame(width: side * 0.86, height: side * 0.86)
+                        .frame(width: side, height: side)
+                        .shadow(radius: 6)
+                        .flipsForRightToLeftLayoutDirection(false)
+                    padQibla
+                }
+            }
+            .zIndex(1) // the Hijri callout drops over what is below
+
+            Spacer(minLength: 0)
+
+            padPrayerBlock(width: column, titleSize: min(44, width * 0.055), centered: true, moon: nil)
+
+            timesList(cellFont: .system(size: rowFont, weight: .bold))
+                .frame(width: column, height: rowHeight * 6)
+
+            Spacer(minLength: 0)
+
+            padRibbon(stripHeight: 96)
+                .frame(width: group)
+            twoPaneFooter
+                .frame(width: group)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, inset)
+        .padding(.top, 36)
+        .padding(.bottom, 16)
+    }
+
+    /// Landscape: clock with the date and qibla under it on the left; the current
+    /// prayer and the times on the right; the sky and the buttons across the bottom.
+    private func padLandscapeLayout(_ g: GeometryProxy) -> some View {
+        let inset = padInsets(g)
+        let width = g.size.width - inset * 2
+        let gutter = max(56, width * 0.07)
+        let pane = (width - gutter) / 2
+        let rowFont = min(30, pane * 0.06)
+        return VStack(spacing: 22) {
+            GeometryReader { area in
+                let side = max(160, min(pane - 24, area.size.height - 84))
+                HStack(alignment: .center, spacing: gutter) {
+                    VStack(spacing: 16) {
+                        padClock.frame(width: side, height: side)
+                        HStack(alignment: .top) {
+                            TwoPaneDateHeader()
+                            Spacer(minLength: 8)
+                            padQibla
+                        }
+                        .frame(width: side)
+                    }
+                    .frame(width: pane)
+                    .zIndex(1)
+
+                    VStack(spacing: 28) {
+                        padPrayerBlock(width: pane, titleSize: min(48, pane * 0.09), centered: false,
+                                       moon: min(96, pane * 0.18))
+                        timesList(cellFont: .system(size: rowFont, weight: .bold))
+                            .frame(width: pane, height: min(area.size.height - 160, rowFont * 2.1 * 6))
+                    }
+                    .frame(width: pane)
+                }
+                .frame(width: area.size.width, height: area.size.height)
+            }
+
+            padRibbon(stripHeight: 96)
+            twoPaneFooter
+        }
+        .padding(.horizontal, inset)
+        .padding(.top, 32)
+        .padding(.bottom, 16)
+    }
+
+    private func summaryTwoPaneLayout(_ g: GeometryProxy) -> some View {
         let gutter = min(80, g.size.width * 0.084)
         let pane = (g.size.width - 84 - gutter) / 2
         let cellFont = Font.system(size: min(32, pane * 0.076), weight: .bold)
         let browsing = dayBrowse.offset != 0
         return VStack(alignment: .leading, spacing: 14) {
-            if showsPadClock {
-                HStack(alignment: .top, spacing: gutter) {
-                    paneLeadingHeader(pane).frame(width: pane)
-                    paneTrailingHeader.frame(width: pane)
-                }
-                .zIndex(1) // the Hijri callout drops over the times below
-
-                GeometryReader { row in
-                    let side = max(0, min(pane - 24, row.size.height - 16))
-                    HStack(alignment: .center, spacing: gutter) {
-                        // Tapping the clock opens its settings (style, numerals, color).
-                        Button {
-                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                            settingsInitialSection = .LargeClock
-                            settingsScrollTarget = nil
-                            withAnimation { currentView = .Settings }
-                        } label: {
-                            LargeClockView(timeZone: LocationSettings.shared.timeZone)
-                                .frame(width: side, height: side)
-                        }
-                        .buttonStyle(.plain)
-                        .frame(width: pane)
-                        timesList(cellFont: cellFont)
-                            .frame(width: pane, height: side)
-                    }
-                    .frame(width: row.size.width, height: row.size.height)
-                }
-                .transition(.opacity)
-            } else {
+            Group {
             HStack(alignment: .top, spacing: gutter) {
                 VStack(alignment: .leading, spacing: 14) {
                     paneLeadingHeader(pane)

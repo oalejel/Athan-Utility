@@ -140,7 +140,7 @@ enum SnapshotSupport {
         AdoptedFeature.saveDone([])
         // Default large-clock look, so iPad screenshots don't inherit a previous run's
         // style or numerals.
-        for k in ["largeClock.panel", "largeClock.style", "largeClock.numerals", "largeClock.tint", "largeClock.seconds"] {
+        for k in ["largeClock.panel", "largeClock.style", "largeClock.numerals", "largeClock.tint", "largeClock.seconds", "largeClock.digital"] {
             UserDefaults.standard.removeObject(forKey: k)
         }
 

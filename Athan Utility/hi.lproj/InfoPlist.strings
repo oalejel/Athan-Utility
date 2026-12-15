@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Athan Utility";
+"NSAlarmKitUsageDescription" = "Athan Utility, AlarmKit से ऐसे अलार्म लगाता है जो रोज़ फ़ज्र के वक़्त के साथ मेल खाते रहते हैं।";
+"NSLocationWhenInUseUsageDescription" = "Athan Utility नमाज़ का वक़्त निकालने के लिए आपकी लोकेशन इस्तेमाल करता है। आपका कोई डेटा शेयर या कहीं और सेव नहीं किया जाता।";
+"NSSiriUsageDescription" = "Siri माँगी गई जगहों के लिए नमाज़ के वक़्त इस्तेमाल करता है।";

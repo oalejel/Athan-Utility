@@ -27,6 +27,13 @@ Specifically:
 - **Bengali** — আজান for the call, নামাজ for prayer. Prayer names: ফজর, সূর্যোদয়, যোহর, আসর, মাগরিব, এশা. Use কিবলা, সাহরি, ইফতার, রোজা.
 - **Persian/Farsi** — اذان for the call, نماز for prayer. Prayer names: اذان صبح/فجر، طلوع آفتاب، ظهر، عصر، مغرب، عشا. Use قبله، سحر، افطار، روزه.
 
+- **Russian** — the usage of Russian-speaking Muslims (Tatarstan, Dagestan, the North Caucasus, Central Asia) and of the Spiritual Administrations' (ДУМ) timetables: *намаз* for the prayer (not «молитва» when the obligatory prayer is meant), *азан* for the call, *кибла*, *сухур*, *ифтар*, *пост* (or *ураза* where it reads naturally). Prayer names as ДУМ timetables print them: Фаджр, Восход, Зухр, Аср, Магриб, Иша. Use *Имсак* for the pre-dawn cutoff. Address the user with «вы» lowercase as Apple does; no «Вы».
+- **Hindi** — the Hindustani Indian Muslims actually speak, not Sanskritized Hindi: *नमाज़* (never प्रार्थना for salah), *अज़ान*, *क़िबला*, *सहरी*, *इफ़्तार*, *रोज़ा*, *मस्जिद*. Prayer names: फ़ज्र, सूर्योदय, ज़ुहर, अस्र, मग़रिब, इशा. Always write the nukta (ज़ फ़ क़ ग़ ख़) in Islamic terms. For platform words follow Apple's Hindi iOS, which keeps many English loans in Devanagari (सेटिंग्ज़, नोटिफ़िकेशन, विजेट, लोकेशन सर्विसेज़, “हो गया” for Done).
+- **Uzbek** — Latin script, as Apple ships it, with the proper modifier letter in oʻ and gʻ (U+02BB ʻ, not an apostrophe) and ʼ (U+02BC) for the tutuq belgisi. Use the terms of the Muslim Board of Uzbekistan's timetables: *namoz*, *azon*, *qibla*, *saharlik*, *iftorlik*, *roʻza*. Prayer names: Bomdod, Quyosh, Peshin, Asr, Shom, Xufton.
+
+## Rule 2b — length
+Russian runs about 30% longer than English and Hindi stacks marks above and below the line. Prefer the shorter natural phrasing for buttons, tile labels and segmented controls (one or two words); never abbreviate a prayer name to make it fit.
+
 ## Rule 3 — RTL (Arabic-script languages: ur, fa)
 Write natural RTL text. Do not insert directional control characters. When a value mixes a Latin token (a `%@` that will hold "Fajr", an app name) with RTL text, keep word order natural for the language.
 

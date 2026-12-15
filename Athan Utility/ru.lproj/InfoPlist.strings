@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Athan Utility";
+"NSAlarmKitUsageDescription" = "Athan Utility использует AlarmKit, чтобы ставить будильники, которые сами подстраиваются под ежедневное время Фаджра.";
+"NSLocationWhenInUseUsageDescription" = "Athan Utility использует ваше местоположение для расчёта времени намаза. Ваши данные никуда не передаются и не хранятся на серверах.";
+"NSSiriUsageDescription" = "Siri использует время намаза для запрошенных мест.";

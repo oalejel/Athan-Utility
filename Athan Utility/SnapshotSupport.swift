@@ -45,6 +45,9 @@ enum SnapshotSupport {
         case lang.hasPrefix("zh"):      return ("Ürümqi",       .init(latitude: 43.8256, longitude: 87.6168), "Asia/Shanghai",   "CN")
         case lang.hasPrefix("ur"):      return ("Lahore",       .init(latitude: 31.5204, longitude: 74.3587), "Asia/Karachi",    "PK")
         case lang.hasPrefix("bn"):      return ("Dhaka",        .init(latitude: 23.8103, longitude: 90.4125), "Asia/Dhaka",      "BD")
+        case lang.hasPrefix("ru"):      return ("Казань",       .init(latitude: 55.7963, longitude: 49.1088), "Europe/Moscow",   "RU")
+        case lang.hasPrefix("hi"):      return ("लखनऊ",         .init(latitude: 26.8467, longitude: 80.9462), "Asia/Kolkata",    "IN")
+        case lang.hasPrefix("uz"):      return ("Toshkent",     .init(latitude: 41.2995, longitude: 69.2401), "Asia/Tashkent",   "UZ")
         case lang.hasPrefix("fa"):      return ("Tehran",       .init(latitude: 35.6892, longitude: 51.3890), "Asia/Tehran",     "IR")
         default:                        return ("New York, NY", .init(latitude: 40.7128, longitude: -74.0060), "America/New_York", "US")
         }

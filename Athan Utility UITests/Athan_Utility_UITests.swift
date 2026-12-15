@@ -235,15 +235,13 @@ extension Athan_Utility_UITests {
     // iPad: the big clock replaces the summary tiles; tapping it opens its settings,
     // and every style, numeral and color choice applies live.
     func testLargeClock() throws {
-        for lang in ["en", "ar"] {
+        for lang in (ProcessInfo.processInfo.environment["TOUR_LANGS"].map { $0.split(separator: ",").map(String.init) } ?? ["en", "ar"]) {
             let app = XCUIApplication()
             app.launchArguments += ["-UITEST_DEMO", "-AppleLanguages", "(\(lang))"]
             app.launch()
             let clock = app.descendants(matching: .any)["largeClock"].firstMatch
             guard app.buttons["settingsButton"].waitForExistence(timeout: 20) else { XCTFail("no main screen"); return }
-            if lang == "en" {
-                try XCTSkipUnless(clock.waitForExistence(timeout: 5), "no large clock on this layout")
-            }
+            try XCTSkipUnless(clock.waitForExistence(timeout: 5), "no large clock on this layout")
             sleep(2)
             attach(app, "\(lang) main clock")
             clock.tap()
@@ -309,7 +307,7 @@ extension Athan_Utility_UITests {
 
     // Not an assertion test: full-screen captures of the main screen in both orientations.
     func testLayoutTour() throws {
-        for lang in ["en", "ar"] {
+        for lang in (ProcessInfo.processInfo.environment["TOUR_LANGS"].map { $0.split(separator: ",").map(String.init) } ?? ["en", "ar"]) {
             let app = XCUIApplication()
             app.launchArguments += ["-UITEST_DEMO", "-AppleLanguages", "(\(lang))"]
             XCUIDevice.shared.orientation = .portrait
@@ -321,6 +319,26 @@ extension Athan_Utility_UITests {
             sleep(4)
             screen("tour \(lang) landscape")
             XCUIDevice.shared.orientation = .portrait
+            app.terminate()
+        }
+    }
+
+    // Not an assertion test: walks the Settings list for translation review.
+    func testSettingsTour() throws {
+        for lang in (ProcessInfo.processInfo.environment["TOUR_LANGS"].map { $0.split(separator: ",").map(String.init) } ?? ["en"]) {
+            let app = XCUIApplication()
+            app.launchArguments += ["-UITEST_DEMO", "-AppleLanguages", "(\(lang))"]
+            XCUIDevice.shared.orientation = .portrait
+            app.launch()
+            XCTAssertTrue(app.buttons["settingsButton"].waitForExistence(timeout: 20))
+            app.buttons["settingsButton"].tap()
+            XCTAssertTrue(app.buttons["settingsDoneButton"].waitForExistence(timeout: 5))
+            sleep(1)
+            for page in 0..<5 {
+                screen("settings \(lang) \(page)")
+                app.swipeUp(velocity: .slow)
+                sleep(1)
+            }
             app.terminate()
         }
     }

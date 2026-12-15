@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Athan Utility";
+"NSAlarmKitUsageDescription" = "Athan Utility har kungi Bomdod vaqtiga moslashib turadigan budilniklarni qoʻyish uchun AlarmKitdan foydalanadi.";
+"NSLocationWhenInUseUsageDescription" = "Athan Utility namoz vaqtlarini hisoblash uchun joylashuvingizdan foydalanadi. Maʼlumotlaringiz hech kimga berilmaydi va serverda saqlanmaydi.";
+"NSSiriUsageDescription" = "Siri soʻralgan joylar uchun namoz vaqtlaridan foydalanadi.";

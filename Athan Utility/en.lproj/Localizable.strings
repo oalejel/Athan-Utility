@@ -270,7 +270,7 @@
 "cal_alert_before" = "%d min before";
 "cal_alert_header" = "Alert";
 "cal_done" = "Added %d prayer times.";
-"cal_estimate_footer" = "About %d events will be added to a dedicated \u{201C}Athan Utility\u{201D} calendar. Events are stamped with your current location.";
+"cal_estimate_footer" = "About %d events will be added to a dedicated “Athan Utility” calendar. Events are stamped with your current location.";
 "cal_event_notes" = "Prayer time from Athan Utility.";
 "cal_export_title" = "Calendar Integration";
 "cal_no_source" = "No calendar account is available to add events to.";
@@ -387,7 +387,7 @@
 "menubar_enable_subtitle" = "To add Athan Utility back to your menu bar, enable Athan Utility in your macOS settings.";
 "open_location_settings" = "Open location settings";
 
-"explore.settings.nudge.title" = "There'\''s More to Discover";
+"explore.settings.nudge.title" = "There’s More to Discover";
 "explore.settings.nudge.body" = "Custom sounds, calendar export, Qibla, and more are waiting in Settings.";
 
 "siri_sheet_body_modern" = "No setup needed — just say one of these to Siri.";
@@ -398,3 +398,69 @@
 /* Calculation method names */
 "method_jordan" = "Jordan (Ministry of Awqaf)";
 "method_edmonton" = "Edmonton (Al Rashid Mosque)";
+
+/* Strings whose English lived only in code defaults */
+"summary_fajr_angle" = "Fajr %@";
+"summary_isha_interval" = "Isha %d min after Maghrib";
+"summary_isha_angle" = "Isha %@";
+"summary_method" = "Method";
+"summary_asr_hanafi_short" = "Asr Hanafi";
+"summary_asr_standard_short" = "Asr standard";
+"summary_asr_hanafi" = "Shadow twice its height";
+"summary_asr_standard" = "Shadow equals its height";
+"summary_asr_standard_name" = "Standard";
+"summary_alerts_sound" = "Sound for %d prayers";
+"summary_alerts_silent" = "Silent for %d prayers";
+"summary_off" = "Off";
+"summary_alerts_more_silent" = "%d silent";
+"summary_sunrise_sound" = "Sunrise has sound";
+"summary_sunrise_silent" = "Sunrise is silent";
+"summary_sunrise_off" = "No Sunrise alert";
+"summary_alerts" = "Athan alerts";
+"summary_reminder_minutes" = "%d min before";
+"summary_reminder_varies" = "Varies by prayer";
+"summary_reminder_none" = "No reminders before prayers";
+"summary_reminder_every" = "Every prayer";
+"summary_reminders" = "Reminders";
+"summary_latitude_active" = "Setting Fajr and Isha today";
+"summary_latitude_idle" = "Not needed here today";
+"summary_adjust_none" = "None";
+"summary_adjust_none_detail" = "Times shown as calculated";
+"summary_adjust_one" = "%@ %@ min";
+"summary_adjust_many" = "%d times adjusted";
+"summary_adjust_one_detail" = "Others as calculated";
+"summary_adjust" = "Adjustments";
+"ribbon_midnight" = "Midnight";
+"ribbon_last_third" = "Last third";
+"ribbon_a11y" = "Today's sky: %@ of daylight, sunrise %@, sunset %@.";
+"ribbon_title" = "Today's sky";
+"ribbon_daylight" = "%@ daylight";
+"ribbon_night" = "%@ night";
+"prayer_log_title" = "Today's prayers";
+"prayer_log_history" = "Prayer history";
+"prayer_log_count" = "%d of 5 today";
+"prayer_log_mark" = "Mark completed";
+"prayer_log_mark_a11y" = "Mark %@ completed";
+"prayer_log_done" = "Completed";
+"prayer_log_open" = "Not marked";
+"prayer_log_today" = "Today";
+"prayer_log_of_five" = "%d of 5";
+"qibla_degrees" = "Qibla %d°";
+"duo_feedback_prompt" = "Please share feedback on iPhone Duo experience";
+"duo_feedback_subject" = "Athan Utility on iPhone Duo";
+"copy_email_address" = "Copy Address";
+"large_clock_title" = "Large Clock";
+"large_clock_main_screen" = "Main screen";
+"large_clock_panel_clock" = "Large clock";
+"large_clock_panel_summary" = "Settings summary";
+"large_clock_style" = "Style";
+"large_clock_style_glass" = "Glass";
+"large_clock_style_light" = "Light";
+"large_clock_style_clear" = "Clear";
+"large_clock_numerals" = "Numerals";
+"large_clock_numerals_western" = "Western";
+"large_clock_numerals_arabic" = "Arabic";
+"large_clock_numerals_persian" = "Persian & Urdu";
+"large_clock_color" = "Color";
+"large_clock_seconds" = "Second hand";
+"large_clock_digital" = "Digital time in the middle";

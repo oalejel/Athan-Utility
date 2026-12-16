@@ -231,6 +231,8 @@ struct CalendarView: View, Equatable {
         timeFormatter = {
             let df = DateFormatter()
             df.timeStyle = .short
+            // Same zone the main screen uses, so a manually set city reads in its own local time.
+            df.timeZone = AthanManager.shared.locationSettings.timeZone
             return df
         }()
     }
@@ -266,7 +268,9 @@ struct CalendarView: View, Equatable {
                 // .firstTextBaseline guide (resolves to its first child's).
                 HStack(alignment: .firstTextBaseline) {
                     Text(Strings.calendar)
-                        .font(Font.largeTitle.bold()) // let font colors be naturally chosen based on dark / light mode here
+                        .font(Font.largeTitle.bold())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6) // let font colors be naturally chosen based on dark / light mode here
                     Spacer()
                     VStack(alignment: .trailing, spacing: 6) {
                         exportButton
@@ -294,14 +298,14 @@ struct CalendarView: View, Equatable {
                     
                     let monthDF: DateFormatter = {
                         let df = DateFormatter()
-                        df.dateFormat = "MMMM"
+                        df.dateFormat = "LLLL"
                         df.locale = currCal.locale
                         return df
                     }()
                     
                     let yearDF: DateFormatter = {
                         let df = DateFormatter()
-                        df.dateFormat = "YYYY"
+                        df.dateFormat = "yyyy"
                         df.locale = currCal.locale
                         return df
                     }()
@@ -312,7 +316,7 @@ struct CalendarView: View, Equatable {
                         VStack(spacing: 2) {
                             // month header
                             HStack(alignment: .lastTextBaseline) {
-                                Text(monthDF.string(from: d))
+                                Text(monthDF.string(from: d).capitalized(with: currCal.locale))
                                     .font(Font.system(size: 26).bold())
                                     .foregroundColor(.red)
                                     .padding(.top, 8)
@@ -488,14 +492,14 @@ struct CalendarView: View, Equatable {
             // create date formatters for getting the month and year
             let monthDF: DateFormatter = {
                 let df = DateFormatter()
-                df.dateFormat = "MMMM"
+                df.dateFormat = "LLLL"
                 df.locale = currCal.locale
                 return df
             }()
             
             let yearDF: DateFormatter = {
                 let df = DateFormatter()
-                df.dateFormat = "YYYY"
+                df.dateFormat = "yyyy"
                 df.locale = currCal.locale
                 return df
             }()

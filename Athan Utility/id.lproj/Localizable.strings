@@ -345,6 +345,7 @@
 /* Calculation method names */
 "method_jordan" = "Yordania (Kementerian Wakaf)";
 "method_edmonton" = "Edmonton (Masjid Al Rashid)";
+"method_norway" = "Norwegia (Dewan Islam)";
 
 /* iPhone Duo two-pane layout, prayer log, feedback */
 "summary_fajr_angle" = "Subuh %@";
@@ -413,3 +414,9 @@
 "large_clock_color" = "Warna";
 "large_clock_seconds" = "Jarum detik";
 "large_clock_digital" = "Waktu digital di tengah";
+
+"open_location_settings" = "Buka pengaturan lokasi";
+
+"norway_optimized_title" = "Kini dioptimalkan untuk Norwegia";
+"norway_optimized_body" = "Waktu salat kini bisa sangat mendekati jadwal Dewan Islam Norwegia.";
+"norway_optimized_use" = "Gunakan";

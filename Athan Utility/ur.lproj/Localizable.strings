@@ -380,6 +380,7 @@
 /* Calculation method names */
 "method_jordan" = "اردن (وزارت اوقاف)";
 "method_edmonton" = "ایڈمنٹن (مسجد الرشید)";
+"method_norway" = "ناروے (اسلامک کونسل)";
 
 /* iPhone Duo two-pane layout, prayer log, feedback */
 "summary_fajr_angle" = "فجر %@";
@@ -448,3 +449,9 @@
 "large_clock_color" = "رنگ";
 "large_clock_seconds" = "سیکنڈ کی سوئی";
 "large_clock_digital" = "درمیان میں ڈیجیٹل وقت";
+
+"open_location_settings" = "مقام کی ترتیبات کھولیں";
+
+"norway_optimized_title" = "اب ناروے کے لیے موزوں";
+"norway_optimized_body" = "نماز کے اوقات اب اسلامک کونسل ناروے کے ٹائم ٹیبل کے بہت قریب ہو سکتے ہیں۔";
+"norway_optimized_use" = "استعمال کریں";

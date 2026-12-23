@@ -30,6 +30,9 @@ class Strings {
         String(format: NSLocalizedString("Calculation method set to %@", comment: "Pill shown when the app auto-selects a calculation method for the user's location. %@ is the localized method name."), methodName)
     }
     /// Title line of the bottom-floating popup shown after the method is auto-updated.
+    static var norwayOptimizedTitle = NSLocalizedString("norway_optimized_title", value: "Now optimized for Norway", comment: "Title of the popup shown once to users in Norway")
+    static var norwayOptimizedBody = NSLocalizedString("norway_optimized_body", value: "Prayer times can now closely follow the Islamic Council Norway timetable.", comment: "Body of the popup shown once to users in Norway")
+    static var norwayOptimizedUse = NSLocalizedString("norway_optimized_use", value: "Use It", comment: "Button that switches to the Norway calculation method")
     static var updatedCalculationMethod = NSLocalizedString("Updated Calculation Method", comment: "Title of the popup shown when the app automatically updates the calculation method for the user's country.")
     /// Undo button on the method-update popup — reverts to the previous method.
     static var undo = NSLocalizedString("Undo", comment: "Button that reverts the automatic calculation-method change")

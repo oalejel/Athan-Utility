@@ -65,7 +65,11 @@ final class HijriSettings: Codable {
         return Calendar.current.date(byAdding: .day, value: dayOffset, to: date) ?? date
     }
 
-    func calendar() -> Calendar { Calendar(identifier: mode.calendarIdentifier) }
+    func calendar() -> Calendar {
+        var cal = Calendar(identifier: mode.calendarIdentifier)
+        cal.timeZone = LocationSettings.shared.timeZone
+        return cal
+    }
 
     /// Hijri month (1–12) for a Gregorian date, with the offset applied.
     func hijriMonth(for date: Date) -> Int {
@@ -77,6 +81,7 @@ final class HijriSettings: Codable {
     func previewString(mode option: HijriCalendarMode, dayOffset offset: Int, date: Date = Date()) -> String {
         let df = DateFormatter()
         df.calendar = Calendar(identifier: option.calendarIdentifier)
+        df.timeZone = LocationSettings.shared.timeZone
         df.dateStyle = .medium
         if Locale.preferredLanguages.first?.hasPrefix("ar") ?? false {
             df.locale = Locale(identifier: "ar_SY")

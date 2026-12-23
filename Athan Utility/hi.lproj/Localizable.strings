@@ -292,6 +292,7 @@
 "siri_phrase_modern_3" = "«Athan Utility अगली नमाज़ का वक़्त»";
 "method_jordan" = "जॉर्डन (औक़ाफ़ मंत्रालय)";
 "method_edmonton" = "एडमंटन (अल-रशीद मस्जिद)";
+"method_norway" = "नॉर्वे (इस्लामिक काउंसिल)";
 "summary_fajr_angle" = "फ़ज्र %@";
 "summary_isha_interval" = "मग़रिब के %d मिनट बाद इशा";
 "summary_isha_angle" = "इशा %@";
@@ -356,3 +357,7 @@
 "large_clock_color" = "रंग";
 "large_clock_seconds" = "सेकंड की सुई";
 "large_clock_digital" = "बीच में डिजिटल वक़्त";
+
+"norway_optimized_title" = "अब नॉर्वे के लिए तैयार";
+"norway_optimized_body" = "नमाज़ के वक़्त अब इस्लामिक काउंसिल नॉर्वे के टाइमटेबल के बहुत क़रीब हो सकते हैं।";
+"norway_optimized_use" = "इस्तेमाल करें";

@@ -368,6 +368,7 @@
 /* Calculation method names */
 "method_jordan" = "Ürdün (Vakıflar Bakanlığı)";
 "method_edmonton" = "Edmonton (Al Rashid Camii)";
+"method_norway" = "Norveç (İslam Konseyi)";
 
 /* iPhone Duo two-pane layout, prayer log, feedback */
 "summary_fajr_angle" = "İmsak %@";
@@ -436,3 +437,9 @@
 "large_clock_color" = "Renk";
 "large_clock_seconds" = "Saniye ibresi";
 "large_clock_digital" = "Ortada dijital saat";
+
+"open_location_settings" = "Konum ayarlarını aç";
+
+"norway_optimized_title" = "Artık Norveç için optimize edildi";
+"norway_optimized_body" = "Namaz vakitleri artık Norveç İslam Konseyi takvimini yakından izleyebiliyor.";
+"norway_optimized_use" = "Kullan";

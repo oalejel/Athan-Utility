@@ -345,6 +345,7 @@
 /* Calculation method names */
 "method_jordan" = "জর্ডান (আওকাফ মন্ত্রণালয়)";
 "method_edmonton" = "এডমন্টন (আল রশিদ মসজিদ)";
+"method_norway" = "নরওয়ে (ইসলামিক কাউন্সিল)";
 
 /* iPhone Duo two-pane layout, prayer log, feedback */
 "summary_fajr_angle" = "ফজর %@";
@@ -413,3 +414,9 @@
 "large_clock_color" = "রং";
 "large_clock_seconds" = "সেকেন্ডের কাঁটা";
 "large_clock_digital" = "মাঝখানে ডিজিটাল সময়";
+
+"open_location_settings" = "লোকেশন সেটিংস খুলুন";
+
+"norway_optimized_title" = "এখন নরওয়ের জন্য উপযোগী";
+"norway_optimized_body" = "নামাজের সময় এখন ইসলামিক কাউন্সিল নরওয়ের সময়সূচির খুব কাছাকাছি হতে পারে।";
+"norway_optimized_use" = "ব্যবহার করুন";

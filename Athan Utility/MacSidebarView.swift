@@ -232,10 +232,13 @@ struct MacSidebarView: View {
     private var selectedTimes: PrayerTimes? {
         if dayOffset == 0 { return manager.todayTimes }
         return AthanManager.shared.calculateTimes(referenceDate: selectedDate,
+                                                  customTimeZone: AthanManager.shared.locationSettings.timeZone,
                                                   adjustments: AthanManager.shared.notificationSettings.adjustments())
     }
     private var selectedDate: Date {
-        Calendar.current.date(byAdding: .day, value: dayOffset, to: Date()) ?? Date()
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = AthanManager.shared.locationSettings.timeZone
+        return cal.date(byAdding: .day, value: dayOffset, to: Date()) ?? Date()
     }
 
     private func prayerRow(_ p: Prayer) -> some View {
@@ -275,7 +278,17 @@ struct MacSidebarView: View {
         let f = DateFormatter(); f.dateStyle = .medium; f.timeStyle = .none; return f
     }()
 
+    private var gregorianString: String {
+        Self.gregFormatter.timeZone = AthanManager.shared.locationSettings.timeZone
+        return Self.gregFormatter.string(from: selectedDate)
+    }
+
     private var dayNavigator: some View {
+        // Redrawn every minute, so the date moves on at midnight in an open window.
+        TimelineView(.everyMinute) { _ in dayNavigatorRow }
+    }
+
+    private var dayNavigatorRow: some View {
         HStack(spacing: 6) {
             navArrow("chevron.backward") { withAnimation(.easeInOut(duration: 0.15)) { dayOffset -= 1 } }
 
@@ -295,7 +308,7 @@ struct MacSidebarView: View {
                             .lineLimit(1).minimumScaleFactor(0.65)
                     }
                     if dayOffset != 0 {
-                        Text(Self.gregFormatter.string(from: selectedDate))
+                        Text(gregorianString)
                             .font(.system(size: fs(10.5)))
                             .foregroundColor(.white.opacity(0.5))
                             .lineLimit(1).minimumScaleFactor(0.7)

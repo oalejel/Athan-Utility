@@ -373,6 +373,7 @@
 /* Calculation method names */
 "method_jordan" = "约旦（宗教基金部）";
 "method_edmonton" = "埃德蒙顿（拉希德清真寺）";
+"method_norway" = "挪威（伊斯兰理事会）";
 
 /* iPhone Duo two-pane layout, prayer log, feedback */
 "summary_fajr_angle" = "晨礼 %@";
@@ -441,3 +442,9 @@
 "large_clock_color" = "颜色";
 "large_clock_seconds" = "秒针";
 "large_clock_digital" = "中间显示数字时间";
+
+"open_location_settings" = "打开位置设置";
+
+"norway_optimized_title" = "现已针对挪威优化";
+"norway_optimized_body" = "礼拜时间现在可以十分接近挪威伊斯兰理事会的时间表。";
+"norway_optimized_use" = "使用";

@@ -66,6 +66,8 @@ extension PrayerMethod {
             return NSLocalizedString("method_jordan", value: "Jordan (Ministry of Awqaf)", comment: "Calculation method name")
         case .edmonton:
             return NSLocalizedString("method_edmonton", value: "Edmonton (Al Rashid Mosque)", comment: "Calculation method name")
+        case .norway:
+            return NSLocalizedString("method_norway", value: "Norway (Islamic Council)", comment: "Calculation method name")
         }
     }
 }

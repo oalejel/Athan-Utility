@@ -76,7 +76,12 @@ struct SolarView: View, Equatable {
     @ObservedObject private var browse = DayBrowseState.shared
 
     /// The date text itself, plus the yellow day-delta while browsing another day.
+    /// Redrawn every minute: a screen left on overnight must not keep yesterday's date.
     private var hijriDateLine: some View {
+        TimelineView(.everyMinute) { _ in hijriDateText }
+    }
+
+    private var hijriDateText: some View {
         HStack(spacing: 6) {
             Text(MainSwiftUI.hijriDateString(date: browse.displayDate, isAccessibilityLabel: false))
                 .fontWeight(.bold)

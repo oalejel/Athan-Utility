@@ -292,6 +292,7 @@
 "siri_phrase_modern_3" = "«Athan Utility keyingi namoz vaqti»";
 "method_jordan" = "Iordaniya (Vaqflar vazirligi)";
 "method_edmonton" = "Edmonton (Ar-Roshid masjidi)";
+"method_norway" = "Norvegiya (Islom kengashi)";
 "summary_fajr_angle" = "Bomdod %@";
 "summary_isha_interval" = "Xufton Shomdan %d daq keyin";
 "summary_isha_angle" = "Xufton %@";
@@ -356,3 +357,7 @@
 "large_clock_color" = "Rang";
 "large_clock_seconds" = "Soniya mili";
 "large_clock_digital" = "Oʻrtada raqamli vaqt";
+
+"norway_optimized_title" = "Endi Norvegiya uchun moslashtirildi";
+"norway_optimized_body" = "Namoz vaqtlari endi Norvegiya Islom kengashi jadvaliga juda yaqin boʻlishi mumkin.";
+"norway_optimized_use" = "Yoqish";

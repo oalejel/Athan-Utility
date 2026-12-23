@@ -292,6 +292,7 @@
 "siri_phrase_modern_3" = "«Athan Utility, время следующего намаза»";
 "method_jordan" = "Иордания (Министерство вакфов)";
 "method_edmonton" = "Эдмонтон (мечеть Аль-Рашид)";
+"method_norway" = "Норвегия (Исламский совет)";
 "summary_fajr_angle" = "Фаджр %@";
 "summary_isha_interval" = "Иша через %d мин после Магриба";
 "summary_isha_angle" = "Иша %@";
@@ -356,3 +357,7 @@
 "large_clock_color" = "Цвет";
 "large_clock_seconds" = "Секундная стрелка";
 "large_clock_digital" = "Цифровое время в центре";
+
+"norway_optimized_title" = "Теперь оптимизировано для Норвегии";
+"norway_optimized_body" = "Время намаза теперь может быть близким к расписанию Исламского совета Норвегии.";
+"norway_optimized_use" = "Включить";

@@ -371,6 +371,7 @@
 /* Calculation method names */
 "method_jordan" = "Jordanie (ministère des Awqaf)";
 "method_edmonton" = "Edmonton (mosquée Al Rashid)";
+"method_norway" = "Norvège (Conseil islamique)";
 
 /* iPhone Duo two-pane layout, prayer log, feedback */
 "summary_fajr_angle" = "Fejr %@";
@@ -439,3 +440,9 @@
 "large_clock_color" = "Couleur";
 "large_clock_seconds" = "Trotteuse";
 "large_clock_digital" = "Heure numérique au centre";
+
+"open_location_settings" = "Ouvrir les réglages de position";
+
+"norway_optimized_title" = "Désormais optimisée pour la Norvège";
+"norway_optimized_body" = "Les horaires de prière peuvent maintenant suivre de près le calendrier du Conseil islamique de Norvège.";
+"norway_optimized_use" = "Utiliser";

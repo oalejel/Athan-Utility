@@ -383,6 +383,7 @@
 /* Calculation method names */
 "method_jordan" = "الأردن (وزارة الأوقاف)";
 "method_edmonton" = "إدمنتون (مسجد الرشيد)";
+"method_norway" = "النرويج (المجلس الإسلامي)";
 
 /* iPhone Duo two-pane layout, prayer log, feedback */
 "summary_fajr_angle" = "الفجر %@";
@@ -451,3 +452,9 @@
 "large_clock_color" = "اللون";
 "large_clock_seconds" = "عقرب الثواني";
 "large_clock_digital" = "الوقت الرقمي في المنتصف";
+
+"open_location_settings" = "فتح إعدادات الموقع";
+
+"norway_optimized_title" = "التطبيق مهيّأ الآن للنرويج";
+"norway_optimized_body" = "يمكن لمواقيت الصلاة الآن أن تطابق تقريبًا تقويم المجلس الإسلامي في النرويج.";
+"norway_optimized_use" = "استخدمها";

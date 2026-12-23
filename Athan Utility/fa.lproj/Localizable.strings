@@ -345,6 +345,7 @@
 /* Calculation method names */
 "method_jordan" = "اردن (وزارت اوقاف)";
 "method_edmonton" = "ادمونتون (مسجد الرشید)";
+"method_norway" = "نروژ (شورای اسلامی)";
 
 /* iPhone Duo two-pane layout, prayer log, feedback */
 "summary_fajr_angle" = "فجر %@";
@@ -413,3 +414,9 @@
 "large_clock_color" = "رنگ";
 "large_clock_seconds" = "عقربهٔ ثانیه‌شمار";
 "large_clock_digital" = "ساعت دیجیتال در وسط";
+
+"open_location_settings" = "باز کردن تنظیمات موقعیت";
+
+"norway_optimized_title" = "اکنون بهینه‌شده برای نروژ";
+"norway_optimized_body" = "اوقات نماز اکنون می‌تواند بسیار نزدیک به تقویم شورای اسلامی نروژ باشد.";
+"norway_optimized_use" = "استفاده";

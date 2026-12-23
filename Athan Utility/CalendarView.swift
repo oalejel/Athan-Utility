@@ -60,6 +60,16 @@ struct SimpleDate: Hashable, Identifiable {
 //    let year: Int
 //}
 
+private extension Calendar {
+    /// The user's calendar, on the clock of the location the times are for: which day is
+    /// today is decided there, not by the device's time zone.
+    static var atLocation: Calendar {
+        var cal = Calendar.current
+        cal.timeZone = AthanManager.shared.locationSettings.timeZone
+        return cal
+    }
+}
+
 class MonthModel: ObservableObject {
     @Published var months: [SimpleDate] = []
     var daysForMonth: [Int:[DayModel]] = [:]
@@ -73,9 +83,9 @@ class MonthModel: ObservableObject {
     }
     
     func generateStartMonths(startDate: Date = Date()) {
-        let dayComp = Calendar.current.dateComponents([.day], from: startDate)
+        let dayComp = Calendar.atLocation.dateComponents([.day], from: startDate)
         let offsetDay = dayComp.day!
-        let thisMonthsFirstDay = Calendar.current.date(byAdding: .day , value: 1-offsetDay, to: startDate)!
+        let thisMonthsFirstDay = Calendar.atLocation.date(byAdding: .day , value: 1-offsetDay, to: startDate)!
         
         // Precompute every month the calendar List (and CSV export) actually
         // iterate — both use 0..<13. This used to stop at 12, so the 13th
@@ -85,7 +95,7 @@ class MonthModel: ObservableObject {
         // scrolling. Precomputing all 13 up front means every List row is a
         // cheap cache hit by the time scrolling can happen at all.
         for i in 0..<13 {
-            let iterDate = Calendar.current.date(byAdding: .month, value: i,
+            let iterDate = Calendar.atLocation.date(byAdding: .month, value: i,
                                                  to: thisMonthsFirstDay, wrappingComponents: false)!
             let _ = self.calculateMonthTimes(for: iterDate)
         }
@@ -98,7 +108,7 @@ class MonthModel: ObservableObject {
     
     // monthdate indicates which month we want data for
     func calculateMonthTimes(for monthDate: Date) -> [DayModel] {
-        let selectedCalendar = Calendar.current
+        let selectedCalendar = Calendar.atLocation
         
         // select month of interest and iterate through all days
         let components = selectedCalendar.dateComponents([.day, .month, .year], from: monthDate)
@@ -280,13 +290,13 @@ struct CalendarView: View, Equatable {
                 .padding(.leading, 12)
                 .padding(.trailing, 12)
 
-                let currCal = Calendar.current
+                let currCal = Calendar.atLocation
                 Divider()
                     .padding([.leading, .trailing])
                 
-                let dayComp = Calendar.current.dateComponents([.day, .month, .year], from: Date())
+                let dayComp = Calendar.atLocation.dateComponents([.day, .month, .year], from: Date())
                 let offsetDay = Int(dayComp.day!)
-                let thisMonthsFirstDay = Calendar.current.date(byAdding: .day , value: 1-offsetDay, to: Date())!
+                let thisMonthsFirstDay = Calendar.atLocation.date(byAdding: .day , value: 1-offsetDay, to: Date())!
                 
                 
                 List(0..<13, id: \.self) { monthOffset in
@@ -299,6 +309,7 @@ struct CalendarView: View, Equatable {
                     let monthDF: DateFormatter = {
                         let df = DateFormatter()
                         df.dateFormat = "LLLL"
+                        df.timeZone = currCal.timeZone
                         df.locale = currCal.locale
                         return df
                     }()
@@ -306,6 +317,7 @@ struct CalendarView: View, Equatable {
                     let yearDF: DateFormatter = {
                         let df = DateFormatter()
                         df.dateFormat = "yyyy"
+                        df.timeZone = currCal.timeZone
                         df.locale = currCal.locale
                         return df
                     }()
@@ -477,10 +489,10 @@ struct CalendarView: View, Equatable {
     func calendarCSVString() -> String {
         var csv = "Athan Calendar\n"
         
-        let currCal = Calendar.current
-        let dayComp = Calendar.current.dateComponents([.day, .month, .year], from: Date())
+        let currCal = Calendar.atLocation
+        let dayComp = Calendar.atLocation.dateComponents([.day, .month, .year], from: Date())
         let offsetDay = Int(dayComp.day!)
-        let thisMonthsFirstDay = Calendar.current.date(byAdding: .day , value: 1-offsetDay, to: Date())!
+        let thisMonthsFirstDay = Calendar.atLocation.date(byAdding: .day , value: 1-offsetDay, to: Date())!
         
         // for each month in the year...
         for monthOffset in 0..<13 {
@@ -493,6 +505,7 @@ struct CalendarView: View, Equatable {
             let monthDF: DateFormatter = {
                 let df = DateFormatter()
                 df.dateFormat = "LLLL"
+                df.timeZone = currCal.timeZone
                 df.locale = currCal.locale
                 return df
             }()
@@ -500,6 +513,7 @@ struct CalendarView: View, Equatable {
             let yearDF: DateFormatter = {
                 let df = DateFormatter()
                 df.dateFormat = "yyyy"
+                df.timeZone = currCal.timeZone
                 df.locale = currCal.locale
                 return df
             }()

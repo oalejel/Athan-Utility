@@ -21,7 +21,6 @@ func calculatePrayerTimes(referenceDate: Date,
     var cal = Calendar(identifier: Calendar.Identifier.gregorian)
     cal.timeZone = timeZone ?? cal.timeZone // if we want to pass a custom time zone not based on the device time zone
     let date = cal.dateComponents([.year, .month, .day], from: referenceDate)
-    let coordinates = Coordinates(latitude: coordinate.latitude, longitude: coordinate.longitude)
 
     let method = prayerSettings.method
     var params = method.base.params
@@ -44,7 +43,30 @@ func calculatePrayerTimes(referenceDate: Date,
         params.adjustments.isha += 30
     }
 
-    method.applyRules(to: &params, coordinate: coordinate, date: date, calendar: cal)
+    let coordinates = method.applyRules(to: &params, coordinate: coordinate, date: date, calendar: cal)
 
-    return PrayerTimes(coordinates: coordinates, date: date, calculationParameters: params)
+    if let times = PrayerTimes(coordinates: coordinates, date: date, calculationParameters: params),
+       abs(coordinate.latitude) < 60 || hasUsableSun(coordinates, date: date, params: params, userAdjustments: adjustments) {
+        return times
+    }
+    // The sun doesn't rise or set here on this day (or only grazes the horizon, which puts
+    // Asr on top of Dhuhr): the day of latitude 45° on the same meridian, the Islamic Fiqh
+    // Council's ruling for places beyond 66°.
+    let proxy = Coordinates(latitude: coordinate.latitude < 0 ? -45 : 45, longitude: coordinate.longitude)
+    return PrayerTimes(coordinates: proxy, date: date, calculationParameters: params)
+}
+
+/// Whether the method gives a full set of prayers, in order, before the user's own minute
+/// adjustments.
+private func hasUsableSun(_ coordinates: Coordinates, date: DateComponents, params: CalculationParameters,
+                          userAdjustments: PrayerAdjustments?) -> Bool {
+    var plain = params
+    if let user = userAdjustments {
+        plain.adjustments.sunrise -= user.sunrise
+        plain.adjustments.dhuhr -= user.dhuhr
+        plain.adjustments.asr -= user.asr
+        plain.adjustments.maghrib -= user.maghrib
+    }
+    guard let t = PrayerTimes(coordinates: coordinates, date: date, calculationParameters: plain) else { return false }
+    return t.sunrise < t.dhuhr && t.dhuhr < t.asr && t.asr < t.maghrib
 }

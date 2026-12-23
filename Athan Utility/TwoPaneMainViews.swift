@@ -16,6 +16,10 @@ import Adhan
 /// behaviour: tap it for the calendar callout, and tap the times list to reveal arrows
 /// that step through days.
 struct TwoPaneDateHeader: View {
+    /// Under the portrait clock: centred on it, a little larger, with a day arrow on each
+    /// side of the Hijri date so that the date keeps the middle while they are hidden.
+    var centered = false
+
     @ObservedObject private var browse = DayBrowseState.shared
     @ObservedObject private var callout = HijriCalloutState.shared
     @State private var hijriRevision = 0
@@ -27,20 +31,30 @@ struct TwoPaneDateHeader: View {
         if Locale.preferredLanguages.first?.hasPrefix("ar") ?? false {
             df.locale = Locale(identifier: "ar_SY")
         }
-        return df.string(from: browse.offset == 0 ? athanNow() : browse.displayDate)
+        return df.string(from: browse.displayDate)
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(gregorianString)
-                .font(.title3.weight(.bold))
-                .foregroundColor(.white)
+        VStack(alignment: centered ? .center : .leading, spacing: centered ? 0 : 2) {
+            // Redrawn every minute: a screen left on overnight must not keep yesterday's date.
+            TimelineView(.everyMinute) { _ in
+                Text(gregorianString)
+                    .font((centered ? Font.title2 : .title3).weight(.bold))
+                    .foregroundColor(.white)
+                    .lineLimit(centered ? 1 : nil)
+                    .minimumScaleFactor(centered ? 0.6 : 1)
+            }
             HStack(spacing: 0) {
+                if centered { dayArrow(systemName: "chevron.backward", delta: -1) }
                 HStack(spacing: 6) {
-                    Text(MainSwiftUI.hijriDateString(date: browse.displayDate, isAccessibilityLabel: false))
-                        .font(.body.weight(.semibold))
-                        .foregroundColor(Color(.lightText))
-                        .id(hijriRevision)
+                    TimelineView(.everyMinute) { _ in
+                        Text(MainSwiftUI.hijriDateString(date: browse.displayDate, isAccessibilityLabel: false))
+                            .font((centered ? Font.title3 : .body).weight(.semibold))
+                            .foregroundColor(Color(.lightText))
+                            .lineLimit(centered ? 1 : nil)
+                            .id(hijriRevision)
+                            .accessibilityLabel(MainSwiftUI.hijriDateString(date: browse.displayDate, isAccessibilityLabel: true))
+                    }
                     if !browse.offsetLabel.isEmpty {
                         Text(browse.offsetLabel)
                             .font(.system(size: 13, weight: .bold, design: .rounded))
@@ -54,26 +68,31 @@ struct TwoPaneDateHeader: View {
                     withAnimation(.easeInOut(duration: 0.2)) { callout.isPresented.toggle() }
                 }
                 .accessibilityElement(children: .combine)
-                .accessibilityLabel(MainSwiftUI.hijriDateString(date: browse.displayDate, isAccessibilityLabel: true))
                 .accessibilityHint(Text(NSLocalizedString("hijri_tap_hint", value: "Double-tap to show today's Gregorian date and calendar options", comment: "")))
                 .accessibilityAddTraits(.isButton)
 
-                dayArrow(systemName: "chevron.left", delta: -1)
-                dayArrow(systemName: "chevron.right", delta: 1)
+                if centered {
+                    dayArrow(systemName: "chevron.forward", delta: 1)
+                } else {
+                    dayArrow(systemName: "chevron.left", delta: -1)
+                    dayArrow(systemName: "chevron.right", delta: 1)
+                }
             }
             .overlay(
                 Group {
                     if callout.isPresented {
                         HijriCalloutView(
                             onChange: { hijriRevision += 1 },
-                            onDone: { withAnimation(.easeInOut(duration: 0.2)) { callout.isPresented = false } }
+                            onDone: { withAnimation(.easeInOut(duration: 0.2)) { callout.isPresented = false } },
+                            pointsUp: centered
                         )
                         .fixedSize()
                         .alignmentGuide(.top) { _ in -30 } // drop below the date line
+                        .offset(y: centered ? 32 : 0)
                         .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
                     }
                 },
-                alignment: .topLeading
+                alignment: centered ? .top : .topLeading
             )
             .zIndex(callout.isPresented ? 10 : 0)
         }

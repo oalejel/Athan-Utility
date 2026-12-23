@@ -88,6 +88,8 @@ struct HijriCalloutView: View {
     var onChange: () -> Void
     /// Called when the user taps Done.
     var onDone: () -> Void
+    /// Shown below the date rather than above it, so the tail is on top.
+    var pointsUp = false
 
     private static let tailHeight: CGFloat = 9
 
@@ -139,8 +141,8 @@ struct HijriCalloutView: View {
             }
         }
         .padding(.horizontal, 14)
-        .padding(.top, 12)
-        .padding(.bottom, 12 + Self.tailHeight)
+        .padding(.top, 12 + (pointsUp ? Self.tailHeight : 0))
+        .padding(.bottom, 12 + (pointsUp ? 0 : Self.tailHeight))
         .frame(width: 268)
         .background(
             ZStack {
@@ -148,10 +150,10 @@ struct HijriCalloutView: View {
                 // gradient behind the date line is bright enough that a flat scrim
                 // alone left the text hard to read.
                 Blur(style: .systemThickMaterialDark)
-                    .clipShape(HijriCalloutBubble(tailHeight: Self.tailHeight))
-                HijriCalloutBubble(tailHeight: Self.tailHeight)
+                    .clipShape(HijriCalloutBubble(tailHeight: Self.tailHeight).rotation(.degrees(pointsUp ? 180 : 0)))
+                HijriCalloutBubble(tailHeight: Self.tailHeight).rotation(.degrees(pointsUp ? 180 : 0))
                     .fill(Color.black.opacity(0.55))
-                HijriCalloutBubble(tailHeight: Self.tailHeight)
+                HijriCalloutBubble(tailHeight: Self.tailHeight).rotation(.degrees(pointsUp ? 180 : 0))
                     .stroke(Color.white.opacity(0.16), lineWidth: 1)
             }
             .shadow(color: .black.opacity(0.4), radius: 14, y: 6)
@@ -232,6 +234,7 @@ struct HijriCalloutView: View {
         let df = DateFormatter()
         df.dateStyle = .long
         df.calendar = Calendar(identifier: .gregorian)
+        df.timeZone = LocationSettings.shared.timeZone
         return df.string(from: date)
     }
 

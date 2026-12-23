@@ -107,6 +107,7 @@ struct MainSwiftUI: View {
     @State var settingsScrollTarget: SettingsScrollTarget?
     // ensures the launch-time method suggestion is only evaluated once per app session
     @State private var didEvaluateStartupSuggestion = false
+    @State private var showsNorwayIntro = false
     
     @State var currentView: PresentedSectionType
     /// Mac-only: true when this instance is the split view's detail pane rather than the
@@ -186,6 +187,8 @@ struct MainSwiftUI: View {
         let hijri = HijriSettings.shared
         let df = DateFormatter()
         df.calendar = hijri.calendar()
+        // The day at the location the times are for, which may not be the device's.
+        df.timeZone = LocationSettings.shared.timeZone
         df.dateStyle = isAccessibilityLabel ? .full : .medium
 //        print("here")
         #warning("this gets called too often on stage changes. change later for performance.")
@@ -920,8 +923,8 @@ struct MainSwiftUI: View {
             HStack(alignment: .top, spacing: gutter) {
                 VStack(spacing: 14) {
                     padClock.frame(width: side, height: side)
-                    TwoPaneDateHeader()
-                        .fixedSize(horizontal: true, vertical: false)
+                    TwoPaneDateHeader(centered: true)
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(width: side)
                 }
                 VStack(spacing: 14) {
@@ -1308,12 +1311,16 @@ struct MainSwiftUI: View {
                 VStack {
                     Spacer()
                     MethodUpdatePopup(
+                        title: notice.newMethod == .norway ? Strings.norwayOptimizedTitle : Strings.updatedCalculationMethod,
                         notice: notice,
-                        onUndo: {
+                        secondaryTitle: Strings.undo,
+                        onSecondary: {
+                            if notice.newMethod == .norway { AthanManager.shared.markNorwayIntroduced() }
                             AthanManager.shared.undoMethodUpdate(notice)
                             withAnimation { manager.methodUpdateNotice = nil }
                         },
                         onOK: {
+                            if notice.newMethod == .norway { AthanManager.shared.markNorwayIntroduced() }
                             AthanManager.shared.acknowledgeMethodUpdate()
                             withAnimation { manager.methodUpdateNotice = nil }
                         }
@@ -1323,7 +1330,39 @@ struct MainSwiftUI: View {
                 }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
                 .zIndex(2)
+            } else if currentView == .Main, showsNorwayIntro {
+                // Shown once to users in Norway whose method we didn't just switch: either
+                // they already use the Norway method, or they chose another one and can take
+                // Norway's from here.
+                let usesNorway = AthanManager.shared.prayerSettings.method == .norway
+                VStack {
+                    Spacer()
+                    MethodUpdatePopup(
+                        title: Strings.norwayOptimizedTitle,
+                        message: Strings.norwayOptimizedBody,
+                        secondaryTitle: usesNorway ? nil : Strings.norwayOptimizedUse,
+                        onSecondary: {
+                            AthanManager.shared.useNorwayMethod()
+                            AthanManager.shared.markNorwayIntroduced()
+                            withAnimation { showsNorwayIntro = false }
+                        },
+                        onOK: {
+                            AthanManager.shared.markNorwayIntroduced()
+                            withAnimation { showsNorwayIntro = false }
+                        }
+                    )
+                    .padding(.bottom, 24)
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .zIndex(2)
             }
+        }
+        // Also when coming back from picking a location in Norway.
+        .onChange(of: currentView) { view in
+            if view == .Main { showsNorwayIntro = AthanManager.shared.shouldIntroduceNorway }
+        }
+        .onChange(of: manager.methodUpdateNotice) { _ in
+            showsNorwayIntro = AthanManager.shared.shouldIntroduceNorway
         }
         .onAppear {
             // Ask for notifications a few seconds from now, once the user has actually
@@ -1345,6 +1384,7 @@ struct MainSwiftUI: View {
             // Evaluate the best country we can infer — GPS if shared, otherwise device region —
             // and auto-update the method if it warrants a change.
             AthanManager.shared.autoUpdateMethodIfNeeded(for: AthanManager.shared.bestAvailableCountryCode())
+            showsNorwayIntro = AthanManager.shared.shouldIntroduceNorway
 
             // Cold-launch from tapping the new-features notification: the live
             // .athanOpenFeatureDiscovery post (below) has no subscriber yet at
@@ -1415,11 +1455,17 @@ struct ProgressBar: View {
 /// acknowledges it. Both buttons use the same rounded-rect style.
 @available(iOS 13.0.0, *)
 struct MethodUpdatePopup: View {
-    let notice: MethodUpdateNotice
-    var onUndo: () -> Void
+    let title: String
+    /// Shows "<old> → <new>" under the title.
+    var notice: MethodUpdateNotice? = nil
+    /// Shown under the title when there is no `notice`.
+    var message: String? = nil
+    /// The button before OK: Undo, or an offer. Hidden when nil.
+    var secondaryTitle: String? = nil
+    var onSecondary: () -> Void = {}
     var onOK: () -> Void
 
-    private var transitionRow: some View {
+    private func transitionRow(_ notice: MethodUpdateNotice) -> some View {
         HStack(spacing: 6) {
             Text(notice.oldMethod.localizedString())
                 .foregroundColor(.white.opacity(0.6))
@@ -1438,33 +1484,42 @@ struct MethodUpdatePopup: View {
     var body: some View {
         HStack(spacing: 7) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(Strings.updatedCalculationMethod)
+                Text(title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundColor(.white)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
-                transitionRow
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                if let notice {
+                    transitionRow(notice)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                } else if let message {
+                    Text(message)
+                        .font(.footnote)
+                        .foregroundColor(.white.opacity(0.75))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
 
             Spacer(minLength: 6)
 
-            Button(action: {
-                UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                onUndo()
-            }) {
-                Text(Strings.undo)
-                    .font(.caption.weight(.bold))
-                    .foregroundColor(.white)
-                    .padding(.vertical, 8)
-                    .padding(.horizontal, 11)
-                    .background(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .fill(Color.white.opacity(0.14))
-                    )
+            if let secondaryTitle {
+                Button(action: {
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    onSecondary()
+                }) {
+                    Text(secondaryTitle)
+                        .font(.caption.weight(.bold))
+                        .foregroundColor(.white)
+                        .padding(.vertical, 8)
+                        .padding(.horizontal, 11)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .fill(Color.white.opacity(0.14))
+                        )
+                }
+                .buttonStyle(PlainButtonStyle())
             }
-            .buttonStyle(PlainButtonStyle())
 
             Button(action: {
                 UIImpactFeedbackGenerator(style: .medium).impactOccurred()

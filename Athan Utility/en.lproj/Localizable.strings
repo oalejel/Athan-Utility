@@ -398,6 +398,7 @@
 /* Calculation method names */
 "method_jordan" = "Jordan (Ministry of Awqaf)";
 "method_edmonton" = "Edmonton (Al Rashid Mosque)";
+"method_norway" = "Norway (Islamic Council)";
 
 /* Strings whose English lived only in code defaults */
 "summary_fajr_angle" = "Fajr %@";
@@ -464,3 +465,7 @@
 "large_clock_color" = "Color";
 "large_clock_seconds" = "Second hand";
 "large_clock_digital" = "Digital time in the middle";
+
+"norway_optimized_title" = "Now optimized for Norway";
+"norway_optimized_body" = "Prayer times can now closely follow the Islamic Council Norway timetable.";
+"norway_optimized_use" = "Use It";

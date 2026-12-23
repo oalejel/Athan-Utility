@@ -85,6 +85,7 @@ extension PrayerMethod {
     static func recommended(forISOCountryCode code: String,
                             coordinate: CLLocationCoordinate2D? = nil) -> PrayerMethod {
         if code.uppercased() == "JO" { return .jordan }
+        if code.uppercased() == "NO" { return .norway }
         if code.uppercased() == "CA", let coordinate = coordinate,
            CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
             .distance(from: edmontonCenter) <= edmontonRadiusMeters {
@@ -651,14 +652,20 @@ extension AthanManager {
         guard recommended != current else { return false }
 
         // Before regional methods existed, Jordan mapped to Egyptian (Fajr ~8 min early,
-        // Maghrib ~5 min early there) and Edmonton to ISNA (hours off in summer). Offer the
+        // Maghrib ~5 min early there), Edmonton to ISNA (hours off in summer) and Norway to
+        // the Muslim World League (hours off in summer, nothing at all in the far north). Offer the
         // regional method once to anyone still on what the old mapping picked for them,
         // even though their country was already handled; the popup has Undo for anyone who
         // chose that method deliberately.
         var correctsOldMapping = false
         if let regional = recommended.regionalID {
             let offeredKey = Self.regionalRemapOfferedKeyPrefix + regional
-            let oldPick: CalculationMethod = recommended == .jordan ? .egyptian : .northAmerica
+            let oldPick: CalculationMethod
+            switch recommended {
+            case .jordan: oldPick = .egyptian
+            case .norway: oldPick = .muslimWorldLeague
+            default: oldPick = .northAmerica
+            }
             correctsOldMapping = current == .standard(oldPick)
                 && handledSuggestionCountry == code
                 && groupDefaults?.bool(forKey: offeredKey) != true
@@ -711,6 +718,28 @@ extension AthanManager {
         reloadSettingsAndNotifications()
         persistPendingNotice(nil)
         DispatchQueue.main.async { ObservableAthanManager.shared.methodUpdateNotice = nil }
+    }
+
+    // MARK: Norway introduction
+
+    private static let norwayIntroShownKey = "AthanNorwayIntroShown"
+
+    /// Whether to tell this user, once, that the app now has Norway's own timetable. When
+    /// the method was just switched for them, the method-update popup carries the message.
+    var shouldIntroduceNorway: Bool {
+        !["-UITEST_DEMO", "-UITEST_INTRO", "-UITEST_DISCOVER"].contains(where: CommandLine.arguments.contains)
+            && bestAvailableCountryCode() == "NO"
+            && groupDefaults?.bool(forKey: Self.norwayIntroShownKey) != true
+    }
+
+    func markNorwayIntroduced() { groupDefaults?.set(true, forKey: Self.norwayIntroShownKey) }
+
+    /// The user accepted the Norway method from the introduction.
+    func useNorwayMethod() {
+        let updated = prayerSettings.copy() as! PrayerSettings
+        updated.method = .norway
+        prayerSettings = updated
+        reloadSettingsAndNotifications()
     }
 
     /// Marks the auto-update as acknowledged (user tapped OK) so it won't resurface.

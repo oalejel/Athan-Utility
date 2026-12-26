@@ -480,6 +480,38 @@ extension Athan_Utility_UITests {
                           "prayer log: tiles in the row are not the same width")
     }
 
+    /// Tapping the countdown switches it to time elapsed, and the choice survives a relaunch.
+    func testCountdownToggle() {
+        let app = XCUIApplication()
+        func launch(_ lang: String) {
+            app.launchArguments = ["-UITEST_DEMO", "-AppleLanguages", "(\(lang))"]
+            app.launch()
+            XCTAssertTrue(app.buttons["settingsButton"].waitForExistence(timeout: 20))
+        }
+        func countdown() -> XCUIElement { app.descendants(matching: .any)["countdownToggle"].firstMatch }
+        launch("en")
+        XCTAssertTrue(countdown().waitForExistence(timeout: 10), "countdown is not tappable")
+        if countdown().label.contains("elapsed") { countdown().tap(); sleep(1) }
+        XCTAssertTrue(countdown().label.contains("left"), countdown().label)
+        attach(app, "countdown left")
+        countdown().tap()
+        sleep(1)
+        XCTAssertTrue(countdown().label.contains("elapsed"), countdown().label)
+        attach(app, "countdown elapsed")
+        app.terminate()
+        launch("en")
+        XCTAssertTrue(countdown().waitForExistence(timeout: 10))
+        XCTAssertTrue(countdown().label.contains("elapsed"), "choice was not remembered: \(countdown().label)")
+        for lang in ["ar", "fr"] {
+            app.terminate()
+            launch(lang)
+            sleep(1)
+            attach(app, "countdown elapsed \(lang)")
+        }
+        countdown().tap()
+        app.terminate()
+    }
+
     private func attach(_ app: XCUIApplication, _ name: String) {
         let a = XCTAttachment(screenshot: app.screenshot())
         a.name = name

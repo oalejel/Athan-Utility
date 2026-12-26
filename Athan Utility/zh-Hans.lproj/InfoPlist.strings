@@ -1,3 +1,4 @@
+"CFBundleDisplayName" = "Athan Utility";
 /*
   InfoPlist.strings
   Athan Utility
@@ -9,3 +10,8 @@
 "NSAlarmKitUsageDescription" = "宣礼 实用工具使用 AlarmKit 安排与您每日晨礼时间保持同步的起床闹钟。";
 "NSLocationWhenInUseUsageDescription" = "宣礼 实用工具使用您的位置来计算宣礼时间。您的任何数据都不会被共享或远程存储。";
 "NSSiriUsageDescription" = "Siri 会使用所请求地区的宣礼时间。";
+
+/* Other names Siri accepts for the app (INAlternativeAppNames). */
+"Athan" = "邦克";
+"Adhan" = "宣礼";
+"Azan" = "Athan";

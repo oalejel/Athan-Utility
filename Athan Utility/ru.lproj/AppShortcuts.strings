@@ -1,0 +1,19 @@
+/* What people say to Siri. Keys are the English phrases in AthanAppIntents.swift. */
+"When is the next prayer in ${applicationName}" = "Когда следующий намаз в ${applicationName}";
+"When is the next ${applicationName}" = "Когда следующий ${applicationName}";
+"What time is the next ${applicationName}" = "Во сколько следующий ${applicationName}";
+"How long until the next ${applicationName}" = "Сколько до следующего ${applicationName}";
+"What is the next prayer in ${applicationName}" = "Какой следующий намаз в ${applicationName}";
+"How long until the next prayer in ${applicationName}" = "Сколько до следующего намаза в ${applicationName}";
+"Next ${applicationName}" = "Следующий ${applicationName}";
+"Next prayer in ${applicationName}" = "Следующий намаз в ${applicationName}";
+"${applicationName} next prayer" = "${applicationName} следующий намаз";
+"When is ${prayer} in ${applicationName}" = "Когда ${prayer} в ${applicationName}";
+"What time is ${prayer} in ${applicationName}" = "Во сколько ${prayer} в ${applicationName}";
+"When is ${prayer} ${applicationName}" = "Когда ${applicationName} на ${prayer}";
+"What time is ${prayer} ${applicationName}" = "Во сколько ${applicationName} на ${prayer}";
+"How long until ${prayer} in ${applicationName}" = "Сколько до ${prayer} в ${applicationName}";
+"${prayer} time in ${applicationName}" = "Время ${prayer} в ${applicationName}";
+"${applicationName} ${prayer} time" = "${applicationName} время ${prayer}";
+"${applicationName} time for ${prayer}" = "Время ${applicationName} на ${prayer}";
+"Get a prayer time in ${applicationName}" = "Время намаза в ${applicationName}";

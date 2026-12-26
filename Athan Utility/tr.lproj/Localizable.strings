@@ -298,8 +298,7 @@
 "cal_access_denied" = "Takvim erişimi kapalı. Namaz vakitlerini eklemek için Ayarlar'dan etkinleştirin.";
 "cal_no_source" = "Etkinlik eklemek için kullanılabilir bir takvim hesabı yok.";
 "cal_event_notes" = "Athan Utility'den namaz vakti.";
-"siri_next_sentence" = "Sıradaki namaz %@, saat %@'te, %@ sonra.";
-"siri_prayer_sentence" = "%@ vakti saat %@'te.";
+"siri_next_sentence" = "Sıradaki namaz %@, saat %@, %@ sonra.";
 "method_colon" = "Yöntem: ";
 "your_settings_title" = "Ayarlarınız";
 "recommended_settings_title" = "Konumunuz için önerilen";
@@ -360,10 +359,7 @@
 "explore.settings.nudge.title" = "Keşfedilecek Daha Çok Şey Var";
 "explore.settings.nudge.body" = "Özel sesler, takvim dışa aktarma, Kıble ve daha fazlası Ayarlar'da sizi bekliyor.";
 
-"siri_sheet_body_modern" = "Kurulum gerekmez — Siri'ye şunlardan birini söylemeniz yeterli.";
-"siri_phrase_modern_1" = "“Athan Utility'de sıradaki namaz”";
-"siri_phrase_modern_2" = "“Athan Utility'de Akşam vakti ne zaman”";
-"siri_phrase_modern_3" = "“Athan Utility sıradaki namaz vakti”";
+"siri_sheet_body_modern" = "Kurulum gerekmez. Siri’ye sormanız yeterli:";
 
 /* Calculation method names */
 "method_jordan" = "Ürdün (Vakıflar Bakanlığı)";
@@ -443,3 +439,50 @@
 "norway_optimized_title" = "Artık Norveç için optimize edildi";
 "norway_optimized_body" = "Namaz vakitleri artık Norveç İslam Konseyi takvimini yakından izleyebiliyor.";
 "norway_optimized_use" = "Kullan";
+
+"time_elapsed_format" = "%@ geçti";
+"acc_countdown_toggle" = "Kalan süre ile geçen süre arasında geçiş yapar";
+"complication_time_left" = "Kalan Süre";
+"complication_time_left_description" = "Sonraki namaza canlı geri sayım.";
+"complication_next_prayer" = "Sonraki Namaz Vakti";
+"watch_complication_description" = "İçinde bulunulan namaz ve sonraki namazın vakti.";
+
+"siri_next_tomorrow" = "Sıradaki namaz yarın: %@, saat %@, %@ sonra.";
+"siri_prayer_today" = "%@ vakti saat %@, %@ sonra.";
+"siri_prayer_passed" = "%@ vakti bugün saat %@ idi. Yarın saat %@.";
+"siri_prayer_tomorrow" = "%@ vakti yarın saat %@.";
+"siri_no_location" = "Önce uygulamayı açıp konumunuzu ayarlayın, sonra tekrar sorun.";
+"siri_no_times" = "Namaz vakitleri hesaplanamadı. Konumunuzu kontrol etmek için uygulamayı açın.";
+"siri_which_prayer" = "Hangi vakit?";
+"Prayer" = "Namaz";
+"Next Prayer" = "Sıradaki Namaz";
+"Next Prayer Time" = "Sıradaki Namaz Vakti";
+"Prayer Time" = "Namaz Vakti";
+"Get Prayer Time" = "Namaz Vaktini Öğren";
+"Find the next prayer and how long until it." = "Sıradaki namazı ve kalan süreyi öğrenin.";
+"Get the time for a specific prayer today." = "Bugünkü bir namazın vaktini öğrenin.";
+"Get the time of ${prayer}" = "${prayer} vaktini öğren";
+"siri_sheet_name_note" = "Her zaman “%@” deyin; Siri hangi uygulamaya soracağını böyle anlar.";
+"siri_sheet_own_title" = "Daha kısa söylemek ister misiniz?";
+"siri_sheet_own_body" = "Kestirmeler uygulamasında “%@” eylemini ekleyin, bir vakit seçin ve kestirmeye istediğiniz adı verin, örneğin %@. Sonrasında yalnızca bu adı söylemeniz yeterli.";
+"siri_name_fajr" = "İmsak";
+"siri_name_sunrise" = "Güneş";
+"siri_name_dhuhr" = "Öğle";
+"siri_name_asr" = "İkindi";
+"siri_name_maghrib" = "Akşam";
+"siri_name_isha" = "Yatsı";
+"siri_syn_fajr_1" = "Sabah";
+"siri_syn_fajr_2" = "Sabah namazı";
+"siri_syn_sunrise_1" = "Gün doğumu";
+"siri_syn_sunrise_2" = "Güneş doğuşu";
+"siri_syn_dhuhr_1" = "Öğlen";
+"siri_syn_dhuhr_2" = "Öğle namazı";
+"siri_syn_dhuhr_3" = "Öğlen namazı";
+"siri_syn_asr_1" = "İkindi namazı";
+"siri_syn_asr_2" = "Asr";
+"siri_syn_maghrib_1" = "Akşam namazı";
+"siri_syn_maghrib_2" = "Gün batımı";
+"siri_syn_isha_1" = "Yatsı namazı";
+"siri_syn_isha_2" = "Yatsi";
+
+"complication_left_caption" = "kaldı";

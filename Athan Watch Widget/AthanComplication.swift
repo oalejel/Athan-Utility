@@ -100,7 +100,15 @@ struct AthanComplicationProvider: TimelineProvider {
 
 // MARK: - Views
 
+/// "Maghrib · 1 hr" on one line. Interpolating the live time makes the line left-to-right,
+/// which puts the name last in Arabic, Persian and Urdu; joining the pieces after a
+/// right-to-left mark keeps it first. Callers avoid "·" there: it looks like the Arabic zero.
+private func nameFirst(_ name: String, _ separator: String, _ time: Text, rightToLeft: Bool) -> Text {
+    Text(verbatim: (rightToLeft ? "\u{200F}" : "") + name + separator) + time
+}
+
 struct AthanComplicationView: View {
+    @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.widgetFamily) private var environmentFamily
     let entry: AthanComplicationEntry
     /// Lets a caller outside WidgetKit (where the environment family isn't set) pick the layout.
@@ -139,7 +147,7 @@ struct AthanComplicationView: View {
                     .widgetAccentable()
             }
             .widgetLabel {
-                Text("\(entry.nextPrayer.localizedOrCustomString()) \(Text(entry.nextPrayerDate, style: .time)) · \(Text(entry.nextPrayerDate, style: .relative))")
+                nameFirst(entry.nextPrayer.localizedOrCustomString(), " ", Text(entry.nextPrayerDate, style: .time) + Text(verbatim: layoutDirection == .rightToLeft ? "، " : " · ") + Text(entry.nextPrayerDate, style: .relative), rightToLeft: layoutDirection == .rightToLeft)
             }
         } else {
             ZStack {
@@ -171,13 +179,13 @@ struct AthanComplicationView: View {
             .font(.system(size: 14, weight: .semibold))
             .widgetAccentable()
             .widgetLabel {
-                Text("\(entry.nextPrayer.localizedOrCustomString()) \(Text(entry.nextPrayerDate, style: .time))")
+                nameFirst(entry.nextPrayer.localizedOrCustomString(), " ", Text(entry.nextPrayerDate, style: .time), rightToLeft: layoutDirection == .rightToLeft)
             }
     }
 
     /// "Maghrib 6:42 PM"
     private var inline: some View {
-        Text("\(entry.nextPrayer.localizedOrCustomString()) \(Text(entry.nextPrayerDate, style: .time))")
+        nameFirst(entry.nextPrayer.localizedOrCustomString(), " ", Text(entry.nextPrayerDate, style: .time), rightToLeft: layoutDirection == .rightToLeft)
     }
 
     /// "Asr • 1 hr, 12 min left", a progress gauge through the current prayer, then the next prayer.
@@ -229,7 +237,120 @@ private extension View {
     }
 }
 
+// MARK: - Time left views
+
+/// The countdown complication: every layout leads with the time left, and names the
+/// prayer it is counting down to.
+struct TimeLeftComplicationView: View {
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.widgetFamily) private var environmentFamily
+    @Environment(\.showsWidgetLabel) private var showsWidgetLabel
+    let entry: AthanComplicationEntry
+    /// Lets a caller outside WidgetKit (where the environment family isn't set) pick the layout.
+    var familyOverride: WidgetFamily? = nil
+
+    private var interval: ClosedRange<Date> { entry.currentPrayerDate...entry.nextPrayerDate }
+    private var nextName: String { entry.nextPrayer.localizedOrCustomString() }
+
+    var body: some View {
+        switch familyOverride ?? environmentFamily {
+        case .accessoryCircular: circular
+        case .accessoryCorner: corner
+        case .accessoryInline: nameFirst(nextName, layoutDirection == .rightToLeft ? ": " : " · ", Text(entry.nextPrayerDate, style: .relative), rightToLeft: layoutDirection == .rightToLeft)
+        default: rectangular
+        }
+    }
+
+    /// A ring that empties as the next prayer approaches, around its name and the countdown.
+    @ViewBuilder private var circular: some View {
+        if showsWidgetLabel {
+            ring { Image(systemName: entry.nextPrayer.sfSymbolName()).font(.system(size: 16, weight: .bold)) }
+                .widgetLabel { nameFirst(nextName, layoutDirection == .rightToLeft ? ": " : " · ", Text(entry.nextPrayerDate, style: .relative), rightToLeft: layoutDirection == .rightToLeft) }
+        } else {
+            ring {
+                VStack(spacing: -1) {
+                    if entry.nextPrayer == .sunrise {
+                        // "Sonnenaufgang" and friends shrink to nothing in here.
+                        Image(systemName: "sunrise.fill").font(.system(size: 11, weight: .semibold))
+                    } else {
+                        Text(nextName).font(.system(size: 10, weight: .semibold))
+                    }
+                    Text(timerInterval: interval, countsDown: true)
+                        .font(.system(size: 13, weight: .bold).monospacedDigit())
+                        .multilineTextAlignment(.center)
+                }
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .padding(.horizontal, 3)
+            }
+        }
+    }
+
+    private func ring<Label: View>(@ViewBuilder _ label: () -> Label) -> some View {
+        ProgressView(timerInterval: interval, countsDown: true) {
+            EmptyView()
+        } currentValueLabel: {
+            label()
+        }
+        .progressViewStyle(.circular)
+        .widgetAccentable()
+    }
+
+    /// The prayer in the corner, the countdown along the curve.
+    private var corner: some View {
+        Text(nextName)
+            .font(.system(size: 14, weight: .semibold))
+            .widgetAccentable()
+            .widgetLabel { Text(entry.nextPrayerDate, style: .relative) }
+    }
+
+    /// The next prayer and its time, "1:12:05 left", then a draining bar.
+    private var rectangular: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            HStack(spacing: 4) {
+                Text(nextName)
+                    .fontWeight(.semibold)
+                    .widgetAccentable()
+                Text(entry.nextPrayerDate, style: .time)
+                    .foregroundStyle(.secondary)
+            }
+            .font(.footnote)
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
+                Text(timerInterval: interval, countsDown: true)
+                    .font(.system(size: 26, weight: .bold, design: .rounded).monospacedDigit())
+                    .layoutPriority(1)
+                Text(Strings.complicationLeftCaption)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            ProgressView(timerInterval: interval, countsDown: true) {
+                EmptyView()
+            } currentValueLabel: {
+                EmptyView()
+            }
+            .tint(watchColorsForPrayer(entry.currentPrayer).last ?? .accentColor)
+            .widgetAccentable()
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 // MARK: - Widget
+
+/// Offered separately in the face editor, as "Time Left".
+struct TimeLeftComplication: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "AthanTimeLeftComplication", provider: AthanComplicationProvider()) { entry in
+            TimeLeftComplicationView(entry: entry)
+                .clearWidgetBackground()
+        }
+        .configurationDisplayName(Strings.complicationTimeLeft)
+        .description(Strings.complicationTimeLeftDescription)
+        .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline, .accessoryCorner])
+    }
+}
 
 struct AthanComplication: Widget {
     /// Referenced by ComplicationController's ClockKit → WidgetKit migration. Do not change.
@@ -240,7 +361,7 @@ struct AthanComplication: Widget {
             AthanComplicationView(entry: entry)
                 .clearWidgetBackground()
         }
-        .configurationDisplayName("Athan Utility")
+        .configurationDisplayName(Strings.complicationNextPrayer)
         .description(NSLocalizedString("watch_complication_description",
                                        value: "The current prayer and the time of the next one.",
                                        comment: "Watch complication gallery description"))
@@ -252,5 +373,6 @@ struct AthanComplication: Widget {
 struct AthanWatchWidgetBundle: WidgetBundle {
     var body: some Widget {
         AthanComplication()
+        TimeLeftComplication()
     }
 }

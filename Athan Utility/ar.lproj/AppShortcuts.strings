@@ -1,0 +1,19 @@
+/* What people say to Siri. Keys are the English phrases in AthanAppIntents.swift. */
+"When is the next prayer in ${applicationName}" = "متى الصلاة القادمة في ${applicationName}";
+"When is the next ${applicationName}" = "متى ${applicationName} القادم";
+"What time is the next ${applicationName}" = "كم الساعة ${applicationName} القادم";
+"How long until the next ${applicationName}" = "كم باقي على ${applicationName} القادم";
+"What is the next prayer in ${applicationName}" = "ما هي الصلاة القادمة في ${applicationName}";
+"How long until the next prayer in ${applicationName}" = "كم باقي على الصلاة القادمة في ${applicationName}";
+"Next ${applicationName}" = "${applicationName} القادم";
+"Next prayer in ${applicationName}" = "الصلاة القادمة في ${applicationName}";
+"${applicationName} next prayer" = "${applicationName} الصلاة القادمة";
+"When is ${prayer} in ${applicationName}" = "متى ${prayer} في ${applicationName}";
+"What time is ${prayer} in ${applicationName}" = "كم الساعة ${prayer} في ${applicationName}";
+"When is ${prayer} ${applicationName}" = "متى ${applicationName} ${prayer}";
+"What time is ${prayer} ${applicationName}" = "ما وقت ${applicationName} ${prayer}";
+"How long until ${prayer} in ${applicationName}" = "كم باقي على ${prayer} في ${applicationName}";
+"${prayer} time in ${applicationName}" = "وقت ${prayer} في ${applicationName}";
+"${applicationName} ${prayer} time" = "${applicationName} وقت ${prayer}";
+"${applicationName} time for ${prayer}" = "موعد ${applicationName} ${prayer}";
+"Get a prayer time in ${applicationName}" = "وقت الصلاة في ${applicationName}";

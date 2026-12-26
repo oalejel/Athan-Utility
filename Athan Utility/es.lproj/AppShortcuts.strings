@@ -1,0 +1,19 @@
+/* What people say to Siri. Keys are the English phrases in AthanAppIntents.swift. */
+"When is the next prayer in ${applicationName}" = "Cuándo es la próxima oración en ${applicationName}";
+"When is the next ${applicationName}" = "Cuándo es el próximo ${applicationName}";
+"What time is the next ${applicationName}" = "A qué hora es el próximo ${applicationName}";
+"How long until the next ${applicationName}" = "Cuánto falta para el próximo ${applicationName}";
+"What is the next prayer in ${applicationName}" = "Cuál es la próxima oración en ${applicationName}";
+"How long until the next prayer in ${applicationName}" = "Cuánto falta para la próxima oración en ${applicationName}";
+"Next ${applicationName}" = "Próximo ${applicationName}";
+"Next prayer in ${applicationName}" = "Próxima oración en ${applicationName}";
+"${applicationName} next prayer" = "${applicationName} próxima oración";
+"When is ${prayer} in ${applicationName}" = "Cuándo es ${prayer} en ${applicationName}";
+"What time is ${prayer} in ${applicationName}" = "A qué hora es ${prayer} en ${applicationName}";
+"When is ${prayer} ${applicationName}" = "Cuándo es el ${applicationName} de ${prayer}";
+"What time is ${prayer} ${applicationName}" = "A qué hora es el ${applicationName} de ${prayer}";
+"How long until ${prayer} in ${applicationName}" = "Cuánto falta para ${prayer} en ${applicationName}";
+"${prayer} time in ${applicationName}" = "Hora de ${prayer} en ${applicationName}";
+"${applicationName} ${prayer} time" = "${applicationName} hora de ${prayer}";
+"${applicationName} time for ${prayer}" = "Hora del ${applicationName} de ${prayer}";
+"Get a prayer time in ${applicationName}" = "Hora de oración en ${applicationName}";

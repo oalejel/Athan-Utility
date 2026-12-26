@@ -35,6 +35,21 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>INAlternativeAppNames</key>
+	<array>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Athan</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Adhan</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Azan</string>
+		</dict>
+	</array>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
 	<key>LSRequiresIPhoneOS</key>

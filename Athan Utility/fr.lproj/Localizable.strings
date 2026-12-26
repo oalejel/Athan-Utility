@@ -301,7 +301,6 @@
 "cal_no_source" = "Aucun compte calendrier disponible pour ajouter des événements.";
 "cal_event_notes" = "Heure de prière d'Athan Utility.";
 "siri_next_sentence" = "La prochaine prière est %@ à %@, dans %@.";
-"siri_prayer_sentence" = "%@ est à %@.";
 "method_colon" = "Méthode : ";
 "your_settings_title" = "Vos réglages";
 "recommended_settings_title" = "Recommandé pour votre localisation";
@@ -363,10 +362,7 @@
 "explore.settings.nudge.title" = "Il y a encore plus à découvrir";
 "explore.settings.nudge.body" = "Sons personnalisés, export de calendrier, Qibla et bien plus vous attendent dans les Réglages.";
 
-"siri_sheet_body_modern" = "Aucune configuration nécessaire — dites simplement l'une de ces phrases à Siri.";
-"siri_phrase_modern_1" = "« Prochaine prière dans Athan Utility »";
-"siri_phrase_modern_2" = "« À quelle heure est Maghrib dans Athan Utility »";
-"siri_phrase_modern_3" = "« Athan Utility prochaine heure de prière »";
+"siri_sheet_body_modern" = "Aucun réglage nécessaire. Demandez simplement à Siri :";
 
 /* Calculation method names */
 "method_jordan" = "Jordanie (ministère des Awqaf)";
@@ -446,3 +442,50 @@
 "norway_optimized_title" = "Désormais optimisée pour la Norvège";
 "norway_optimized_body" = "Les horaires de prière peuvent maintenant suivre de près le calendrier du Conseil islamique de Norvège.";
 "norway_optimized_use" = "Utiliser";
+
+"time_elapsed_format" = "%@ écoulées";
+"acc_countdown_toggle" = "Bascule entre le temps restant et le temps écoulé";
+"complication_time_left" = "Temps restant";
+"complication_time_left_description" = "Compte à rebours en direct jusqu’à la prochaine prière.";
+"complication_next_prayer" = "Heure de la prochaine prière";
+"watch_complication_description" = "La prière en cours et l’heure de la suivante.";
+
+"siri_next_tomorrow" = "La prochaine prière est %@ demain à %@, dans %@.";
+"siri_prayer_today" = "%@ est à %@, dans %@.";
+"siri_prayer_passed" = "%@ était à %@ aujourd’hui. Demain, ce sera à %@.";
+"siri_prayer_tomorrow" = "%@ est demain à %@.";
+"siri_no_location" = "Ouvrez d’abord l’app pour définir votre position, puis redemandez.";
+"siri_no_times" = "Impossible de calculer les heures de prière. Ouvrez l’app pour vérifier votre position.";
+"siri_which_prayer" = "Quelle prière ?";
+"Prayer" = "Prière";
+"Next Prayer" = "Prochaine prière";
+"Next Prayer Time" = "Heure de la prochaine prière";
+"Prayer Time" = "Heure de prière";
+"Get Prayer Time" = "Obtenir l’heure d’une prière";
+"Find the next prayer and how long until it." = "Trouver la prochaine prière et le temps restant.";
+"Get the time for a specific prayer today." = "Obtenir l’heure d’une prière aujourd’hui.";
+"Get the time of ${prayer}" = "Obtenir l’heure de ${prayer}";
+"siri_sheet_name_note" = "Dites toujours « %@ » : Siri sait ainsi à quelle app s’adresser.";
+"siri_sheet_own_title" = "Envie de faire plus court ?";
+"siri_sheet_own_body" = "Dans l’app Raccourcis, ajoutez « %@ », choisissez une prière et donnez au raccourci le nom de votre choix, par exemple %@. Il suffira ensuite de dire ce nom.";
+"siri_name_fajr" = "Fejr";
+"siri_name_sunrise" = "Shuruk";
+"siri_name_dhuhr" = "Dhuhr";
+"siri_name_asr" = "Asser";
+"siri_name_maghrib" = "Maghreb";
+"siri_name_isha" = "Icha";
+"siri_syn_fajr_1" = "Fajr";
+"siri_syn_fajr_2" = "Sobh";
+"siri_syn_sunrise_1" = "Lever du soleil";
+"siri_syn_sunrise_2" = "Chourouk";
+"siri_syn_dhuhr_1" = "Dohr";
+"siri_syn_dhuhr_2" = "Zuhr";
+"siri_syn_dhuhr_3" = "Dhohr";
+"siri_syn_asr_1" = "Asr";
+"siri_syn_asr_2" = "Al Asr";
+"siri_syn_maghrib_1" = "Maghrib";
+"siri_syn_maghrib_2" = "Coucher du soleil";
+"siri_syn_isha_1" = "Isha";
+"siri_syn_isha_2" = "Ichaa";
+
+"complication_left_caption" = "restant";

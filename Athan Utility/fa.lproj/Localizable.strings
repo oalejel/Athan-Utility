@@ -254,7 +254,6 @@
 "cal_no_source" = "هیچ حساب تقویمی برای افزودن رویدادها در دسترس نیست.";
 "cal_event_notes" = "وقت نماز از Athan Utility.";
 "siri_next_sentence" = "نماز بعدی %@ است، در ساعت %@، %@ دیگر.";
-"siri_prayer_sentence" = "%@ در ساعت %@ است.";
 "method_colon" = "روش: ";
 "your_settings_title" = "تنظیمات شما";
 "recommended_settings_title" = "پیشنهادشده برای موقعیت مکانی شما";
@@ -337,10 +336,7 @@
 "explore.settings.nudge.title" = "چیزهای بیشتری برای کشف وجود دارد";
 "explore.settings.nudge.body" = "صداهای سفارشی، خروجی تقویم، قبله و موارد دیگر در تنظیمات منتظر شما هستند.";
 
-"siri_sheet_body_modern" = "نیازی به تنظیم نیست — فقط یکی از این‌ها را به سیری بگویید.";
-"siri_phrase_modern_1" = "«نماز بعدی در Athan Utility»";
-"siri_phrase_modern_2" = "«ساعت مغرب در Athan Utility چند است»";
-"siri_phrase_modern_3" = "«Athan Utility زمان نماز بعدی»";
+"siri_sheet_body_modern" = "نیازی به تنظیم نیست. فقط از Siri بپرسید:";
 
 /* Calculation method names */
 "method_jordan" = "اردن (وزارت اوقاف)";
@@ -420,3 +416,50 @@
 "norway_optimized_title" = "اکنون بهینه‌شده برای نروژ";
 "norway_optimized_body" = "اوقات نماز اکنون می‌تواند بسیار نزدیک به تقویم شورای اسلامی نروژ باشد.";
 "norway_optimized_use" = "استفاده";
+
+"time_elapsed_format" = "%@ گذشته";
+"acc_countdown_toggle" = "جابه‌جایی بین زمان باقی‌مانده و زمان سپری‌شده";
+"complication_time_left" = "زمان باقی‌مانده";
+"complication_time_left_description" = "شمارش معکوس زنده تا نماز بعدی.";
+"complication_next_prayer" = "وقت نماز بعدی";
+"watch_complication_description" = "نماز فعلی و وقت نماز بعدی.";
+
+"siri_next_tomorrow" = "نماز بعدی فردا %@ ساعت %@ است، %@ دیگر.";
+"siri_prayer_today" = "%@ ساعت %@ است، %@ دیگر.";
+"siri_prayer_passed" = "%@ امروز ساعت %@ بود. فردا ساعت %@ است.";
+"siri_prayer_tomorrow" = "%@ فردا ساعت %@ است.";
+"siri_no_location" = "ابتدا برنامه را باز و مکان خود را تنظیم کنید، سپس دوباره بپرسید.";
+"siri_no_times" = "محاسبهٔ اوقات نماز ممکن نشد. برای بررسی مکان، برنامه را باز کنید.";
+"siri_which_prayer" = "کدام نماز؟";
+"Prayer" = "نماز";
+"Next Prayer" = "نماز بعدی";
+"Next Prayer Time" = "وقت نماز بعدی";
+"Prayer Time" = "وقت نماز";
+"Get Prayer Time" = "دریافت وقت نماز";
+"Find the next prayer and how long until it." = "نماز بعدی و زمان باقی‌مانده تا آن را ببینید.";
+"Get the time for a specific prayer today." = "وقت یک نماز امروز را ببینید.";
+"Get the time of ${prayer}" = "دریافت وقت ${prayer}";
+"siri_sheet_name_note" = "همیشه «%@» را بگویید تا Siri بداند از کدام برنامه بپرسد.";
+"siri_sheet_own_title" = "جملهٔ کوتاه‌تر می‌خواهید؟";
+"siri_sheet_own_body" = "در برنامهٔ میان‌برها «%@» را اضافه کنید، نمازی را انتخاب کنید و هر نامی می‌خواهید روی میان‌بر بگذارید، مثل %@. بعد از آن گفتن همان نام کافی است.";
+"siri_name_fajr" = "فجر";
+"siri_name_sunrise" = "طلوع آفتاب";
+"siri_name_dhuhr" = "ظهر";
+"siri_name_asr" = "عصر";
+"siri_name_maghrib" = "مغرب";
+"siri_name_isha" = "عشاء";
+"siri_syn_fajr_1" = "صبح";
+"siri_syn_fajr_2" = "اذان صبح";
+"siri_syn_sunrise_1" = "طلوع خورشید";
+"siri_syn_sunrise_2" = "طلوع";
+"siri_syn_dhuhr_1" = "اذان ظهر";
+"siri_syn_dhuhr_2" = "نماز ظهر";
+"siri_syn_dhuhr_3" = "نیمروز";
+"siri_syn_asr_1" = "نماز عصر";
+"siri_syn_asr_2" = "اذان عصر";
+"siri_syn_maghrib_1" = "اذان مغرب";
+"siri_syn_maghrib_2" = "غروب";
+"siri_syn_isha_1" = "عشا";
+"siri_syn_isha_2" = "نماز عشا";
+
+"complication_left_caption" = "مانده";

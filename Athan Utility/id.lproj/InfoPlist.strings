@@ -1,0 +1,9 @@
+"CFBundleDisplayName" = "Athan Utility";
+"NSAlarmKitUsageDescription" = "Athan Utility menggunakan AlarmKit untuk menyetel alarm bangun yang selalu mengikuti waktu Subuh setiap hari.";
+"NSLocationWhenInUseUsageDescription" = "Athan Utility menggunakan lokasi Anda untuk menghitung waktu salat. Data Anda tidak dibagikan atau disimpan di server.";
+"NSSiriUsageDescription" = "Siri menggunakan waktu salat untuk lokasi yang diminta.";
+
+/* What people call the app when talking to Siri (INAlternativeAppNames). */
+"Athan" = "Adzan";
+"Adhan" = "Azan";
+"Azan" = "Athan";

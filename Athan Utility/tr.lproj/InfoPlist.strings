@@ -10,3 +10,8 @@
 "NSAlarmKitUsageDescription" = "Ezan Utility, günlük Fajr namaz vaktinizle senkronize kalacak uyandırma alarmlarını planlamak için AlarmKit kullanır.";
 "NSLocationWhenInUseUsageDescription" = "Ezan Utility, ezan vakitlerini hesaplamak için konumunuzu kullanır. Verileriniz paylaşılmaz veya uzaktan saklanmaz.";
 "NSSiriUsageDescription" = "İstenen bölgeler için ezan vakitleri Siri tarafından kullanılır.";
+
+/* Other names Siri accepts for the app (INAlternativeAppNames). */
+"Athan" = "Ezan";
+"Adhan" = "Ezanı";
+"Azan" = "Athan";

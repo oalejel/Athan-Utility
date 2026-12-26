@@ -1,0 +1,19 @@
+/* What people say to Siri. Keys are the English phrases in AthanAppIntents.swift. */
+"When is the next prayer in ${applicationName}" = "${applicationName}里下一次礼拜是什么时候";
+"When is the next ${applicationName}" = "下一次${applicationName}是什么时候";
+"What time is the next ${applicationName}" = "下一次${applicationName}是几点";
+"How long until the next ${applicationName}" = "离下一次${applicationName}还有多久";
+"What is the next prayer in ${applicationName}" = "${applicationName}里下一次礼拜是哪一番";
+"How long until the next prayer in ${applicationName}" = "${applicationName}里离下一次礼拜还有多久";
+"Next ${applicationName}" = "下一次${applicationName}";
+"Next prayer in ${applicationName}" = "${applicationName}里的下一次礼拜";
+"${applicationName} next prayer" = "${applicationName}下一次礼拜";
+"When is ${prayer} in ${applicationName}" = "${applicationName}里${prayer}是什么时候";
+"What time is ${prayer} in ${applicationName}" = "${applicationName}里${prayer}是几点";
+"When is ${prayer} ${applicationName}" = "${prayer}的${applicationName}是什么时候";
+"What time is ${prayer} ${applicationName}" = "${prayer}的${applicationName}是几点";
+"How long until ${prayer} in ${applicationName}" = "${applicationName}里离${prayer}还有多久";
+"${prayer} time in ${applicationName}" = "${applicationName}里的${prayer}时间";
+"${applicationName} ${prayer} time" = "${applicationName}${prayer}时间";
+"${applicationName} time for ${prayer}" = "${prayer}的${applicationName}时间";
+"Get a prayer time in ${applicationName}" = "${applicationName}里的礼拜时间";

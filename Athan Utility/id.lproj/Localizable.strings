@@ -240,9 +240,9 @@
 "widgets_2" = "Ketuk tombol + (Layar Utama) atau area widget di bawah jam (Layar Terkunci).";
 "widgets_3" = "Cari \"Athan Utility\" dan pilih ukuran widget.";
 "widgets_4" = "Ketuk Tambahkan Widget, lalu Selesai.";
-"siri_phrase_1" = "\"Waktu salat berikutnya\"";
-"siri_phrase_2" = "\"Kapan Magrib?\"";
-"siri_phrase_3" = "\"Waktu azan hari ini\"";
+"siri_phrase_1" = "“Waktu salat berikutnya”";
+"siri_phrase_2" = "“Kapan Magrib?”";
+"siri_phrase_3" = "“Waktu azan hari ini”";
 "siri_sheet_title" = "Tanyakan waktu salat kepada Siri";
 "siri_sheet_body" = "Tambahkan pintas, lalu cukup tanyakan kepada Siri tanpa tangan.";
 "siri_sheet_nav" = "Pintas Siri";
@@ -253,8 +253,7 @@
 "cal_access_denied" = "Akses kalender dimatikan. Aktifkan di Pengaturan untuk menambahkan waktu salat.";
 "cal_no_source" = "Tidak ada akun kalender yang tersedia untuk menambahkan acara.";
 "cal_event_notes" = "Waktu salat dari Athan Utility.";
-"siri_next_sentence" = "Salat berikutnya adalah %@ pada %@, dalam %@.";
-"siri_prayer_sentence" = "%@ pada %@.";
+"siri_next_sentence" = "Salat berikutnya adalah %@ pukul %@, %@ lagi.";
 "method_colon" = "Metode: ";
 "your_settings_title" = "Pengaturan Anda";
 "recommended_settings_title" = "Disarankan untuk lokasi Anda";
@@ -337,10 +336,7 @@
 "explore.settings.nudge.title" = "Masih Banyak yang Bisa Dijelajahi";
 "explore.settings.nudge.body" = "Suara khusus, ekspor kalender, Kiblat, dan lainnya menanti di Pengaturan.";
 
-"siri_sheet_body_modern" = "Tidak perlu pengaturan — cukup ucapkan salah satu ini ke Siri.";
-"siri_phrase_modern_1" = "“Salat berikutnya di Athan Utility”";
-"siri_phrase_modern_2" = "“Jam berapa Maghrib di Athan Utility”";
-"siri_phrase_modern_3" = "“Athan Utility waktu salat berikutnya”";
+"siri_sheet_body_modern" = "Tidak perlu pengaturan. Langsung tanya Siri:";
 
 /* Calculation method names */
 "method_jordan" = "Yordania (Kementerian Wakaf)";
@@ -420,3 +416,50 @@
 "norway_optimized_title" = "Kini dioptimalkan untuk Norwegia";
 "norway_optimized_body" = "Waktu salat kini bisa sangat mendekati jadwal Dewan Islam Norwegia.";
 "norway_optimized_use" = "Gunakan";
+
+"time_elapsed_format" = "%@ berlalu";
+"acc_countdown_toggle" = "Beralih antara waktu tersisa dan waktu berlalu";
+"complication_time_left" = "Waktu Tersisa";
+"complication_time_left_description" = "Hitung mundur langsung ke salat berikutnya.";
+"complication_next_prayer" = "Waktu Salat Berikutnya";
+"watch_complication_description" = "Salat saat ini dan waktu salat berikutnya.";
+
+"siri_next_tomorrow" = "Salat berikutnya adalah %@ besok pukul %@, %@ lagi.";
+"siri_prayer_today" = "%@ pukul %@, %@ lagi.";
+"siri_prayer_passed" = "%@ hari ini pukul %@. Besok pukul %@.";
+"siri_prayer_tomorrow" = "%@ besok pukul %@.";
+"siri_no_location" = "Buka aplikasi dan atur lokasi Anda dulu, lalu tanyakan lagi.";
+"siri_no_times" = "Waktu salat tidak dapat dihitung. Buka aplikasi untuk memeriksa lokasi Anda.";
+"siri_which_prayer" = "Salat apa?";
+"Prayer" = "Salat";
+"Next Prayer" = "Salat Berikutnya";
+"Next Prayer Time" = "Waktu Salat Berikutnya";
+"Prayer Time" = "Waktu Salat";
+"Get Prayer Time" = "Lihat Waktu Salat";
+"Find the next prayer and how long until it." = "Cari tahu salat berikutnya dan sisa waktunya.";
+"Get the time for a specific prayer today." = "Lihat waktu salat tertentu hari ini.";
+"Get the time of ${prayer}" = "Lihat waktu ${prayer}";
+"siri_sheet_name_note" = "Selalu sebut “%@” agar Siri tahu aplikasi mana yang dimaksud.";
+"siri_sheet_own_title" = "Ingin lebih singkat?";
+"siri_sheet_own_body" = "Di aplikasi Pintasan, tambahkan “%@”, pilih salat, lalu beri nama pintasan sesuka Anda, misalnya %@. Setelah itu, cukup ucapkan nama tersebut.";
+"siri_name_fajr" = "Subuh";
+"siri_name_sunrise" = "Terbit";
+"siri_name_dhuhr" = "Zuhur";
+"siri_name_asr" = "Asar";
+"siri_name_maghrib" = "Magrib";
+"siri_name_isha" = "Isya";
+"siri_syn_fajr_1" = "Shubuh";
+"siri_syn_fajr_2" = "Fajar";
+"siri_syn_sunrise_1" = "Matahari terbit";
+"siri_syn_sunrise_2" = "Syuruk";
+"siri_syn_dhuhr_1" = "Dzuhur";
+"siri_syn_dhuhr_2" = "Dhuhur";
+"siri_syn_dhuhr_3" = "Lohor";
+"siri_syn_asr_1" = "Ashar";
+"siri_syn_asr_2" = "Asyar";
+"siri_syn_maghrib_1" = "Maghrib";
+"siri_syn_maghrib_2" = "Matahari terbenam";
+"siri_syn_isha_1" = "Isya'";
+"siri_syn_isha_2" = "Isa";
+
+"complication_left_caption" = "lagi";

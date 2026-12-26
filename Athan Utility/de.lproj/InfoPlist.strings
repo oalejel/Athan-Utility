@@ -1,0 +1,9 @@
+"CFBundleDisplayName" = "Athan Utility";
+"NSAlarmKitUsageDescription" = "Athan Utility nutzt AlarmKit, um Wecker zu stellen, die sich täglich nach der Fadschr-Zeit richten.";
+"NSLocationWhenInUseUsageDescription" = "Athan Utility nutzt deinen Standort, um die Gebetszeiten zu berechnen. Deine Daten werden weder geteilt noch extern gespeichert.";
+"NSSiriUsageDescription" = "Siri nutzt die Gebetszeiten für die angefragten Orte.";
+
+/* What people call the app when talking to Siri (INAlternativeAppNames). */
+"Athan" = "Athan";
+"Adhan" = "Adhan";
+"Azan" = "Azan";

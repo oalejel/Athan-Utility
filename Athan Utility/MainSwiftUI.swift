@@ -502,6 +502,7 @@ struct MainSwiftUI: View {
                                                             .onReceive(secondsTimer) { _ in
                                                                 relativeDateId += 1
                                                             }
+                                                            .modifier(CountdownTapToggle())
                                                     } else {
                                                         // Fallback on earlier versions
                                                         Text("\(relativeTimeStr)")
@@ -1066,6 +1067,7 @@ struct MainSwiftUI: View {
         .lineLimit(1)
         .minimumScaleFactor(0.7)
         .accessibilityElement(children: .combine)
+        .modifier(CountdownTapToggle())
     }
 
     /// Location on the left; the athan sound control, calendar and settings on the right.

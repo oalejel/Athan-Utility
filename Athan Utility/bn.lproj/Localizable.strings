@@ -253,8 +253,7 @@
 "cal_access_denied" = "ক্যালেন্ডার অ্যাক্সেস বন্ধ আছে। নামাজের সময় যোগ করতে সেটিংসে গিয়ে এটি চালু করুন।";
 "cal_no_source" = "ইভেন্ট যোগ করার জন্য কোনো ক্যালেন্ডার অ্যাকাউন্ট উপলব্ধ নেই।";
 "cal_event_notes" = "Athan Utility থেকে নামাজের সময়।";
-"siri_next_sentence" = "পরবর্তী নামাজ %1$@, %2$@ সময়ে — %3$@ পরে।";
-"siri_prayer_sentence" = "%1$@-এর সময় %2$@।";
+"siri_next_sentence" = "পরের নামাজ %@, সময় %@, আর %@ বাকি।";
 "method_colon" = "পদ্ধতি: ";
 "your_settings_title" = "আপনার সেটিংস";
 "recommended_settings_title" = "আপনার অবস্থানের জন্য প্রস্তাবিত";
@@ -337,10 +336,7 @@
 "explore.settings.nudge.title" = "আরও অনেক কিছু আবিষ্কার করার আছে";
 "explore.settings.nudge.body" = "কাস্টম সাউন্ড, ক্যালেন্ডার এক্সপোর্ট, কিবলা এবং আরও অনেক কিছু সেটিংসে অপেক্ষা করছে।";
 
-"siri_sheet_body_modern" = "কোনো সেটআপের প্রয়োজন নেই — শুধু এর যেকোনো একটি Siri-কে বলুন।";
-"siri_phrase_modern_1" = "“Athan Utility-তে পরবর্তী নামাজ”";
-"siri_phrase_modern_2" = "“Athan Utility-তে মাগরিবের সময় কত”";
-"siri_phrase_modern_3" = "“Athan Utility পরবর্তী নামাজের সময়”";
+"siri_sheet_body_modern" = "কিছু সেট করতে হবে না। শুধু Siri-কে জিজ্ঞাসা করুন:";
 
 /* Calculation method names */
 "method_jordan" = "জর্ডান (আওকাফ মন্ত্রণালয়)";
@@ -420,3 +416,50 @@
 "norway_optimized_title" = "এখন নরওয়ের জন্য উপযোগী";
 "norway_optimized_body" = "নামাজের সময় এখন ইসলামিক কাউন্সিল নরওয়ের সময়সূচির খুব কাছাকাছি হতে পারে।";
 "norway_optimized_use" = "ব্যবহার করুন";
+
+"time_elapsed_format" = "%@ পার হয়েছে";
+"acc_countdown_toggle" = "বাকি সময় ও পার হওয়া সময়ের মধ্যে বদলায়";
+"complication_time_left" = "বাকি সময়";
+"complication_time_left_description" = "পরের নামাজ পর্যন্ত লাইভ কাউন্টডাউন।";
+"complication_next_prayer" = "পরের নামাজের সময়";
+"watch_complication_description" = "বর্তমান নামাজ ও পরের নামাজের সময়।";
+
+"siri_next_tomorrow" = "পরের নামাজ আগামীকাল %@, সময় %@, আর %@ বাকি।";
+"siri_prayer_today" = "%@-এর সময় %@, আর %@ বাকি।";
+"siri_prayer_passed" = "আজ %@-এর সময় ছিল %@। আগামীকাল %@।";
+"siri_prayer_tomorrow" = "%@-এর সময় আগামীকাল %@।";
+"siri_no_location" = "আগে অ্যাপ খুলে আপনার লোকেশন সেট করুন, তারপর আবার জিজ্ঞাসা করুন।";
+"siri_no_times" = "নামাজের সময় হিসাব করা যায়নি। আপনার লোকেশন দেখতে অ্যাপটি খুলুন।";
+"siri_which_prayer" = "কোন নামাজ?";
+"Prayer" = "নামাজ";
+"Next Prayer" = "পরের নামাজ";
+"Next Prayer Time" = "পরের নামাজের সময়";
+"Prayer Time" = "নামাজের সময়";
+"Get Prayer Time" = "নামাজের সময় জানুন";
+"Find the next prayer and how long until it." = "পরের নামাজ ও বাকি সময় জানুন।";
+"Get the time for a specific prayer today." = "আজকের কোনো নামাজের সময় জানুন।";
+"Get the time of ${prayer}" = "${prayer}-এর সময় জানুন";
+"siri_sheet_name_note" = "সবসময় “%@” বলুন, তাহলে Siri বুঝবে কোন অ্যাপকে জিজ্ঞাসা করতে হবে।";
+"siri_sheet_own_title" = "আরও ছোট করে বলতে চান?";
+"siri_sheet_own_body" = "শর্টকাট অ্যাপে “%@” যোগ করুন, একটি নামাজ বেছে নিন এবং শর্টকাটের যেকোনো নাম দিন, যেমন %@। এরপর শুধু সেই নামটি বললেই হবে।";
+"siri_name_fajr" = "ফজর";
+"siri_name_sunrise" = "সূর্যোদয়";
+"siri_name_dhuhr" = "যোহর";
+"siri_name_asr" = "আসর";
+"siri_name_maghrib" = "মাগরিব";
+"siri_name_isha" = "এশা";
+"siri_syn_fajr_1" = "ফজরের নামাজ";
+"siri_syn_fajr_2" = "সুবহ";
+"siri_syn_sunrise_1" = "সূর্য ওঠা";
+"siri_syn_sunrise_2" = "শুরুক";
+"siri_syn_dhuhr_1" = "জোহর";
+"siri_syn_dhuhr_2" = "যোহরের নামাজ";
+"siri_syn_dhuhr_3" = "জুহর";
+"siri_syn_asr_1" = "আছর";
+"siri_syn_asr_2" = "আসরের নামাজ";
+"siri_syn_maghrib_1" = "মাগরিবের নামাজ";
+"siri_syn_maghrib_2" = "সূর্যাস্ত";
+"siri_syn_isha_1" = "ইশা";
+"siri_syn_isha_2" = "এশার নামাজ";
+
+"complication_left_caption" = "বাকি";

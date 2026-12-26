@@ -338,8 +338,7 @@
 "widget_preview_home_small" = "主屏幕";
 "widget_preview_home_medium" = "主屏幕";
 "widget_preview_lock" = "锁定屏幕";
-"siri_next_sentence" = "下一次礼拜是 %@，时间为 %@，还有 %@。";
-"siri_prayer_sentence" = "%@ 的时间是 %@。";
+"siri_next_sentence" = "下一次礼拜是%@，时间%@，还有%@。";
 "feature_mac_title" = "原生 Mac 应用";
 "feature_mac_subtitle" = "侧边栏和菜单栏项";
 "feature_mac_detail" = "Athan Utility Mac 版本，采用原生侧边栏重新设计——还可在菜单栏中显示下一次礼拜倒计时，并配有快速操作弹窗。";
@@ -365,10 +364,7 @@
 "explore.settings.nudge.title" = "还有更多功能等你发现";
 "explore.settings.nudge.body" = "自定义提醒音、日历导出、朝向指南针等功能都在设置中等你探索。";
 
-"siri_sheet_body_modern" = "无需设置 — 只需对 Siri 说出以下任意一句。";
-"siri_phrase_modern_1" = "“Athan Utility 中的下一个礼拜”";
-"siri_phrase_modern_2" = "“Athan Utility 中的昏礼是几点”";
-"siri_phrase_modern_3" = "“Athan Utility 下一个礼拜时间”";
+"siri_sheet_body_modern" = "无需设置，直接问 Siri：";
 
 /* Calculation method names */
 "method_jordan" = "约旦（宗教基金部）";
@@ -448,3 +444,50 @@
 "norway_optimized_title" = "现已针对挪威优化";
 "norway_optimized_body" = "礼拜时间现在可以十分接近挪威伊斯兰理事会的时间表。";
 "norway_optimized_use" = "使用";
+
+"time_elapsed_format" = "已过 %@";
+"acc_countdown_toggle" = "在剩余时间和已过时间之间切换";
+"complication_time_left" = "剩余时间";
+"complication_time_left_description" = "距离下次礼拜的实时倒计时。";
+"complication_next_prayer" = "下次礼拜时间";
+"watch_complication_description" = "当前礼拜和下次礼拜的时间。";
+
+"siri_next_tomorrow" = "下一次礼拜是明天的%@，时间%@，还有%@。";
+"siri_prayer_today" = "%@时间是%@，还有%@。";
+"siri_prayer_passed" = "今天的%@时间是%@，明天是%@。";
+"siri_prayer_tomorrow" = "%@时间是明天%@。";
+"siri_no_location" = "请先打开 App 设置位置，然后再问一次。";
+"siri_no_times" = "无法计算礼拜时间。请打开 App 检查你的位置。";
+"siri_which_prayer" = "哪一番礼拜？";
+"Prayer" = "礼拜";
+"Next Prayer" = "下一次礼拜";
+"Next Prayer Time" = "下一次礼拜时间";
+"Prayer Time" = "礼拜时间";
+"Get Prayer Time" = "获取礼拜时间";
+"Find the next prayer and how long until it." = "查询下一次礼拜以及剩余时间。";
+"Get the time for a specific prayer today." = "查询今天某一番礼拜的时间。";
+"Get the time of ${prayer}" = "获取${prayer}的时间";
+"siri_sheet_name_note" = "请务必说出“%@”，这样 Siri 才知道要问哪个 App。";
+"siri_sheet_own_title" = "想说得更短？";
+"siri_sheet_own_body" = "在“快捷指令”App 中添加“%@”，选择一番礼拜，再为快捷指令取任意名称，例如%@。之后只需说出这个名称。";
+"siri_name_fajr" = "晨礼";
+"siri_name_sunrise" = "日出";
+"siri_name_dhuhr" = "晌礼";
+"siri_name_asr" = "晡礼";
+"siri_name_maghrib" = "昏礼";
+"siri_name_isha" = "宵礼";
+"siri_syn_fajr_1" = "邦布达";
+"siri_syn_fajr_2" = "晨礼时间";
+"siri_syn_sunrise_1" = "太阳升起";
+"siri_syn_sunrise_2" = "日升";
+"siri_syn_dhuhr_1" = "撇申";
+"siri_syn_dhuhr_2" = "晌礼时间";
+"siri_syn_dhuhr_3" = "响礼";
+"siri_syn_asr_1" = "底格勒";
+"siri_syn_asr_2" = "晡礼时间";
+"siri_syn_maghrib_1" = "沙目";
+"siri_syn_maghrib_2" = "日落";
+"siri_syn_isha_1" = "虎夫坦";
+"siri_syn_isha_2" = "宵礼时间";
+
+"complication_left_caption" = "剩余";

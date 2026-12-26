@@ -1,3 +1,4 @@
+"CFBundleDisplayName" = "Athan Utility";
 /*
   InfoPlist.strings
   Athan Utility
@@ -9,3 +10,8 @@
 "NSAlarmKitUsageDescription" = "Athan Utility uses AlarmKit to schedule wake-up alarms that stay in sync with your daily Fajr prayer time.";
 "NSLocationWhenInUseUsageDescription" = "Athan Utility uses your location to calculate athan times. None of your data is shared or stored remotely.";
 "NSSiriUsageDescription" = "Athan times for requested regions are used by Siri.";
+
+/* Other names Siri accepts for the app (INAlternativeAppNames). */
+"Athan" = "Athan";
+"Adhan" = "Adhan";
+"Azan" = "Azan";

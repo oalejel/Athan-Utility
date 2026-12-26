@@ -1,0 +1,9 @@
+"CFBundleDisplayName" = "Athan Utility";
+"NSAlarmKitUsageDescription" = "Athan Utility AlarmKit ব্যবহার করে এমন অ্যালার্ম সেট করে, যা প্রতিদিন ফজরের সময়ের সঙ্গে মিলে চলে।";
+"NSLocationWhenInUseUsageDescription" = "Athan Utility নামাজের সময় হিসাব করতে আপনার অবস্থান ব্যবহার করে। আপনার কোনো তথ্য শেয়ার বা অন্য কোথাও সংরক্ষণ করা হয় না।";
+"NSSiriUsageDescription" = "Siri অনুরোধ করা জায়গার নামাজের সময় ব্যবহার করে।";
+
+/* What people call the app when talking to Siri (INAlternativeAppNames). */
+"Athan" = "আজান";
+"Adhan" = "আযান";
+"Azan" = "Athan";

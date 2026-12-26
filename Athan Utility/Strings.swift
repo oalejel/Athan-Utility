@@ -46,6 +46,12 @@ class Strings {
     static var methodDescription = NSLocalizedString("The Hanafi madhab uses later Asr times, taking place when the length of a shadow increases in length by double the length of an object since solar noon.", comment: "")
     
     static var left = NSLocalizedString("left", comment: "")
+    static var timeElapsedFormat = NSLocalizedString("time_elapsed_format", value: "%@ elapsed", comment: "Time since the current prayer began. %@ = a duration such as 12 min, 5 sec")
+    static var countdownToggleHint = NSLocalizedString("acc_countdown_toggle", value: "Switches between time left and time elapsed", comment: "VoiceOver hint on the countdown")
+    static var complicationTimeLeft = NSLocalizedString("complication_time_left", value: "Time Left", comment: "Name of the countdown watch complication")
+    static var complicationLeftCaption = NSLocalizedString("complication_left_caption", value: "left", comment: "Follows a countdown, as in 1:12:05 left. Keep it to one short word")
+    static var complicationTimeLeftDescription = NSLocalizedString("complication_time_left_description", value: "A live countdown to the next prayer.", comment: "Description of the countdown watch complication")
+    static var complicationNextPrayer = NSLocalizedString("complication_next_prayer", value: "Next Prayer Time", comment: "Name of the watch complication that shows when the next prayer is")
     static var notifications = NSLocalizedString("Notifications", comment: "")
     
     // High latitude rule

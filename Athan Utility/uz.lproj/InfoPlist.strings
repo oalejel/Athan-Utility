@@ -2,3 +2,8 @@
 "NSAlarmKitUsageDescription" = "Athan Utility har kungi Bomdod vaqtiga moslashib turadigan budilniklarni qoʻyish uchun AlarmKitdan foydalanadi.";
 "NSLocationWhenInUseUsageDescription" = "Athan Utility namoz vaqtlarini hisoblash uchun joylashuvingizdan foydalanadi. Maʼlumotlaringiz hech kimga berilmaydi va serverda saqlanmaydi.";
 "NSSiriUsageDescription" = "Siri soʻralgan joylar uchun namoz vaqtlaridan foydalanadi.";
+
+/* Other names Siri accepts for the app (INAlternativeAppNames). */
+"Athan" = "Azon";
+"Adhan" = "Azan";
+"Azan" = "Athan";

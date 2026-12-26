@@ -353,7 +353,6 @@
 "siri_phrase_1" = "“Next prayer time”";
 "siri_phrase_2" = "“When is Maghrib?”";
 "siri_phrase_3" = "“Athan times today”";
-"siri_prayer_sentence" = "%@ is at %@.";
 "siri_sheet_body" = "Add a shortcut, then just ask Siri hands-free.";
 "siri_sheet_nav" = "Siri Shortcut";
 "siri_sheet_title" = "Ask Siri for prayer times";
@@ -390,10 +389,7 @@
 "explore.settings.nudge.title" = "There’s More to Discover";
 "explore.settings.nudge.body" = "Custom sounds, calendar export, Qibla, and more are waiting in Settings.";
 
-"siri_sheet_body_modern" = "No setup needed — just say one of these to Siri.";
-"siri_phrase_modern_1" = "“Next prayer in Athan Utility”";
-"siri_phrase_modern_2" = "“What time is Maghrib in Athan Utility”";
-"siri_phrase_modern_3" = "“Athan Utility next prayer time”";
+"siri_sheet_body_modern" = "Nothing to set up. Just ask Siri:";
 
 /* Calculation method names */
 "method_jordan" = "Jordan (Ministry of Awqaf)";
@@ -469,3 +465,49 @@
 "norway_optimized_title" = "Now optimized for Norway";
 "norway_optimized_body" = "Prayer times can now closely follow the Islamic Council Norway timetable.";
 "norway_optimized_use" = "Use It";
+
+// Countdown and watch complications
+"time_elapsed_format" = "%@ elapsed";
+"acc_countdown_toggle" = "Switches between time left and time elapsed";
+"complication_time_left" = "Time Left";
+"complication_left_caption" = "left";
+"complication_time_left_description" = "A live countdown to the next prayer.";
+"complication_next_prayer" = "Next Prayer Time";
+"watch_complication_description" = "The current prayer and the time of the next one.";
+"siri_next_tomorrow" = "The next prayer is %@ tomorrow at %@, in %@.";
+"siri_prayer_today" = "%@ is at %@, in %@.";
+"siri_prayer_passed" = "%@ was at %@ today. Tomorrow it’s at %@.";
+"siri_prayer_tomorrow" = "%@ is tomorrow at %@.";
+"siri_no_location" = "Open the app and set your location first, then ask again.";
+"siri_no_times" = "I couldn’t work out the prayer times. Open the app to check your location.";
+"siri_which_prayer" = "Which prayer?";
+"Prayer" = "Prayer";
+"Next Prayer" = "Next Prayer";
+"Next Prayer Time" = "Next Prayer Time";
+"Prayer Time" = "Prayer Time";
+"Get Prayer Time" = "Get Prayer Time";
+"Find the next prayer and how long until it." = "Find the next prayer and how long until it.";
+"Get the time for a specific prayer today." = "Get the time for a specific prayer today.";
+"Get the time of ${prayer}" = "Get the time of ${prayer}";
+"siri_sheet_name_note" = "Always say “%@”. It tells Siri which app to ask.";
+"siri_sheet_own_title" = "Want to say less?";
+"siri_sheet_own_body" = "In the Shortcuts app, add “%@”, pick a prayer, and name the shortcut whatever you like, such as %@. After that, the name is all you need to say.";
+"siri_name_fajr" = "Fajr";
+"siri_name_sunrise" = "Sunrise";
+"siri_name_dhuhr" = "Dhuhr";
+"siri_name_asr" = "Asr";
+"siri_name_maghrib" = "Maghrib";
+"siri_name_isha" = "Isha";
+"siri_syn_fajr_1" = "Subh";
+"siri_syn_fajr_2" = "Fajar";
+"siri_syn_sunrise_1" = "Shuruq";
+"siri_syn_sunrise_2" = "Shurooq";
+"siri_syn_dhuhr_1" = "Zuhr";
+"siri_syn_dhuhr_2" = "Thuhr";
+"siri_syn_dhuhr_3" = "Duhr";
+"siri_syn_asr_1" = "Asar";
+"siri_syn_asr_2" = "Al Asr";
+"siri_syn_maghrib_1" = "Magrib";
+"siri_syn_maghrib_2" = "Sunset";
+"siri_syn_isha_1" = "Esha";
+"siri_syn_isha_2" = "Ishaa";

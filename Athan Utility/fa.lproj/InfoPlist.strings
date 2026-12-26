@@ -1,0 +1,9 @@
+"CFBundleDisplayName" = "Athan Utility";
+"NSAlarmKitUsageDescription" = "Athan Utility از AlarmKit برای تنظیم زنگ بیداری استفاده می‌کند که هر روز با وقت نماز صبح هماهنگ می‌ماند.";
+"NSLocationWhenInUseUsageDescription" = "Athan Utility از موقعیت مکانی شما برای محاسبهٔ اوقات نماز استفاده می‌کند. هیچ‌یک از داده‌های شما به اشتراک گذاشته یا در سرور ذخیره نمی‌شود.";
+"NSSiriUsageDescription" = "Siri از اوقات نماز مکان‌های درخواست‌شده استفاده می‌کند.";
+
+/* What people call the app when talking to Siri (INAlternativeAppNames). */
+"Athan" = "اذان";
+"Adhan" = "أذان";
+"Azan" = "آذان";

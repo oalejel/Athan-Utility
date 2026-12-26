@@ -10,3 +10,8 @@
 "NSAlarmKitUsageDescription" = "يستخدم تطبيق أذان ميزة AlarmKit لجدولة منبّهات الاستيقاظ التي تبقى متزامنة مع وقت صلاة الفجر اليومي.";
 "NSLocationWhenInUseUsageDescription" = "يستخدم تطبيق أذان موقعك لحساب مواقيت الأذان. لا تتم مشاركة أيٍّ من بياناتك أو تخزينها عن بُعد.";
 "NSSiriUsageDescription" = "يستخدم Siri مواقيت الأذان للمناطق المطلوبة.";
+
+/* Other names Siri accepts for the app (INAlternativeAppNames). */
+"Athan" = "الأذان";
+"Adhan" = "آذان";
+"Azan" = "الآذان";

@@ -8,6 +8,7 @@
 //
 
 import SwiftUI
+import AppIntents
 
 enum AdoptedFeature: String, CaseIterable, Identifiable {
     case widgets, fajrAlarm, siri, calendar
@@ -391,34 +392,16 @@ struct WidgetHowToView: View {
 
 // MARK: - Siri shortcut sheet
 //
-// The example phrases here MUST be phrases Siri actually recognizes, not just plausible-
-// sounding ones — telling a user to say something Siri can't match sends them straight into
-// a broken experience. On iOS 16+, `AthanAppShortcuts` (AthanAppIntents.swift) auto-registers
-// a fixed set of phrases with no setup needed — but Apple REQUIRES every one of those phrases
-// to include the app's name (the `\(.applicationName)` token is mandatory for
-// AppShortcutsProvider, not a style choice). A bare phrase like "next prayer time" matches
-// none of them; when a user says one anyway, Siri falls back to a best-guess suggestion and
-// simply reads back the closest shortcut's UI title instead of answering — which is exactly
-// where the literal, un-fixed-up string "Ask for the next prayer time" (the legacy custom
-// SiriKit intent's INIntentParameterCombinationTitle) was surfacing as a spoken "answer."
-//
-// Below iOS 16, AppIntents doesn't exist at all, so the legacy custom-intent path (with its
-// own manually-recorded phrase, via "Add to Siri") is the only thing that can work — kept for
-// that tier only, since a manually recorded phrase there isn't constrained to include the
-// app name the way an AppShortcut phrase is.
+// On iOS 17+ the phrases come from the table Siri itself uses (SiriPhrase), so the sheet can't
+// suggest something Siri won't match. Every built-in phrase needs the app's name, which is
+// Apple's rule; the last section shows the way around it, a shortcut the user names.
+// Earlier systems record their own phrase with "Add to Siri".
 @available(iOS 14.0, *)
 struct SiriShortcutSheet: View {
     @Environment(\.presentationMode) private var presentationMode
 
-    // Must exactly match phrases registered in AthanAppShortcuts.appShortcuts.
-    private let modernPhrases = [
-        NSLocalizedString("siri_phrase_modern_1", value: "“Next prayer in Athan Utility”", comment: ""),
-        NSLocalizedString("siri_phrase_modern_2", value: "“What time is Maghrib in Athan Utility”", comment: ""),
-        NSLocalizedString("siri_phrase_modern_3", value: "“Athan Utility next prayer time”", comment: "")
-    ]
-
     // Example only — the legacy flow lets the user record ANY phrase of their choosing via
-    // the button below, so these don't need to include the app name the way modernPhrases do.
+    // the button below, so these don't need to include the app name.
     private let legacyPhrases = [
         NSLocalizedString("siri_phrase_1", value: "“Next prayer time”", comment: ""),
         NSLocalizedString("siri_phrase_2", value: "“When is Maghrib?”", comment: ""),
@@ -436,11 +419,28 @@ struct SiriShortcutSheet: View {
                     Text(NSLocalizedString("siri_sheet_title", value: "Ask Siri for prayer times", comment: ""))
                         .font(.title2.weight(.bold)).multilineTextAlignment(.center)
 
-                    if #available(iOS 16.0, *) {
-                        Text(NSLocalizedString("siri_sheet_body_modern", value: "No setup needed — just say one of these to Siri.", comment: ""))
+                    if #available(iOS 17.0, *) {
+                        Text(NSLocalizedString("siri_sheet_body_modern", value: "Nothing to set up. Just ask Siri:", comment: ""))
                             .font(.subheadline).foregroundColor(.secondary).multilineTextAlignment(.center)
 
-                        phraseList(modernPhrases)
+                        phraseList(SiriPhrase.allCases.map(\.text))
+
+                        Text(String(format: NSLocalizedString("siri_sheet_name_note", value: "Always say “%@”. It tells Siri which app to ask.", comment: ""), SiriPhrase.spokenAppName))
+                            .font(.footnote).foregroundColor(.secondary).multilineTextAlignment(.center)
+                            .padding(.horizontal, 24)
+
+                        VStack(spacing: 10) {
+                            Text(NSLocalizedString("siri_sheet_own_title", value: "Want to say less?", comment: ""))
+                                .font(.headline)
+                            Text(String(format: NSLocalizedString("siri_sheet_own_body", comment: "%1$@ is the action's name, %2$@ an example phrase in quotes"),
+                                        NSLocalizedString("Get Prayer Time", comment: ""), NSLocalizedString("siri_phrase_2", comment: "")))
+                                .font(.subheadline).foregroundColor(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            ShortcutsLink().padding(.top, 4)
+                        }
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                        .padding(.top, 8)
                     } else {
                         Text(NSLocalizedString("siri_sheet_body", value: "Add a shortcut, then just ask Siri hands-free.", comment: ""))
                             .font(.subheadline).foregroundColor(.secondary).multilineTextAlignment(.center)

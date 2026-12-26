@@ -336,7 +336,6 @@
 "widget_preview_home_medium" = "Pantalla de inicio";
 "widget_preview_lock" = "Pantalla bloqueada";
 "siri_next_sentence" = "La próxima oración es %@ a las %@, en %@.";
-"siri_prayer_sentence" = "%@ es a las %@.";
 "feature_mac_title" = "App Nativa para Mac";
 "feature_mac_subtitle" = "Una barra lateral y un elemento en la barra de menús";
 "feature_mac_detail" = "Athan Utility en Mac, rediseñado con una barra lateral nativa, más un elemento en la barra de menús que muestra la cuenta regresiva de la próxima oración de un vistazo, con su propio popover para acciones rápidas.";
@@ -362,10 +361,7 @@
 "explore.settings.nudge.title" = "Hay más por descubrir";
 "explore.settings.nudge.body" = "Sonidos personalizados, exportación de calendario, Qibla y más te esperan en Ajustes.";
 
-"siri_sheet_body_modern" = "No requiere configuración — solo dile una de estas frases a Siri.";
-"siri_phrase_modern_1" = "“Próxima oración en Athan Utility”";
-"siri_phrase_modern_2" = "“A qué hora es Maghrib en Athan Utility”";
-"siri_phrase_modern_3" = "“Athan Utility próxima hora de oración”";
+"siri_sheet_body_modern" = "No hay que configurar nada. Pregúntale a Siri:";
 
 /* Calculation method names */
 "method_jordan" = "Jordania (Ministerio de Awqaf)";
@@ -445,3 +441,50 @@
 "norway_optimized_title" = "Ahora optimizada para Noruega";
 "norway_optimized_body" = "Los horarios de oración ya pueden seguir de cerca el calendario del Consejo Islámico de Noruega.";
 "norway_optimized_use" = "Usar";
+
+"time_elapsed_format" = "hace %@";
+"acc_countdown_toggle" = "Cambia entre tiempo restante y tiempo transcurrido";
+"complication_time_left" = "Tiempo restante";
+"complication_time_left_description" = "Cuenta atrás en directo hasta la próxima oración.";
+"complication_next_prayer" = "Hora de la próxima oración";
+"watch_complication_description" = "La oración actual y la hora de la siguiente.";
+
+"siri_next_tomorrow" = "La próxima oración es %@ mañana a las %@, en %@.";
+"siri_prayer_today" = "%@ es a las %@, en %@.";
+"siri_prayer_passed" = "%@ ha sido hoy a las %@. Mañana será a las %@.";
+"siri_prayer_tomorrow" = "%@ es mañana a las %@.";
+"siri_no_location" = "Abre la app, define tu ubicación y vuelve a preguntar.";
+"siri_no_times" = "No se han podido calcular los horarios de oración. Abre la app para comprobar tu ubicación.";
+"siri_which_prayer" = "¿Qué oración?";
+"Prayer" = "Oración";
+"Next Prayer" = "Próxima oración";
+"Next Prayer Time" = "Hora de la próxima oración";
+"Prayer Time" = "Hora de oración";
+"Get Prayer Time" = "Obtener la hora de una oración";
+"Find the next prayer and how long until it." = "Consulta la próxima oración y cuánto falta.";
+"Get the time for a specific prayer today." = "Consulta la hora de una oración de hoy.";
+"Get the time of ${prayer}" = "Obtener la hora de ${prayer}";
+"siri_sheet_name_note" = "Di siempre «%@» para que Siri sepa a qué app preguntar.";
+"siri_sheet_own_title" = "¿Prefieres algo más corto?";
+"siri_sheet_own_body" = "En la app Atajos, añade «%@», elige una oración y ponle al atajo el nombre que quieras, como %@. Después bastará con decir ese nombre.";
+"siri_name_fajr" = "Fajr";
+"siri_name_sunrise" = "Amanecer";
+"siri_name_dhuhr" = "Dhuhr";
+"siri_name_asr" = "Asr";
+"siri_name_maghrib" = "Maghrib";
+"siri_name_isha" = "Isha";
+"siri_syn_fajr_1" = "Subh";
+"siri_syn_fajr_2" = "Fayr";
+"siri_syn_sunrise_1" = "Salida del sol";
+"siri_syn_sunrise_2" = "Shuruq";
+"siri_syn_dhuhr_1" = "Zuhr";
+"siri_syn_dhuhr_2" = "Duhr";
+"siri_syn_dhuhr_3" = "Dohr";
+"siri_syn_asr_1" = "Asar";
+"siri_syn_asr_2" = "Al Asr";
+"siri_syn_maghrib_1" = "Magrib";
+"siri_syn_maghrib_2" = "Puesta del sol";
+"siri_syn_isha_1" = "Ishá";
+"siri_syn_isha_2" = "Icha";
+
+"complication_left_caption" = "restante";

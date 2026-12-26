@@ -348,8 +348,7 @@
 "widget_preview_home_small" = "الشاشة الرئيسية";
 "widget_preview_home_medium" = "الشاشة الرئيسية";
 "widget_preview_lock" = "شاشة القفل";
-"siri_next_sentence" = "الصلاة القادمة هي %@ الساعة %@، خلال %@.";
-"siri_prayer_sentence" = "%@ الساعة %@.";
+"siri_next_sentence" = "الصلاة القادمة هي %@ الساعة %@، بعد %@.";
 "feature_mac_title" = "تطبيق Mac أصلي";
 "feature_mac_subtitle" = "شريط جانبي وعنصر في شريط القوائم";
 "feature_mac_detail" = "تطبيق Athan Utility على Mac، أُعيد تصميمه بشريط جانبي أصلي — إضافةً إلى عنصر في شريط القوائم يعرض العدّ التنازلي للصلاة القادمة بنظرة واحدة، مع نافذة منبثقة خاصة به للإجراءات السريعة.";
@@ -375,10 +374,7 @@
 "explore.settings.nudge.title" = "هناك المزيد لاكتشافه";
 "explore.settings.nudge.body" = "أصوات مخصّصة، تصدير التقويم، القبلة، والمزيد بانتظارك في الإعدادات.";
 
-"siri_sheet_body_modern" = "لا حاجة لأي إعداد — فقط قل أحد هذه العبارات لسيري.";
-"siri_phrase_modern_1" = "”الصلاة التالية في Athan Utility“";
-"siri_phrase_modern_2" = "”ما هو وقت المغرب في Athan Utility“";
-"siri_phrase_modern_3" = "”Athan Utility وقت الصلاة التالية“";
+"siri_sheet_body_modern" = "لا حاجة إلى أي إعداد. اسأل Siri مباشرة:";
 
 /* Calculation method names */
 "method_jordan" = "الأردن (وزارة الأوقاف)";
@@ -458,3 +454,50 @@
 "norway_optimized_title" = "التطبيق مهيّأ الآن للنرويج";
 "norway_optimized_body" = "يمكن لمواقيت الصلاة الآن أن تطابق تقريبًا تقويم المجلس الإسلامي في النرويج.";
 "norway_optimized_use" = "استخدمها";
+
+"time_elapsed_format" = "مضى %@";
+"acc_countdown_toggle" = "للتبديل بين الوقت المتبقي والوقت المنقضي";
+"complication_time_left" = "الوقت المتبقي";
+"complication_time_left_description" = "عدّ تنازلي مباشر حتى الصلاة القادمة.";
+"complication_next_prayer" = "موعد الصلاة القادمة";
+"watch_complication_description" = "الصلاة الحالية وموعد الصلاة القادمة.";
+
+"siri_next_tomorrow" = "الصلاة القادمة هي %@ غدًا الساعة %@، بعد %@.";
+"siri_prayer_today" = "%@ الساعة %@، بعد %@.";
+"siri_prayer_passed" = "كان وقت %@ اليوم الساعة %@، وغدًا الساعة %@.";
+"siri_prayer_tomorrow" = "%@ غدًا الساعة %@.";
+"siri_no_location" = "افتح التطبيق وحدّد موقعك أولًا، ثم اسأل مرة أخرى.";
+"siri_no_times" = "تعذّر حساب مواقيت الصلاة. افتح التطبيق للتحقق من موقعك.";
+"siri_which_prayer" = "أي صلاة؟";
+"Prayer" = "الصلاة";
+"Next Prayer" = "الصلاة القادمة";
+"Next Prayer Time" = "وقت الصلاة القادمة";
+"Prayer Time" = "وقت الصلاة";
+"Get Prayer Time" = "معرفة وقت الصلاة";
+"Find the next prayer and how long until it." = "معرفة الصلاة القادمة والوقت المتبقي لها.";
+"Get the time for a specific prayer today." = "معرفة وقت صلاة معيّنة اليوم.";
+"Get the time of ${prayer}" = "معرفة وقت ${prayer}";
+"siri_sheet_name_note" = "اذكر دائمًا كلمة «%@» ليعرف Siri أي تطبيق تقصد.";
+"siri_sheet_own_title" = "تريد عبارة أقصر؟";
+"siri_sheet_own_body" = "في تطبيق الاختصارات، أضِف «%@» واختر صلاة، ثم سمِّ الاختصار بما تشاء، مثل %@. بعدها يكفي أن تقول هذا الاسم.";
+"siri_name_fajr" = "الفجر";
+"siri_name_sunrise" = "الشروق";
+"siri_name_dhuhr" = "الظهر";
+"siri_name_asr" = "العصر";
+"siri_name_maghrib" = "المغرب";
+"siri_name_isha" = "العشاء";
+"siri_syn_fajr_1" = "الفجر";
+"siri_syn_fajr_2" = "الصبح";
+"siri_syn_sunrise_1" = "الشروق";
+"siri_syn_sunrise_2" = "شروق الشمس";
+"siri_syn_dhuhr_1" = "الظهر";
+"siri_syn_dhuhr_2" = "صلاة الظهر";
+"siri_syn_dhuhr_3" = "الضهر";
+"siri_syn_asr_1" = "العصر";
+"siri_syn_asr_2" = "صلاة العصر";
+"siri_syn_maghrib_1" = "المغرب";
+"siri_syn_maghrib_2" = "غروب الشمس";
+"siri_syn_isha_1" = "العشاء";
+"siri_syn_isha_2" = "العشا";
+
+"complication_left_caption" = "متبقية";

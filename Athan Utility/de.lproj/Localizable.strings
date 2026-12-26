@@ -243,9 +243,9 @@
 "widgets_2" = "Tippe auf die Taste + (Home-Bildschirm) oder den Widget-Bereich unter der Uhr (Sperrbildschirm).";
 "widgets_3" = "Suche nach \"Athan Utility\" und wähle eine Widget-Größe.";
 "widgets_4" = "Tippe \"Widget hinzufügen\", dann \"Fertig\".";
-"siri_phrase_1" = "\"Nächste Gebetszeit\"";
-"siri_phrase_2" = "\"Wann ist Maghrib?\"";
-"siri_phrase_3" = "\"Athan-Zeiten heute\"";
+"siri_phrase_1" = "„Nächste Gebetszeit“";
+"siri_phrase_2" = "„Wann ist Maghrib?“";
+"siri_phrase_3" = "„Athan-Zeiten heute“";
 "siri_sheet_title" = "Frag Siri nach Gebetszeiten";
 "siri_sheet_body" = "Füge eine Verknüpfung hinzu, dann frag einfach Siri freihandig.";
 "siri_sheet_nav" = "Siri-Verknüpfung";
@@ -257,7 +257,6 @@
 "cal_no_source" = "Es ist kein Kalenderkonto verfügbar, um Ereignisse hinzuzufügen.";
 "cal_event_notes" = "Gebetszeit von Athan Utility.";
 "siri_next_sentence" = "Das nächste Gebet ist %@ um %@, in %@.";
-"siri_prayer_sentence" = "%@ ist um %@.";
 "method_colon" = "Methode: ";
 "your_settings_title" = "Deine Einstellungen";
 "recommended_settings_title" = "Empfohlen für deinen Standort";
@@ -340,10 +339,7 @@
 "explore.settings.nudge.title" = "Es gibt noch mehr zu entdecken";
 "explore.settings.nudge.body" = "Eigene Klänge, Kalenderexport, Qibla und mehr warten in den Einstellungen.";
 
-"siri_sheet_body_modern" = "Keine Einrichtung nötig — sag einfach eines davon zu Siri.";
-"siri_phrase_modern_1" = "„Nächstes Gebet in Athan Utility“";
-"siri_phrase_modern_2" = "„Wie spät ist Maghrib in Athan Utility“";
-"siri_phrase_modern_3" = "„Athan Utility nächste Gebetszeit“";
+"siri_sheet_body_modern" = "Keine Einrichtung nötig. Frag einfach Siri:";
 
 /* Calculation method names */
 "method_jordan" = "Jordanien (Ministerium für Awqaf)";
@@ -423,3 +419,50 @@
 "norway_optimized_title" = "Jetzt für Norwegen optimiert";
 "norway_optimized_body" = "Die Gebetszeiten können sich jetzt eng am Kalender des Islamischen Rats Norwegen orientieren.";
 "norway_optimized_use" = "Nutzen";
+
+"time_elapsed_format" = "%@ vergangen";
+"acc_countdown_toggle" = "Wechselt zwischen verbleibender und vergangener Zeit";
+"complication_time_left" = "Verbleibende Zeit";
+"complication_time_left_description" = "Live-Countdown bis zum nächsten Gebet.";
+"complication_next_prayer" = "Nächste Gebetszeit";
+"watch_complication_description" = "Das aktuelle Gebet und die Zeit des nächsten.";
+
+"siri_next_tomorrow" = "Das nächste Gebet ist %@ morgen um %@, in %@.";
+"siri_prayer_today" = "%@ ist um %@, in %@.";
+"siri_prayer_passed" = "%@ war heute um %@. Morgen ist es um %@.";
+"siri_prayer_tomorrow" = "%@ ist morgen um %@.";
+"siri_no_location" = "Öffne zuerst die App und lege deinen Standort fest. Frag dann noch einmal.";
+"siri_no_times" = "Die Gebetszeiten konnten nicht berechnet werden. Prüfe deinen Standort in der App.";
+"siri_which_prayer" = "Welches Gebet?";
+"Prayer" = "Gebet";
+"Next Prayer" = "Nächstes Gebet";
+"Next Prayer Time" = "Nächste Gebetszeit";
+"Prayer Time" = "Gebetszeit";
+"Get Prayer Time" = "Gebetszeit abrufen";
+"Find the next prayer and how long until it." = "Zeigt das nächste Gebet und die Zeit bis dahin.";
+"Get the time for a specific prayer today." = "Zeigt die heutige Zeit eines bestimmten Gebets.";
+"Get the time of ${prayer}" = "Zeit für ${prayer} abrufen";
+"siri_sheet_name_note" = "Sag immer „%@“ dazu, damit Siri weiß, welche App gemeint ist.";
+"siri_sheet_own_title" = "Lieber kürzer?";
+"siri_sheet_own_body" = "Füge in der App „Kurzbefehle“ die Aktion „%@“ hinzu, wähle ein Gebet und gib dem Kurzbefehl einen beliebigen Namen, zum Beispiel %@. Danach genügt dieser Name.";
+"siri_name_fajr" = "Fadschr";
+"siri_name_sunrise" = "Sonnenaufgang";
+"siri_name_dhuhr" = "Dhuhr";
+"siri_name_asr" = "Asr";
+"siri_name_maghrib" = "Maghrib";
+"siri_name_isha" = "Ischa";
+"siri_syn_fajr_1" = "Fajr";
+"siri_syn_fajr_2" = "Morgengebet";
+"siri_syn_sunrise_1" = "Schuruk";
+"siri_syn_sunrise_2" = "Shuruq";
+"siri_syn_dhuhr_1" = "Zuhr";
+"siri_syn_dhuhr_2" = "Mittagsgebet";
+"siri_syn_dhuhr_3" = "Duhr";
+"siri_syn_asr_1" = "Nachmittagsgebet";
+"siri_syn_asr_2" = "Asar";
+"siri_syn_maghrib_1" = "Abendgebet";
+"siri_syn_maghrib_2" = "Sonnenuntergang";
+"siri_syn_isha_1" = "Isha";
+"siri_syn_isha_2" = "Nachtgebet";
+
+"complication_left_caption" = "übrig";

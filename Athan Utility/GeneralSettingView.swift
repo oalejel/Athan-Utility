@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import AppIntents
 import Adhan
 import StoreKit
 import MessageUI
@@ -577,8 +578,13 @@ struct GeneralSettingView: View {
                                         Divider()
                                             .background(Color.white, ignoresSafeAreaEdges: [])
 
-                                        IntentIntegratedController()
-                                            .frame(height: 50)
+                                        // Siri works without setup from iOS 17; this records a phrase before that.
+                                        if #available(iOS 17.0, *) {
+                                            ShortcutsLink()
+                                        } else {
+                                            IntentIntegratedController()
+                                                .frame(height: 50)
+                                        }
                                         Divider()
                                             .background(Color.white, ignoresSafeAreaEdges: [])
                                     }

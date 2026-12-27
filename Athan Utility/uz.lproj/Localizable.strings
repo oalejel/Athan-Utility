@@ -247,7 +247,7 @@
 "no_mail_configured" = "Bu qurilmada elektron pochta hisobi sozlanmagan.";
 "notif_section" = "Bildirishnomalar";
 "prayer_times" = "Namoz vaqtlari";
-"preview" = "Koʻrib chiqish";
+"preview" = "Tinglash";
 "recommended_settings_title" = "Joylashuvingiz uchun tavsiya";
 "siri_next_sentence" = "Keyingi namoz %@, soat %@, %@dan keyin.";
 "siri_phrase_1" = "“Keyingi namoz vaqti”";
@@ -413,3 +413,6 @@
 "fajr_athan_off" = "Oʻchiq";
 "fajr_athan_quba" = "Qubo masjidi";
 "ack_fajr_athan_detail" = "Yozuv Creative Commons Attribution (CC BY) litsenziyasi asosida ishlatilgan. Qisqartirilgan, ovoz balandligi moslangan.";
+"silent_mode" = "Ovozsiz rejim";
+"silent_mode_help" = "Azon, bildirishnoma va eslatma ovozlarini oʻchiradi.";
+"fajr_athan_no_match" = "Bomdod uchun oʻxshash yozuv yoʻq, shuning uchun odatdagi azoningiz yangraydi.";

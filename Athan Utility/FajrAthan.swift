@@ -10,7 +10,7 @@
 import Foundation
 
 enum FajrAthan: String, CaseIterable, Identifiable {
-    case makkah, madina, quba, alaqsa, calm, newark, texas, malmo, turkiye, indonesia
+    case makkah, madina, quba, calm, newark, texas, malmo, turkiye, indonesia
 
     var id: String { rawValue }
     var filename: String { "fajr-" + rawValue }
@@ -20,7 +20,6 @@ enum FajrAthan: String, CaseIterable, Identifiable {
         case .makkah: return NSLocalizedString("Makkah", comment: "")
         case .madina: return NSLocalizedString("Madina", comment: "")
         case .quba: return NSLocalizedString("fajr_athan_quba", value: "Quba Mosque", comment: "The mosque in Madinah")
-        case .alaqsa: return NSLocalizedString("Al-Aqsa", comment: "")
         case .calm: return "Mohammed Amin"
         case .newark: return "Newark, Delaware"
         case .texas: return "Richardson, Texas"
@@ -33,7 +32,7 @@ enum FajrAthan: String, CaseIterable, Identifiable {
     /// Mosque or muezzin, as the source names it. Proper names, so not localized.
     var subtitle: String? {
         switch self {
-        case .makkah, .madina, .alaqsa, .calm: return nil
+        case .makkah, .madina, .calm: return nil
         case .quba: return "Abdullah Al-Sharif"
         case .newark: return "Shahid Bajwa, Masjid Isa Ibn-e-Maryam"
         case .texas: return "IANT Masjid"
@@ -49,7 +48,6 @@ enum FajrAthan: String, CaseIterable, Identifiable {
         case .makkah: return ("Abdul Aziz (Makkah)", "https://www.youtube.com/watch?v=qmQsx0oDtF4")
         case .madina: return ("Bits & Pieces (Madina)", "https://www.youtube.com/watch?v=I5iOZCwIGYQ")
         case .quba: return ("مسجد قباء (Quba Mosque)", "https://www.youtube.com/watch?v=rN2XHa1hpEU")
-        case .alaqsa: return ("IbnFergus (Al-Aqsa)", "https://www.youtube.com/watch?v=nnXTTe3Un1I")
         case .calm: return ("Mohammed Amin", "https://www.youtube.com/watch?v=51Alg40pXgc")
         case .newark: return ("Shahid Bajwa, Tarbia.TV", "https://www.youtube.com/watch?v=6TmruRy6YdM")
         case .texas: return ("IANT Masjid", "https://www.youtube.com/watch?v=6yqhzDnF5ec")
@@ -60,17 +58,28 @@ enum FajrAthan: String, CaseIterable, Identifiable {
     }
 
     /// The closest recording to a regular athan sound: the same mosque where there is one,
-    /// otherwise a similar style. Nil for the short tones. Someone who chose a beep should
-    /// not be met with a four minute athan at dawn.
+    /// otherwise a similar style. Nil when Fajr should play the regular sound: nothing close
+    /// exists, or it is a short tone. Someone who chose a beep should not be met with a four
+    /// minute athan at dawn.
     static func matching(_ sound: NotificationSettings.Sounds) -> FajrAthan? {
         switch sound {
         case .ios_default, .echo: return nil
         case .makkah: return .makkah
         case .madina: return .madina
-        // The "Egypt" recording is Naji Qazzaz at Al-Aqsa.
-        case .alaqsa, .alaqsa2, .egypt: return .alaqsa
+        // No free Al-Aqsa Fajr recording is close in pace and clarity, so these keep the
+        // regular athan. The "Egypt" recording is Naji Qazzaz at Al-Aqsa.
+        case .alaqsa, .alaqsa2, .egypt: return nil
         case .alqatami: return .quba
         case .abdulbaset, .abdulghaffar, .zakariya: return .calm
+        }
+    }
+
+    /// What "Match My Athan" does for this sound, in words.
+    static func matchDescription(for sound: NotificationSettings.Sounds) -> String {
+        if let match = matching(sound) { return match.title }
+        switch sound {
+        case .ios_default, .echo: return Strings.fajrAthanShortTone
+        default: return Strings.fajrAthanNoMatch
         }
     }
 

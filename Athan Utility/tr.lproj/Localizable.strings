@@ -495,3 +495,6 @@
 "fajr_athan_off" = "Kapalı";
 "fajr_athan_quba" = "Kuba Mescidi";
 "ack_fajr_athan_detail" = "Kayıt, Creative Commons Atıf (CC BY) lisansıyla kullanılmıştır. Kısaltılmış, ses düzeyi ayarlanmıştır.";
+"silent_mode" = "Sessiz mod";
+"silent_mode_help" = "Ezanı, bildirim ve hatırlatma seslerini kapatır.";
+"fajr_athan_no_match" = "Benzer bir sabah ezanı kaydı yok, bu yüzden normal ezanınız çalar.";

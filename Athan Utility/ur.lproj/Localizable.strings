@@ -507,3 +507,6 @@
 "fajr_athan_off" = "بند";
 "fajr_athan_quba" = "مسجد قباء";
 "ack_fajr_athan_detail" = "یہ ریکارڈنگ Creative Commons Attribution (CC BY) لائسنس کے تحت استعمال ہوئی ہے۔ اسے مختصر کیا گیا اور آواز درست کی گئی ہے۔";
+"silent_mode" = "خاموش موڈ";
+"silent_mode_help" = "اذان، اطلاعات اور یاد دہانیوں کی آواز بند کرتا ہے۔";
+"fajr_athan_no_match" = "فجر کی ملتی جلتی ریکارڈنگ نہیں ہے، اس لیے آپ کی عام اذان ہی چلے گی۔";

@@ -497,3 +497,6 @@
 "fajr_athan_off" = "No";
 "fajr_athan_quba" = "Mezquita de Quba";
 "ack_fajr_athan_detail" = "Grabación usada con licencia Creative Commons Atribución (CC BY). Recortada y con el volumen ajustado.";
+"silent_mode" = "Modo silencioso";
+"silent_mode_help" = "Desactiva el adhan y los sonidos de notificaciones y recordatorios.";
+"fajr_athan_no_match" = "No hay una grabación parecida para el Fajr, así que suena tu adhan habitual.";

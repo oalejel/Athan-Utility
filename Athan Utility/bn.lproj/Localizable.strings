@@ -472,3 +472,6 @@
 "fajr_athan_off" = "বন্ধ";
 "fajr_athan_quba" = "কুবা মসজিদ";
 "ack_fajr_athan_detail" = "রেকর্ডিংটি Creative Commons Attribution (CC BY) লাইসেন্সের অধীনে ব্যবহৃত। ছাঁটা হয়েছে এবং ভলিউম ঠিক করা হয়েছে।";
+"silent_mode" = "নীরব মোড";
+"silent_mode_help" = "আজান, নোটিফিকেশন ও রিমাইন্ডারের শব্দ বন্ধ করে।";
+"fajr_athan_no_match" = "কাছাকাছি কোনো ফজরের রেকর্ডিং নেই, তাই আপনার নিয়মিত আজানই বাজবে।";

@@ -500,3 +500,6 @@
 "fajr_athan_off" = "关闭";
 "fajr_athan_quba" = "库巴清真寺";
 "ack_fajr_athan_detail" = "录音依据知识共享署名许可（CC BY）使用，经过剪辑并调整了音量。";
+"silent_mode" = "静音模式";
+"silent_mode_help" = "关闭宣礼以及通知和提醒的声音。";
+"fajr_athan_no_match" = "没有相近的晨礼录音，因此播放你平时的宣礼。";

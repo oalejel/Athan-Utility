@@ -247,7 +247,7 @@
 "no_mail_configured" = "На этом устройстве не настроена почта.";
 "notif_section" = "Уведомления";
 "prayer_times" = "Время намаза";
-"preview" = "Просмотр";
+"preview" = "Прослушать";
 "recommended_settings_title" = "Рекомендуется для вашего места";
 "siri_next_sentence" = "Следующий намаз — %@ в %@, через %@.";
 "siri_phrase_1" = "«Время следующего намаза»";
@@ -413,3 +413,6 @@
 "fajr_athan_off" = "Выкл.";
 "fajr_athan_quba" = "Мечеть Куба";
 "ack_fajr_athan_detail" = "Запись используется по лицензии Creative Commons Attribution (CC BY). Обрезана, громкость изменена.";
+"silent_mode" = "Без звука";
+"silent_mode_help" = "Отключает азан, а также звуки уведомлений и напоминаний.";
+"fajr_athan_no_match" = "Похожей записи для Фаджра нет, поэтому звучит ваш обычный азан.";

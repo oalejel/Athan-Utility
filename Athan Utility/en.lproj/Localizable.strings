@@ -520,3 +520,6 @@
 "fajr_athan_off" = "Off";
 "fajr_athan_quba" = "Quba Mosque";
 "ack_fajr_athan_detail" = "Recording used under Creative Commons Attribution (CC BY). Trimmed, with the volume adjusted.";
+"silent_mode" = "Silent mode";
+"silent_mode_help" = "Turns off the athan, notification sounds and reminder sounds.";
+"fajr_athan_no_match" = "No close Fajr recording, so your regular athan plays.";

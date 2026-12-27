@@ -472,3 +472,6 @@
 "fajr_athan_off" = "خاموش";
 "fajr_athan_quba" = "مسجد قبا";
 "ack_fajr_athan_detail" = "این ضبط با مجوز Creative Commons Attribution (CC BY) استفاده شده است. کوتاه شده و بلندی صدای آن تنظیم شده است.";
+"silent_mode" = "حالت بی‌صدا";
+"silent_mode_help" = "اذان و صدای اعلان‌ها و یادآورها را خاموش می‌کند.";
+"fajr_athan_no_match" = "اذان صبح مشابهی موجود نیست، پس همان اذان همیشگی شما پخش می‌شود.";

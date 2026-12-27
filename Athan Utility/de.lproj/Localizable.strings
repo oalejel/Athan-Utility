@@ -475,3 +475,6 @@
 "fajr_athan_off" = "Aus";
 "fajr_athan_quba" = "Quba-Moschee";
 "ack_fajr_athan_detail" = "Aufnahme unter Creative Commons Namensnennung (CC BY). Gekürzt, Lautstärke angepasst.";
+"silent_mode" = "Stummer Modus";
+"silent_mode_help" = "Schaltet den Adhan sowie die Töne von Mitteilungen und Erinnerungen aus.";
+"fajr_athan_no_match" = "Keine ähnliche Fadschr-Aufnahme, daher erklingt dein normaler Adhan.";

@@ -534,10 +534,16 @@ extension Athan_Utility_UITests {
         func reveal(_ id: String) {
             for _ in 0..<6 where !option(id).isHittable { app.swipeUp(velocity: .slow) }
         }
-        let ids = ["match", "makkah", "madina", "quba", "alaqsa", "calm", "newark", "texas", "malmo", "turkiye", "indonesia"]
+        let ids = ["makkah", "madina", "quba", "calm", "newark", "texas", "malmo", "turkiye", "indonesia"]
 
         open("en")
         XCTAssertTrue(option("match").isSelected, "Match should be the default")
+        // The default sound, Al-Aqsa, has no close recording: the row says so and plays nothing.
+        XCTAssertTrue(option("match").label.contains("No close Fajr recording"), option("match").label)
+        option("match").tap()
+        sleep(1)
+        XCTAssertTrue(option("match").isSelected)
+        XCTAssertFalse(option("match").label.contains("Stop"), "Match should not play for Al-Aqsa")
         attach(app, "fajr page en")
         for id in ids {
             reveal(id)

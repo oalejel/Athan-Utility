@@ -473,3 +473,6 @@
 "fajr_athan_off" = "Mati";
 "fajr_athan_quba" = "Masjid Quba";
 "ack_fajr_athan_detail" = "Rakaman digunakan di bawah lesen Creative Commons Attribution (CC BY). Dipotong dan kelantangannya dilaraskan.";
+"silent_mode" = "Mod senyap";
+"silent_mode_help" = "Mematikan azan serta bunyi pemberitahuan dan peringatan.";
+"fajr_athan_no_match" = "Tiada rakaman Subuh yang serupa, jadi azan biasa anda dimainkan.";

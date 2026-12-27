@@ -22,6 +22,7 @@ struct MacSettingsView: View {
     @State private var isDynamic: Bool
     @State private var bellVersion = 0
     @State private var isPreviewingSound = false
+    @State private var isPreviewingFajr = false
 
     private let methods = PrayerMethod.allMethods
 
@@ -69,20 +70,7 @@ struct MacSettingsView: View {
                     HStack {
                         Text(NSLocalizedString("athan_sound", value: "Athan Sound", comment: ""))
                         Spacer()
-                        Button(action: toggleSoundPreview) {
-                            HStack(spacing: 4) {
-                                Image(systemName: isPreviewingSound ? "stop.fill" : "play.fill")
-                                    .font(.system(size: 10, weight: .bold))
-                                Text(isPreviewingSound
-                                     ? NSLocalizedString("stop", value: "Stop", comment: "Button that stops the athan sound preview currently playing")
-                                     : NSLocalizedString("preview", value: "Preview", comment: "Button that plays a short sample of the selected athan sound"))
-                                    .font(.system(size: 12, weight: .semibold))
-                            }
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 10).padding(.vertical, 4)
-                            .background(Capsule().fill(Color.accentColor))
-                        }
-                        .buttonStyle(.plain)
+                        previewButton(isPlaying: isPreviewingSound, action: toggleSoundPreview)
                         Spacer()
                         Picker("", selection: $sound) {
                             ForEach(NotificationSettings.Sounds.allCases, id: \.self) { Text($0.localizedString()).tag($0) }
@@ -92,22 +80,41 @@ struct MacSettingsView: View {
                             // A different sound was picked — stop any in-flight preview of
                             // the OLD sound rather than let it keep playing under the new
                             // selection, which would desync the Preview/Stop button state.
-                            if isPreviewingSound { NoteSoundPlayer.stopAudio(); isPreviewingSound = false }
+                            stopPreviews()
                             applySound()
                         }
                         .fixedSize()
                     }
 
                     Toggle(Strings.useFajrAthan, isOn: $usesFajrAthan)
-                        .onChange(of: usesFajrAthan) { _ in applySound() }
-                    if usesFajrAthan {
-                        Picker(Strings.fajrAthan, selection: $fajrAthan) {
-                            Text(Strings.matchMyAthan).tag(FajrAthan?.none)
-                            ForEach(FajrAthan.allCases) { r in
-                                Text([r.title, r.subtitle].compactMap { $0 }.joined(separator: ", ")).tag(FajrAthan?.some(r))
-                            }
+                        .onChange(of: usesFajrAthan) { _ in
+                            if isPreviewingFajr { stopPreviews() }
+                            applySound()
                         }
-                        .onChange(of: fajrAthan) { _ in applySound() }
+                    if usesFajrAthan {
+                        HStack {
+                            Text(Strings.fajrAthan)
+                            Spacer()
+                            if fajrRecording != nil {
+                                previewButton(isPlaying: isPreviewingFajr, action: toggleFajrPreview)
+                                Spacer()
+                            }
+                            Picker("", selection: $fajrAthan) {
+                                Text(Strings.matchMyAthan).tag(FajrAthan?.none)
+                                ForEach(FajrAthan.allCases) { Text($0.title).tag(FajrAthan?.some($0)) }
+                            }
+                            .labelsHidden()
+                            .onChange(of: fajrAthan) { _ in
+                                stopPreviews()
+                                applySound()
+                            }
+                            .fixedSize()
+                        }
+                    }
+                    if usesFajrAthan, fajrRecording == nil {
+                        Text(FajrAthan.matchDescription(for: sound))
+                            .font(.caption)
+                            .foregroundColor(.secondary)
                     }
                     Text(Strings.fajrAthanInfo)
                         .font(.caption)
@@ -153,6 +160,7 @@ struct MacSettingsView: View {
         .formStyle(.grouped)
         .frame(maxWidth: 600)                       // negative space on the sides; tighter rows
         .frame(maxWidth: .infinity, alignment: .center)
+        .onDisappear { stopPreviews() }
         // No navigationTitle: this is the split view's secondary controller now, so
         // Catalyst renders one as a title above the pane. The sidebar already says which
         // section you're in.
@@ -196,21 +204,59 @@ struct MacSettingsView: View {
         }
     }
 
-    private func toggleSoundPreview() {
-        if isPreviewingSound {
-            NoteSoundPlayer.stopAudio()
-            isPreviewingSound = false
-        } else {
-            // Flip back to "Preview" automatically once the sample finishes on
-            // its own (stopAudio() below is the manual-stop path and does NOT
-            // trigger this — AVAudioPlayer's delegate only fires on natural
-            // completion).
-            NoteSoundPlayer.onFinishedPlaying = {
-                DispatchQueue.main.async { isPreviewingSound = false }
+    /// What Fajr plays with the current choices. Nil when the athan sound is a short tone.
+    private var fajrRecording: FajrAthan? { fajrAthan ?? FajrAthan.matching(sound) }
+
+    private func previewButton(isPlaying: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 4) {
+                Image(systemName: isPlaying ? "stop.fill" : "play.fill")
+                    .font(.system(size: 10, weight: .bold))
+                Text(isPlaying
+                     ? NSLocalizedString("stop", value: "Stop", comment: "Button that stops the athan sound preview currently playing")
+                     : NSLocalizedString("preview", value: "Preview", comment: "Button that plays a short sample of the selected athan sound"))
+                    .font(.system(size: 12, weight: .semibold))
             }
-            NoteSoundPlayer.playPreviewAudio(for: sound.rawValue)
-            isPreviewingSound = true
+            .foregroundColor(.white)
+            .padding(.horizontal, 10).padding(.vertical, 4)
+            .background(Capsule().fill(Color.accentColor))
         }
+        .buttonStyle(.plain)
+    }
+
+    private func toggleSoundPreview() {
+        let start = !isPreviewingSound
+        stopPreviews()
+        guard start else { return }
+        listenForPreviewEnd()
+        NoteSoundPlayer.playPreviewAudio(for: sound.rawValue)
+        isPreviewingSound = true
+    }
+
+    private func toggleFajrPreview() {
+        let start = !isPreviewingFajr
+        stopPreviews()
+        guard start, let recording = fajrRecording else { return }
+        listenForPreviewEnd()
+        _ = NoteSoundPlayer.playFajrAthan(recording)
+        isPreviewingFajr = true
+    }
+
+    /// Flip back to "Preview" once a sample finishes on its own. AVAudioPlayer's delegate
+    /// does not fire for a manual stop, so stopPreviews() resets the flags itself.
+    private func listenForPreviewEnd() {
+        NoteSoundPlayer.onFinishedPlaying = {
+            DispatchQueue.main.async { isPreviewingSound = false; isPreviewingFajr = false }
+        }
+    }
+
+    private func stopPreviews() {
+        guard isPreviewingSound || isPreviewingFajr else { return }
+        NoteSoundPlayer.stopAudio()
+        // The Fajr athan plays in full, so it also lights the main window's mute button.
+        AthanPlaybackState.shared.isPlayingFullAthan = false
+        isPreviewingSound = false
+        isPreviewingFajr = false
     }
 
     private func applyAppearance() {

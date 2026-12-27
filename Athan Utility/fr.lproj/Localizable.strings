@@ -498,3 +498,6 @@
 "fajr_athan_off" = "Désactivé";
 "fajr_athan_quba" = "Mosquée de Quba";
 "ack_fajr_athan_detail" = "Enregistrement utilisé sous licence Creative Commons Attribution (CC BY). Raccourci, volume ajusté.";
+"silent_mode" = "Mode silencieux";
+"silent_mode_help" = "Coupe l’adhan ainsi que les sons des notifications et des rappels.";
+"fajr_athan_no_match" = "Aucun enregistrement proche pour le Fajr : votre adhan habituel est utilisé.";

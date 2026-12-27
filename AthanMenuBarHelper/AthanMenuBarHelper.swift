@@ -614,7 +614,7 @@ final class MenuBarPopoverController: NSViewController {
     /// display-mode control, at the same inset width as everything else in the popover.
     private func silentModeRow(isOn: Bool, width: CGFloat) -> NSView {
         let label = makeLabel(NSLocalizedString("silent_mode", value: "Silent mode", comment:
-                                "Popover toggle: notify with the system sound instead of playing the athan"),
+                                "Popover toggle: no athan and no notification sounds"),
                               size: 13, weight: .regular, color: .white)
         label.setContentHuggingPriority(.defaultHigh, for: .horizontal)
 
@@ -639,7 +639,7 @@ final class MenuBarPopoverController: NSViewController {
         hs.translatesAutoresizingMaskIntoConstraints = false
         hs.widthAnchor.constraint(equalToConstant: width).isActive = true
         hs.toolTip = NSLocalizedString("silent_mode_help",
-                                       value: "Notify with the system sound instead of playing the athan.",
+                                       value: "Turns off the athan, notification sounds and reminder sounds.",
                                        comment: "")
         return hs
     }

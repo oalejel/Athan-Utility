@@ -45,6 +45,7 @@ class Strings {
     static var fajrAthanInfo = NSLocalizedString("fajr_athan_info", value: "The Fajr athan adds “prayer is better than sleep.” It plays when Athan Utility is open at Fajr. Notifications keep your regular athan sound.", comment: "")
     static var matchMyAthan = NSLocalizedString("fajr_athan_match", value: "Match My Athan", comment: "Option that picks the Fajr recording closest to the regular athan sound")
     static var fajrAthanShortTone = NSLocalizedString("fajr_athan_short_tone", value: "Your athan sound is a short tone, so Fajr uses it too.", comment: "")
+    static var fajrAthanNoMatch = NSLocalizedString("fajr_athan_no_match", value: "No close Fajr recording, so your regular athan plays.", comment: "Under Match My Athan")
     static var fajrAthanOff = NSLocalizedString("fajr_athan_off", value: "Off", comment: "The Fajr athan is turned off")
     static var athanSoundDescription = NSLocalizedString("Full Athan can play when your iPhone is locked or Athan Utility is opened.", comment: "")
     

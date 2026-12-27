@@ -413,3 +413,6 @@
 "fajr_athan_off" = "बंद";
 "fajr_athan_quba" = "मस्जिद क़ुबा";
 "ack_fajr_athan_detail" = "यह रिकॉर्डिंग Creative Commons Attribution (CC BY) लाइसेंस के तहत है। इसे छोटा किया गया है और आवाज़ ठीक की गई है।";
+"silent_mode" = "साइलेंट मोड";
+"silent_mode_help" = "अज़ान, नोटिफ़िकेशन और रिमाइंडर की आवाज़ बंद करता है।";
+"fajr_athan_no_match" = "फ़ज्र की मिलती-जुलती रिकॉर्डिंग नहीं है, इसलिए आपकी आम अज़ान ही चलेगी।";

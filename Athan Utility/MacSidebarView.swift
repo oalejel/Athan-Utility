@@ -126,7 +126,7 @@ struct MacSidebarView: View {
             toggleSilentMode()
         } label: {
             HStack(spacing: 8) {
-                Text(NSLocalizedString("silent_mode", value: "Silent mode", comment: "Sidebar toggle: notify with the system sound instead of playing the athan"))
+                Text(NSLocalizedString("silent_mode", value: "Silent mode", comment: "Sidebar toggle: no athan and no notification sounds"))
                     .font(.system(size: fs(13.5), weight: .medium))
                     .foregroundColor(.white.opacity(0.9))
                     .lineLimit(1).truncationMode(.tail)
@@ -140,7 +140,7 @@ struct MacSidebarView: View {
         }
         .buttonStyle(.plain)
         .help(NSLocalizedString("silent_mode_help",
-                                value: "Notify with the system sound instead of playing the athan.",
+                                value: "Turns off the athan, notification sounds and reminder sounds.",
                                 comment: ""))
     }
 

@@ -50,7 +50,7 @@ struct FajrAthanSettingView: View {
                     if enabled {
                         let match = FajrAthan.matching(tempNotificationSettings.selectedSound)
                         row(id: "match", title: Strings.matchMyAthan,
-                            subtitle: match?.title ?? Strings.fajrAthanShortTone,
+                            subtitle: FajrAthan.matchDescription(for: tempNotificationSettings.selectedSound),
                             selected: choice == nil, recording: match) { choice = nil }
 
                         ForEach(FajrAthan.allCases) { r in

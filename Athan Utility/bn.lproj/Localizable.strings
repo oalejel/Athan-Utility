@@ -463,3 +463,12 @@
 "siri_syn_isha_2" = "এশার নামাজ";
 
 "complication_left_caption" = "বাকি";
+
+"fajr_athan" = "ফজরের আজান";
+"fajr_athan_use" = "ফজরের আজান ব্যবহার করুন";
+"fajr_athan_info" = "ফজরের আজানে “আসসালাতু খাইরুম মিনান নাউম” যোগ হয়। ফজরের সময় Athan Utility খোলা থাকলে এটি বাজে। নোটিফিকেশনে আপনার নিয়মিত আজানই থাকে।";
+"fajr_athan_match" = "আমার আজানের সঙ্গে মিলিয়ে";
+"fajr_athan_short_tone" = "আপনার আজানের শব্দ একটি ছোট টোন, তাই ফজরেও সেটিই বাজবে।";
+"fajr_athan_off" = "বন্ধ";
+"fajr_athan_quba" = "কুবা মসজিদ";
+"ack_fajr_athan_detail" = "রেকর্ডিংটি Creative Commons Attribution (CC BY) লাইসেন্সের অধীনে ব্যবহৃত। ছাঁটা হয়েছে এবং ভলিউম ঠিক করা হয়েছে।";

@@ -17,6 +17,8 @@ struct MacSettingsView: View {
     @State private var madhab: Madhab
     @State private var latRule: HighLatitudeRule
     @State private var sound: NotificationSettings.Sounds
+    @State private var usesFajrAthan: Bool
+    @State private var fajrAthan: FajrAthan?
     @State private var isDynamic: Bool
     @State private var bellVersion = 0
     @State private var isPreviewingSound = false
@@ -29,6 +31,8 @@ struct MacSettingsView: View {
         _madhab = State(initialValue: ps.madhab)
         _latRule = State(initialValue: ps.latitudeRule ?? .middleOfTheNight)
         _sound = State(initialValue: AthanManager.shared.notificationSettings.selectedSound)
+        _usesFajrAthan = State(initialValue: AthanManager.shared.notificationSettings.usesFajrAthan)
+        _fajrAthan = State(initialValue: AthanManager.shared.notificationSettings.chosenFajrAthan)
         _isDynamic = State(initialValue: AthanManager.shared.appearanceSettings.isDynamic)
     }
 
@@ -93,6 +97,21 @@ struct MacSettingsView: View {
                         }
                         .fixedSize()
                     }
+
+                    Toggle(Strings.useFajrAthan, isOn: $usesFajrAthan)
+                        .onChange(of: usesFajrAthan) { _ in applySound() }
+                    if usesFajrAthan {
+                        Picker(Strings.fajrAthan, selection: $fajrAthan) {
+                            Text(Strings.matchMyAthan).tag(FajrAthan?.none)
+                            ForEach(FajrAthan.allCases) { r in
+                                Text([r.title, r.subtitle].compactMap { $0 }.joined(separator: ", ")).tag(FajrAthan?.some(r))
+                            }
+                        }
+                        .onChange(of: fajrAthan) { _ in applySound() }
+                    }
+                    Text(Strings.fajrAthanInfo)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
                 }
 
                 Section(NSLocalizedString("alerts_section", value: "Prayer Alerts", comment: "")) {
@@ -158,6 +177,8 @@ struct MacSettingsView: View {
     private func applySound() {
         guard let ns = AthanManager.shared.notificationSettings.copy() as? NotificationSettings else { return }
         ns.selectedSound = sound
+        ns.usesFajrAthan = usesFajrAthan
+        ns.chosenFajrAthan = fajrAthan
         AthanManager.shared.notificationSettings = ns
         AthanManager.shared.reloadSettingsAndNotifications()
     }

@@ -28,6 +28,8 @@ private final class SoundPlayerDelegateProxy: NSObject, AVAudioPlayerDelegate {
 final class AthanPlaybackState: ObservableObject {
     static let shared = AthanPlaybackState()
     @Published var isPlayingFullAthan = false
+    /// Shared for the same reason: a rebuilt view must not start the same athan again.
+    var lastPlayDate = Date.distantPast
     private init() {}
 }
 
@@ -42,12 +44,17 @@ class NoteSoundPlayer: NSObject {
     static var onFinishedPlaying: (() -> Void)?
 
     private static func playAudio(for index: Int, isPreview: Bool, fadeInterval: Int? = nil) -> Float {
+        var fileName = NotificationSettings.Sounds(rawValue: index)?.filename()
+        if isPreview { fileName? += "-30" }
+        return playAudio(named: fileName, fadeInterval: fadeInterval)
+    }
+
+    /// Plays a bundled .caf, or the system tone when there is no file. Returns its duration.
+    private static func playAudio(named fileName: String?, fadeInterval: Int? = nil) -> Float {
         audioPlayer?.stop()
 
         do {
-            if var fileName = NotificationSettings.Sounds(rawValue: index)?.filename() {
-                if isPreview { fileName += "-30" }
-
+            if let fileName = fileName {
                 if let audioFile = Bundle.main.url(forResource: fileName, withExtension:"caf"), let asset = try? Data(contentsOf: audioFile) {
                     try audioPlayer = AVAudioPlayer(data: asset, fileTypeHint: "caf")
                     audioPlayer?.delegate = delegateProxy
@@ -88,6 +95,13 @@ class NoteSoundPlayer: NSObject {
         return duration
     }
     
+    /// Plays a full Fajr athan. Returns its duration.
+    static func playFajrAthan(_ recording: FajrAthan) -> Float {
+        let duration = playAudio(named: recording.filename)
+        DispatchQueue.main.async { AthanPlaybackState.shared.isPlayingFullAthan = duration >= 3 }
+        return duration
+    }
+
     static func fadeAndStopAudio() {
         DispatchQueue.main.async { AthanPlaybackState.shared.isPlayingFullAthan = false }
         if audioPlayer?.isPlaying != false {

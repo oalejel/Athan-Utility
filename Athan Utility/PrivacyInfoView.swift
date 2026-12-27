@@ -151,6 +151,14 @@ struct AcknowledgementsView: View {
                         sectionHeader(NSLocalizedString("ack_open_source", value: "Open-Source Libraries", comment: ""))
                             .padding(.top)
                         ForEach(libraries) { creditRow($0) }
+
+                        sectionHeader(Strings.fajrAthan)
+                            .padding(.top)
+                        ForEach(FajrAthan.allCases) { r in
+                            creditRow(Credit(name: r.credit.name,
+                                             detail: NSLocalizedString("ack_fajr_athan_detail", value: "Recording used under Creative Commons Attribution (CC BY). Trimmed, with the volume adjusted.", comment: ""),
+                                             url: r.credit.url))
+                        }
                     }
                     .padding([.leading, .trailing, .bottom])
                 }

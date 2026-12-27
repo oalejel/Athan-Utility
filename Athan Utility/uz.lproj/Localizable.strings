@@ -404,3 +404,12 @@
 "siri_syn_isha_2" = "Isho";
 
 "complication_left_caption" = "qoldi";
+
+"fajr_athan" = "Bomdod azoni";
+"fajr_athan_use" = "Bomdod azonidan foydalanish";
+"fajr_athan_info" = "Bomdod azonida “namoz uyqudan yaxshidir” deb qoʻshiladi. U bomdod vaqtida Athan Utility ochiq boʻlsa yangraydi. Bildirishnomalarda odatiy azon ovozi qoladi.";
+"fajr_athan_match" = "Mening azonimga mos";
+"fajr_athan_short_tone" = "Azon ovozingiz qisqa signal, shuning uchun bomdodda ham shu yangraydi.";
+"fajr_athan_off" = "Oʻchiq";
+"fajr_athan_quba" = "Qubo masjidi";
+"ack_fajr_athan_detail" = "Yozuv Creative Commons Attribution (CC BY) litsenziyasi asosida ishlatilgan. Qisqartirilgan, ovoz balandligi moslangan.";

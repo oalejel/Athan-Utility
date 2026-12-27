@@ -486,3 +486,12 @@
 "siri_syn_isha_2" = "Yatsi";
 
 "complication_left_caption" = "kaldı";
+
+"fajr_athan" = "Sabah Ezanı";
+"fajr_athan_use" = "Sabah Ezanı Kullan";
+"fajr_athan_info" = "Sabah ezanında “namaz uykudan hayırlıdır” da okunur. Sabah vakti girdiğinde Athan Utility açıksa çalar. Bildirimlerde her zamanki ezan sesi kalır.";
+"fajr_athan_match" = "Ezanıma Uygun";
+"fajr_athan_short_tone" = "Ezan sesiniz kısa bir ton olduğu için sabah da o çalar.";
+"fajr_athan_off" = "Kapalı";
+"fajr_athan_quba" = "Kuba Mescidi";
+"ack_fajr_athan_detail" = "Kayıt, Creative Commons Atıf (CC BY) lisansıyla kullanılmıştır. Kısaltılmış, ses düzeyi ayarlanmıştır.";

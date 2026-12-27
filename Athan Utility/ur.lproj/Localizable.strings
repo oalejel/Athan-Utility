@@ -498,3 +498,12 @@
 "siri_syn_isha_2" = "عشا";
 
 "complication_left_caption" = "باقی";
+
+"fajr_athan" = "اذانِ فجر";
+"fajr_athan_use" = "فجر کی اذان استعمال کریں";
+"fajr_athan_info" = "فجر کی اذان میں ”الصلاۃ خیر من النوم“ کا اضافہ ہوتا ہے۔ فجر کے وقت Athan Utility کھلی ہو تو یہ چلتی ہے۔ اطلاعات میں آپ کی عام اذان ہی رہتی ہے۔";
+"fajr_athan_match" = "میری اذان کے مطابق";
+"fajr_athan_short_tone" = "آپ کی اذان کی آواز ایک مختصر ٹون ہے، اس لیے فجر میں بھی وہی چلے گی۔";
+"fajr_athan_off" = "بند";
+"fajr_athan_quba" = "مسجد قباء";
+"ack_fajr_athan_detail" = "یہ ریکارڈنگ Creative Commons Attribution (CC BY) لائسنس کے تحت استعمال ہوئی ہے۔ اسے مختصر کیا گیا اور آواز درست کی گئی ہے۔";

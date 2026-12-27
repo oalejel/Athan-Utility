@@ -155,6 +155,7 @@ struct MacSidebarView: View {
         let m = AthanManager.shared
         guard let updated = m.notificationSettings.copy() as? NotificationSettings else { return }
         updated.silentMode.toggle()
+        if updated.silentMode { NoteSoundPlayer.fadeAndStopAudio() } // an athan already playing
         m.notificationSettings = updated
         m.reloadSettingsAndNotifications()
         silentVersion += 1

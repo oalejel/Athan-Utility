@@ -218,6 +218,11 @@ class NotificationSettings: Codable, NSCopying {
     
     var selectedSound: Sounds
     var settings: [Prayer:AlarmSetting]
+    // Optional so archives from before the Fajr athan still decode. Read them through
+    // usesFajrAthan and chosenFajrAthan (FajrAthan.swift). The recording is stored as a
+    // plain string so a name this build does not know cannot fail the whole decode.
+    var fajrAthanDisabled: Bool? = nil
+    var fajrAthanID: String? = nil
     static let archiveName = "notificationsettings"
 
     /// One switch for "notify me, but don't play the athan". The notification still
@@ -237,9 +242,25 @@ class NotificationSettings: Codable, NSCopying {
         }
     }
 
+    /// Whether this prayer may make a sound. Ask this rather than `athanSoundEnabled` before
+    /// playing or scheduling anything.
+    ///
+    /// Mac: silent mode wins over everything, sunrise included. Sunrise keeps its own flag
+    /// (see above), so without this a sunrise set to sound would still go off.
+    func playsSound(for prayer: Prayer) -> Bool {
+        guard settings[prayer]?.athanSoundEnabled ?? true else { return false }
+        #if targetEnvironment(macCatalyst)
+        return !silentMode
+        #else
+        return true
+        #endif
+    }
+
 
     func copy(with zone: NSZone? = nil) -> Any {
         let copy = NotificationSettings(settings: settings, selectedSound: selectedSound)
+        copy.fajrAthanDisabled = fajrAthanDisabled
+        copy.fajrAthanID = fajrAthanID
         return copy
     }
     

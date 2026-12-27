@@ -44,6 +44,12 @@ struct GeneralSettingView: View {
     @Binding var tempNotificationSettings: NotificationSettings
     @Binding var tempPrayerSettings: PrayerSettings
     @Binding var tempAppearanceSettings: AppearanceSettings
+    /// The Fajr athan row's second line: what will play, or Off.
+    private var fajrAthanSummary: String {
+        guard tempNotificationSettings.usesFajrAthan else { return Strings.fajrAthanOff }
+        return tempNotificationSettings.fajrAthanToPlay?.title ?? tempNotificationSettings.selectedSound.localizedString()
+    }
+
     @State var selectedLatitudeRule = AthanManager.shared.prayerSettings.latitudeRule ?? .middleOfTheNight
     
     // used to trigger transition back
@@ -456,6 +462,35 @@ struct GeneralSettingView: View {
                                             }
                                         })
                                         .buttonStyle(ScalingButtonStyle())
+
+                                        Button(action: {
+                                            withAnimation {
+                                                activeSettingsSection = .FajrAthan
+                                            }
+                                        }, label: {
+                                            HStack {
+                                                VStack(alignment: .leading, spacing: 2) {
+                                                    Text(Strings.fajrAthan)
+                                                        .font(.headline)
+                                                        .bold()
+                                                        .foregroundColor(.white)
+                                                    Text(fajrAthanSummary)
+                                                        .font(.caption)
+                                                        .foregroundColor(Color(.lightText))
+                                                }
+                                                .multilineTextAlignment(.leading)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                                .padding()
+                                                Spacer()
+                                                Image(systemName: "chevron.right")
+                                                    .foregroundColor(.white)
+                                                    .font(Font.headline.weight(.bold))
+                                                    .flipsForRightToLeftLayoutDirection(true)
+                                                    .padding()
+                                            }
+                                        })
+                                        .buttonStyle(ScalingButtonStyle())
+                                        .accessibilityIdentifier("fajr-athan-row")
                                     } // athan sounds group
                                     
                                     Text(Strings.athanSoundDescription)

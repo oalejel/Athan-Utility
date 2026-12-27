@@ -40,7 +40,7 @@
 
 // MARK: - Buttons and tags
 
-"left" = "left"; // 仅用于英语
+"left" = ""; // only for english
 "Done" = "完成";
 
 // MARK: - Settings
@@ -491,3 +491,12 @@
 "siri_syn_isha_2" = "宵礼时间";
 
 "complication_left_caption" = "剩余";
+
+"fajr_athan" = "晨礼宣礼";
+"fajr_athan_use" = "使用晨礼宣礼";
+"fajr_athan_info" = "晨礼宣礼会加念“礼拜胜于睡眠”。晨礼时间到时，如果 Athan Utility 处于打开状态就会播放。通知仍使用你平时的宣礼声音。";
+"fajr_athan_match" = "与我的宣礼匹配";
+"fajr_athan_short_tone" = "你选择的是短提示音，因此晨礼也使用它。";
+"fajr_athan_off" = "关闭";
+"fajr_athan_quba" = "库巴清真寺";
+"ack_fajr_athan_detail" = "录音依据知识共享署名许可（CC BY）使用，经过剪辑并调整了音量。";

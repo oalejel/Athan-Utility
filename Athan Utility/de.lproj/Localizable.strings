@@ -466,3 +466,12 @@
 "siri_syn_isha_2" = "Nachtgebet";
 
 "complication_left_caption" = "übrig";
+
+"fajr_athan" = "Fadschr-Adhan";
+"fajr_athan_use" = "Fadschr-Adhan verwenden";
+"fajr_athan_info" = "Beim Fadschr-Adhan kommt „Das Gebet ist besser als der Schlaf“ hinzu. Er erklingt, wenn Athan Utility zu Fadschr geöffnet ist. Mitteilungen behalten deinen normalen Adhan-Ton.";
+"fajr_athan_match" = "Passend zu meinem Adhan";
+"fajr_athan_short_tone" = "Dein Adhan-Ton ist ein kurzer Ton und gilt deshalb auch für Fadschr.";
+"fajr_athan_off" = "Aus";
+"fajr_athan_quba" = "Quba-Moschee";
+"ack_fajr_athan_detail" = "Aufnahme unter Creative Commons Namensnennung (CC BY). Gekürzt, Lautstärke angepasst.";

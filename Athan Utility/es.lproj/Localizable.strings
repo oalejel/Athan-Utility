@@ -488,3 +488,12 @@
 "siri_syn_isha_2" = "Icha";
 
 "complication_left_caption" = "restante";
+
+"fajr_athan" = "Adhan del Fajr";
+"fajr_athan_use" = "Usar un adhan del Fajr";
+"fajr_athan_info" = "El adhan del Fajr añade «la oración es mejor que el sueño». Suena si Athan Utility está abierta a la hora del Fajr. Las notificaciones mantienen tu sonido habitual.";
+"fajr_athan_match" = "Igual que mi adhan";
+"fajr_athan_short_tone" = "Tu sonido es un tono corto, así que también se usa en el Fajr.";
+"fajr_athan_off" = "No";
+"fajr_athan_quba" = "Mezquita de Quba";
+"ack_fajr_athan_detail" = "Grabación usada con licencia Creative Commons Atribución (CC BY). Recortada y con el volumen ajustado.";

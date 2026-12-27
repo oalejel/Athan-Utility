@@ -463,3 +463,12 @@
 "siri_syn_isha_2" = "Isa";
 
 "complication_left_caption" = "lagi";
+
+"fajr_athan" = "Azan Subuh";
+"fajr_athan_use" = "Gunakan Azan Subuh";
+"fajr_athan_info" = "Azan Subuh menambahkan “salat lebih baik daripada tidur”. Azan ini diputar jika Athan Utility terbuka saat Subuh. Notifikasi tetap memakai suara azan biasa.";
+"fajr_athan_match" = "Sesuai Azan Saya";
+"fajr_athan_short_tone" = "Suara azan Anda berupa nada pendek, jadi Subuh juga memakainya.";
+"fajr_athan_off" = "Mati";
+"fajr_athan_quba" = "Masjid Quba";
+"ack_fajr_athan_detail" = "Rekaman digunakan dengan lisensi Creative Commons Attribution (CC BY). Dipotong dan volumenya disesuaikan.";

@@ -23,7 +23,6 @@ struct AthanPlayView: View, Equatable {
     // the athan carried on playing.
     @ObservedObject private var playback = AthanPlaybackState.shared
     @State var playing = false
-    @State var lastPlayDate = Date().addingTimeInterval(-100)
         
     var body: some View {
         
@@ -48,7 +47,7 @@ struct AthanPlayView: View, Equatable {
             
             // non-nil and not playing (not that it would be getting an update while playing in most circumstances
             
-            let timeSinceLastPlay = Date().timeIntervalSince(lastPlayDate)
+            let timeSinceLastPlay = Date().timeIntervalSince(playback.lastPlayDate)
             if let current = currentPrayer, !playing, timeSinceLastPlay > 60 {
                 // get date for newly begun prayer
                 let date = AthanManager.shared.guaranteedCurrentPrayerTime()
@@ -65,13 +64,29 @@ struct AthanPlayView: View, Equatable {
                     // tree — and this onValueChanged — keeps running in the
                     // background: that's why muting from the sidebar previously had
                     // no effect while the app or menu bar item was active.
-                    guard NotificationSettings.shared.settings[current]?.athanSoundEnabled ?? true else {
-                        lastPlayDate = Date()
+                    let settings = AthanManager.shared.notificationSettings
+                    var allowed = settings.playsSound(for: current)
+                    #if targetEnvironment(macCatalyst)
+                    // The Mac app is always running, so a prayer whose bell is off would
+                    // otherwise still be heard here with no notification to explain it.
+                    if settings.settings[current]?.athanAlertEnabled == false { allowed = false }
+                    #endif
+                    guard allowed else {
+                        playback.lastPlayDate = Date()
                         return
                     }
 
+                    // Before playing, not after: this fires several times as the prayer
+                    // changes, and each pass restarted the athan from the beginning.
+                    playback.lastPlayDate = Date()
+
                     // get duration of audio we start to play
-                    let duration = NoteSoundPlayer.playFullAudio(for: NotificationSettings.shared.selectedSound.rawValue)
+                    let duration: Float
+                    if current == .fajr, let fajrAthan = settings.fajrAthanToPlay {
+                        duration = NoteSoundPlayer.playFajrAthan(fajrAthan)
+                    } else {
+                        duration = NoteSoundPlayer.playFullAudio(for: settings.selectedSound.rawValue)
+                    }
                     
                     // dont display controls for anything for very short beeps
                     if duration < 3 { return }
@@ -80,7 +95,7 @@ struct AthanPlayView: View, Equatable {
                     // then another timer to hide the view after duration
                     Timer.scheduledTimer(withTimeInterval: 0.05, repeats: false) { t1 in
                         playing = true
-                        lastPlayDate = Date()
+                        playback.lastPlayDate = Date()
                         Timer.scheduledTimer(withTimeInterval: TimeInterval(duration), repeats: false) { t2 in
                             playing = false
                             NoteSoundPlayer.fadeAndStopAudio()

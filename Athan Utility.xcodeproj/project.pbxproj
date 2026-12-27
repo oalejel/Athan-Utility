@@ -7,6 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5646351CF13D4C47EF265659 /* FajrAthanSettingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2113BC39F4A140868C563934 /* FajrAthanSettingView.swift */; };
+		3AB0487C47057832057F8AAB /* FajrAthan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 164F5C718C0356CA96CB56F0 /* FajrAthan.swift */; };
+		97864D750EC4356D0D2270E1 /* FajrAthan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 164F5C718C0356CA96CB56F0 /* FajrAthan.swift */; };
+		DE16C11C3AEF13C08CA37999 /* FajrAthan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 164F5C718C0356CA96CB56F0 /* FajrAthan.swift */; };
+		026FA4DB2C4B7E8FD7275AE1 /* FajrAthan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 164F5C718C0356CA96CB56F0 /* FajrAthan.swift */; };
+		E885F5341BF5B2B35B146C43 /* FajrAthan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 164F5C718C0356CA96CB56F0 /* FajrAthan.swift */; };
+		7CD1973B6BC2DCDF5F4ABAEF /* fajr-turkiye.caf in Resources */ = {isa = PBXBuildFile; fileRef = 8A734E50B4E97A1BDEF82E91 /* fajr-turkiye.caf */; };
+		5FA4F0D76FD479A0686DFFBA /* fajr-texas.caf in Resources */ = {isa = PBXBuildFile; fileRef = 73AD66DBB6C584931897968A /* fajr-texas.caf */; };
+		54FE8A73C19DFDC0F4F5E307 /* fajr-quba.caf in Resources */ = {isa = PBXBuildFile; fileRef = 87B583119C5F4D2AFDE9807C /* fajr-quba.caf */; };
+		2312017B6BF97023D05A722B /* fajr-newark.caf in Resources */ = {isa = PBXBuildFile; fileRef = 5DB0EB41519DBC99AB11E739 /* fajr-newark.caf */; };
+		8229E61C031362507ED9B453 /* fajr-malmo.caf in Resources */ = {isa = PBXBuildFile; fileRef = 3085F4D6E95C217DCD30E411 /* fajr-malmo.caf */; };
+		36164166668710D9C4D20455 /* fajr-makkah.caf in Resources */ = {isa = PBXBuildFile; fileRef = 216AAA0A5B5E04088A87F5CA /* fajr-makkah.caf */; };
+		434134799A062E0AABBB90C1 /* fajr-madina.caf in Resources */ = {isa = PBXBuildFile; fileRef = 9111C3BAF30924FA072C323C /* fajr-madina.caf */; };
+		34D49672348E826DD7A88B7E /* fajr-indonesia.caf in Resources */ = {isa = PBXBuildFile; fileRef = CE9BD51629091083B1645450 /* fajr-indonesia.caf */; };
+		72711B94A4BC74510FC03E02 /* fajr-calm.caf in Resources */ = {isa = PBXBuildFile; fileRef = 7152AF815B2DC34198FD9684 /* fajr-calm.caf */; };
+		57DFF11BF02ADE87F74BC817 /* fajr-alaqsa.caf in Resources */ = {isa = PBXBuildFile; fileRef = 7709B25A678C7ECEE2495833 /* fajr-alaqsa.caf */; };
 		007C63F26379F3C30B286049 /* Prayer+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA6F01E256184AA00C2C348 /* Prayer+Extensions.swift */; };
 		04FCF927018EC5F5E2DD0AC9 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D0789A6259C23750047DD00 /* Strings.swift */; };
 		0708FF7BE1468CEB6991D34A /* FajrAlarmSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65381F258627114C6FDB30DA /* FajrAlarmSettings.swift */; };
@@ -358,6 +374,18 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		2113BC39F4A140868C563934 /* FajrAthanSettingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FajrAthanSettingView.swift"; sourceTree = "<group>"; };
+		164F5C718C0356CA96CB56F0 /* FajrAthan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FajrAthan.swift"; sourceTree = "<group>"; };
+		8A734E50B4E97A1BDEF82E91 /* fajr-turkiye.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fajr-turkiye.caf"; sourceTree = "<group>"; };
+		73AD66DBB6C584931897968A /* fajr-texas.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fajr-texas.caf"; sourceTree = "<group>"; };
+		87B583119C5F4D2AFDE9807C /* fajr-quba.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fajr-quba.caf"; sourceTree = "<group>"; };
+		5DB0EB41519DBC99AB11E739 /* fajr-newark.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fajr-newark.caf"; sourceTree = "<group>"; };
+		3085F4D6E95C217DCD30E411 /* fajr-malmo.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fajr-malmo.caf"; sourceTree = "<group>"; };
+		216AAA0A5B5E04088A87F5CA /* fajr-makkah.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fajr-makkah.caf"; sourceTree = "<group>"; };
+		9111C3BAF30924FA072C323C /* fajr-madina.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fajr-madina.caf"; sourceTree = "<group>"; };
+		CE9BD51629091083B1645450 /* fajr-indonesia.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fajr-indonesia.caf"; sourceTree = "<group>"; };
+		7152AF815B2DC34198FD9684 /* fajr-calm.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fajr-calm.caf"; sourceTree = "<group>"; };
+		7709B25A678C7ECEE2495833 /* fajr-alaqsa.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fajr-alaqsa.caf"; sourceTree = "<group>"; };
 		07B240CFD64A378F61AF6925 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Athan_Widget.strings; sourceTree = "<group>"; };
 		CC26BCDCCC2859C0A4B88E68 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Intents.strings; sourceTree = "<group>"; };
 		E83AD82ABE05B6BFEFE641BB /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
@@ -728,6 +756,7 @@
 				3DC65E292597EDD000481FD9 /* GeneralSettingView.swift */,
 				3D07894B25998D8E0047DD00 /* CalculationMethodView.swift */,
 				3D13E8A4257759FA0041F1AC /* SoundSettingView.swift */,
+				2113BC39F4A140868C563934 /* FajrAthanSettingView.swift */,
 				3D13E898257757100041F1AC /* PrayerSettingsView.swift */,
 				3D078979259A6E5E0047DD00 /* ColorsView.swift */,
 				3D0789722599B8C50047DD00 /* NameOverridesView.swift */,
@@ -946,6 +975,7 @@
 			children = (
 				3DA6F01225617BBE00C2C348 /* NotificationsManager.swift */,
 				3D8CE83A256965F0006D6E46 /* SettingsModels.swift */,
+				164F5C718C0356CA96CB56F0 /* FajrAthan.swift */,
 			);
 			name = "Settings Managers";
 			sourceTree = "<group>";
@@ -1014,6 +1044,16 @@
 				3D65A9492BBDFE7500490FA5 /* al-qatami-30.caf */,
 				3D65A9452BBDFE7000490FA5 /* al-qatami-preview.caf */,
 				3D65A9442BBDFE6F00490FA5 /* al-qatami.caf */,
+				8A734E50B4E97A1BDEF82E91 /* fajr-turkiye.caf */,
+				73AD66DBB6C584931897968A /* fajr-texas.caf */,
+				87B583119C5F4D2AFDE9807C /* fajr-quba.caf */,
+				5DB0EB41519DBC99AB11E739 /* fajr-newark.caf */,
+				3085F4D6E95C217DCD30E411 /* fajr-malmo.caf */,
+				216AAA0A5B5E04088A87F5CA /* fajr-makkah.caf */,
+				9111C3BAF30924FA072C323C /* fajr-madina.caf */,
+				CE9BD51629091083B1645450 /* fajr-indonesia.caf */,
+				7152AF815B2DC34198FD9684 /* fajr-calm.caf */,
+				7709B25A678C7ECEE2495833 /* fajr-alaqsa.caf */,
 				3D65A9462BBDFE7100490FA5 /* zakariya-30.caf */,
 				3D65A9482BBDFE7400490FA5 /* zakariya-preview.caf */,
 				3D65A9472BBDFE7400490FA5 /* zakariya.caf */,
@@ -1426,6 +1466,16 @@
 				3D73FC632284DC720092A83C /* AppIntentVocabulary.plist in Resources */,
 				3DD7C1782ADFA5C900A6CDC0 /* alaqsa-2.caf in Resources */,
 				3D65A94A2BBDFE7500490FA5 /* al-qatami.caf in Resources */,
+				7CD1973B6BC2DCDF5F4ABAEF /* fajr-turkiye.caf in Resources */,
+				5FA4F0D76FD479A0686DFFBA /* fajr-texas.caf in Resources */,
+				54FE8A73C19DFDC0F4F5E307 /* fajr-quba.caf in Resources */,
+				2312017B6BF97023D05A722B /* fajr-newark.caf in Resources */,
+				8229E61C031362507ED9B453 /* fajr-malmo.caf in Resources */,
+				36164166668710D9C4D20455 /* fajr-makkah.caf in Resources */,
+				434134799A062E0AABBB90C1 /* fajr-madina.caf in Resources */,
+				34D49672348E826DD7A88B7E /* fajr-indonesia.caf in Resources */,
+				72711B94A4BC74510FC03E02 /* fajr-calm.caf in Resources */,
+				57DFF11BF02ADE87F74BC817 /* fajr-alaqsa.caf in Resources */,
 				3DD7C1562ADFA59E00A6CDC0 /* abdulghaffar-preview.caf in Resources */,
 				3DD7C1502ADFA57D00A6CDC0 /* abdulbaset-30.caf in Resources */,
 				3DD7C1702ADFA5C900A6CDC0 /* madina-30.caf in Resources */,
@@ -1514,6 +1564,7 @@
 				3DB9EE51259D026E00601E1E /* CalendarView.swift in Sources */,
 				3D1E50E2256D667D003E2E34 /* QiblaPointerView.swift in Sources */,
 				3D8CE83B256965F0006D6E46 /* SettingsModels.swift in Sources */,
+				E885F5341BF5B2B35B146C43 /* FajrAthan.swift in Sources */,
 				3DC65DC12597AA6600481FD9 /* TrackableScrollView.swift in Sources */,
 				3D0789A7259C23760047DD00 /* Strings.swift in Sources */,
 				3D73EC3525717EB80010C47D /* PrayerSymbol.swift in Sources */,
@@ -1549,6 +1600,7 @@
 				3D727FC62BCF0291003D40A2 /* UpdatingTextView.swift in Sources */,
 				3D73FC6B2284EE1C0092A83C /* Settings.swift in Sources */,
 				3D13E8A5257759FA0041F1AC /* SoundSettingView.swift in Sources */,
+				5646351CF13D4C47EF265659 /* FajrAthanSettingView.swift in Sources */,
 				3D727FC82BCF0417003D40A2 /* ActivityIndicator.swift in Sources */,
 				3D0789C6259C5DAB0047DD00 /* PrivacyInfoView.swift in Sources */,
 				3D33FB9029C9E2B600F9CDD9 /* CalendarExport.swift in Sources */,
@@ -1629,6 +1681,7 @@
 				3DDE2E192F4579A10099BBE9 /* TertiaryAthanWidget.swift in Sources */,
 				3D73EC3B25717ED20010C47D /* PrayerSymbol.swift in Sources */,
 				3D73EBF1257027230010C47D /* SettingsModels.swift in Sources */,
+				026FA4DB2C4B7E8FD7275AE1 /* FajrAthan.swift in Sources */,
 				C5159509157C2F3C4D3977D5 /* FajrAlarmManager.swift in Sources */,
 				82FEE863380B5BFCF07A798B /* FajrAlarmSettings.swift in Sources */,
 				AC940FC50E440C6EACD7A1C2 /* NewFeaturesAnnouncement.swift in Sources */,
@@ -1646,6 +1699,7 @@
 				3DE704C82ADC98C3000A470D /* GetXIntentHandler.swift in Sources */,
 				3D93EA0A2182C447002019B7 /* IntentHandler.swift in Sources */,
 				3D73EBF7257027290010C47D /* SettingsModels.swift in Sources */,
+				DE16C11C3AEF13C08CA37999 /* FajrAthan.swift in Sources */,
 				3D73FC6C2285C3380092A83C /* Settings.swift in Sources */,
 				3D73EC122570DAB80010C47D /* AthanManager.swift in Sources */,
 				3D0789A8259C23760047DD00 /* Strings.swift in Sources */,
@@ -1690,6 +1744,7 @@
 				9543B22D38BD48FCD63E5D98 /* ComplicationController.swift in Sources */,
 				04FCF927018EC5F5E2DD0AC9 /* Strings.swift in Sources */,
 				4720ACF8A93CE2DB14596D71 /* SettingsModels.swift in Sources */,
+				97864D750EC4356D0D2270E1 /* FajrAthan.swift in Sources */,
 				C013A1D007944FA2D2B4F38A /* Athan_UtilityApp.swift in Sources */,
 				E4497F14C9BF921045926568 /* AthanManager.swift in Sources */,
 				9241BDE9119B3F6F927C9A2A /* NotificationView.swift in Sources */,
@@ -1718,6 +1773,7 @@
 			files = (
 				9FA5893ED2D594711D7ACF43 /* AthanComplication.swift in Sources */,
 				3F5CFB1207FB4F46393DBCA7 /* SettingsModels.swift in Sources */,
+				3AB0487C47057832057F8AAB /* FajrAthan.swift in Sources */,
 				007C63F26379F3C30B286049 /* Prayer+Extensions.swift in Sources */,
 				D4A8CF84384C1F66072AC681 /* Strings.swift in Sources */,
 				9D27945A9AF32701B505DD57 /* HijriSettings.swift in Sources */,
@@ -1952,7 +2008,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -2013,7 +2069,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -2050,7 +2106,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				INFOPLIST_FILE = "Athan Utility/Info.plist";
@@ -2088,7 +2144,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				INFOPLIST_FILE = "Athan Utility/Info.plist";
@@ -2129,7 +2185,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = "Athan Widget/Info.plist";
@@ -2170,7 +2226,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = "Athan Widget/Info.plist";
@@ -2206,7 +2262,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2237,7 +2293,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2267,7 +2323,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = AthanSiriIntents/Info.plist;
@@ -2303,7 +2359,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = AthanSiriIntents/Info.plist;
@@ -2404,7 +2460,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_ASSET_PATHS = "\"Athan Watch Extension/Preview Content\"";
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				ENABLE_PREVIEWS = YES;
@@ -2449,7 +2505,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_ASSET_PATHS = "\"Athan Watch Extension/Preview Content\"";
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				ENABLE_PREVIEWS = YES;
@@ -2479,7 +2535,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "Athan Watch Widget/Athan Watch Widget.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = "Athan Watch Widget/Info.plist";
@@ -2506,7 +2562,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "Athan Watch Widget/Athan Watch Widget.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = "Athan Watch Widget/Info.plist";
@@ -2533,7 +2589,7 @@
 				CODE_SIGNING_ALLOWED = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = AthanMenuBarHelper/Info.plist;
@@ -2562,7 +2618,7 @@
 				CODE_SIGNING_ALLOWED = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 41;
+				CURRENT_PROJECT_VERSION = 42;
 				DEVELOPMENT_TEAM = DL7989H5XT;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = AthanMenuBarHelper/Info.plist;

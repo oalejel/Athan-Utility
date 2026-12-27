@@ -489,3 +489,12 @@
 "siri_syn_isha_2" = "Ichaa";
 
 "complication_left_caption" = "restant";
+
+"fajr_athan" = "Adhan du Fajr";
+"fajr_athan_use" = "Utiliser un adhan du Fajr";
+"fajr_athan_info" = "L’adhan du Fajr ajoute « la prière est meilleure que le sommeil ». Il retentit si Athan Utility est ouvert à l’heure du Fajr. Les notifications gardent votre son habituel.";
+"fajr_athan_match" = "Assorti à mon adhan";
+"fajr_athan_short_tone" = "Votre son est une tonalité courte, elle sert donc aussi pour le Fajr.";
+"fajr_athan_off" = "Désactivé";
+"fajr_athan_quba" = "Mosquée de Quba";
+"ack_fajr_athan_detail" = "Enregistrement utilisé sous licence Creative Commons Attribution (CC BY). Raccourci, volume ajusté.";

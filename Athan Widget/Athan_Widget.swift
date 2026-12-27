@@ -25,19 +25,15 @@ struct SmallWidget: View {
                 
                 Spacer()
                 HStack(spacing: 0) {
-                    Text(entry.nextPrayerDate, style: .relative)
+                    // One text, so that where the words are long (Russian, Uzbek) it all
+                    // shrinks together instead of wrapping and losing its end.
+                    (Text(entry.nextPrayerDate, style: .relative) + Text(Strings.left.isEmpty ? "" : " \(Strings.left)"))
                         .foregroundColor(.init(UIColor.lightText))
                         .fontWeight(.bold)
                         .font(.system(size: 12))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                         .multilineTextAlignment(.trailing)
-                    
-                    if Strings.left != "" {
-                        Text(" \(Strings.left)")
-                            .foregroundColor(.init(UIColor.lightText))
-                            .fontWeight(.bold)
-                            .font(.system(size: 12))
-                            .multilineTextAlignment(.trailing)
-                    }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
@@ -419,7 +415,7 @@ struct AccessoryInlineWidget: View {
     
     var body: some View {
         Text(entry.currentPrayer.next().localizedOrCustomString())
-        + Text(" at ")
+        + Text(verbatim: Locale.preferredLanguages.first?.hasPrefix("en") == true ? " at " : " ")
         + Text(entry.nextPrayerDate, style: .time)
     }
 }
@@ -453,6 +449,7 @@ struct AccessoryRectangularWidget: View {
                     .fontWeight(.bold)
                     .fixedSize(horizontal: false, vertical: true)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                     .multilineTextAlignment(.trailing)
                 Text(" ")
                 Text(entry.nextPrayerDate, style: .time)
@@ -464,13 +461,15 @@ struct AccessoryRectangularWidget: View {
             }
             
             HStack(spacing: 0) {
-                Text(entry.nextPrayerDate, style: .relative)
+                (Text(entry.nextPrayerDate, style: .relative)
                     .foregroundColor(.init(UIColor.lightText))
                     .bold()
                 + Text(" \(Strings.left)")
                     .foregroundColor(.init(UIColor.lightText))
-                    .bold()
-                Spacer()
+                    .bold())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                Spacer(minLength: 0)
             }
         }
         

@@ -152,7 +152,7 @@ class NotificationsManager {
                         
                         // schedule a normal if settings allow
                         if setting.athanAlertEnabled { // note: will always have athan alert enabled if reminder enabled
-                            if setting.athanSoundEnabled, let noteSoundFilename = noteSoundFilename {
+                            if noteSettings.playsSound(for: p), let noteSoundFilename = noteSoundFilename {
                                 var soundFileWithSuffix = noteSoundFilename
                                 if setting.playExtendedSound == true {
                                     soundFileWithSuffix += "-30.caf"
@@ -205,7 +205,13 @@ class NotificationsManager {
                         }
                         
                         // if user would ALSO like to get notified 15 minutes prior
-                        if setting.reminderAlertEnabled {
+                        var wantsReminder = setting.reminderAlertEnabled
+                        #if targetEnvironment(macCatalyst)
+                        // The Mac bells only switch the athan alert, and a prayer whose bell is
+                        // off should send nothing. (On iOS, Settings turns both off together.)
+                        if !setting.athanAlertEnabled { wantsReminder = false }
+                        #endif
+                        if wantsReminder {
                             // adding a reminder for 15 minutes before the actual prayer time
                             
                             // if the offset is too large, then default to 15 minutes
@@ -233,7 +239,7 @@ class NotificationsManager {
                             // Standard tone for the reminder. On Mac, a prayer whose athan is off (Silent mode)
                             // keeps its reminder silent too.
                             #if targetEnvironment(macCatalyst)
-                            preNoteContent.sound = setting.athanSoundEnabled ? .default : nil
+                            preNoteContent.sound = noteSettings.playsSound(for: p) ? .default : nil
                             #else
                             preNoteContent.sound = .default
                             #endif

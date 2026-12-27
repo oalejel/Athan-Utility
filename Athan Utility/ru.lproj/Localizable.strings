@@ -404,3 +404,12 @@
 "siri_syn_isha_2" = "Ишаа";
 
 "complication_left_caption" = "осталось";
+
+"fajr_athan" = "Азан на Фаджр";
+"fajr_athan_use" = "Особый азан на Фаджр";
+"fajr_athan_info" = "В азане на Фаджр добавляют «намаз лучше сна». Он звучит, если во время Фаджра открыто приложение Athan Utility. В уведомлениях остаётся обычный звук азана.";
+"fajr_athan_match" = "Как мой азан";
+"fajr_athan_short_tone" = "У вас выбран короткий сигнал, поэтому он звучит и на Фаджр.";
+"fajr_athan_off" = "Выкл.";
+"fajr_athan_quba" = "Мечеть Куба";
+"ack_fajr_athan_detail" = "Запись используется по лицензии Creative Commons Attribution (CC BY). Обрезана, громкость изменена.";

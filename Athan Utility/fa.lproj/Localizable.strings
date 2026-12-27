@@ -463,3 +463,12 @@
 "siri_syn_isha_2" = "نماز عشا";
 
 "complication_left_caption" = "مانده";
+
+"fajr_athan" = "اذان صبح";
+"fajr_athan_use" = "استفاده از اذان صبح";
+"fajr_athan_info" = "در اذان صبح «الصلاة خیر من النوم» افزوده می‌شود. وقتی Athan Utility هنگام صبح باز باشد پخش می‌شود. اعلان‌ها همان صدای اذان همیشگی را دارند.";
+"fajr_athan_match" = "هماهنگ با اذان من";
+"fajr_athan_short_tone" = "صدای اذان شما یک زنگ کوتاه است، پس برای صبح هم همان پخش می‌شود.";
+"fajr_athan_off" = "خاموش";
+"fajr_athan_quba" = "مسجد قبا";
+"ack_fajr_athan_detail" = "این ضبط با مجوز Creative Commons Attribution (CC BY) استفاده شده است. کوتاه شده و بلندی صدای آن تنظیم شده است.";

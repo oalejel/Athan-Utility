@@ -404,3 +404,12 @@
 "siri_syn_isha_2" = "इशा की नमाज़";
 
 "complication_left_caption" = "बाकी";
+
+"fajr_athan" = "फ़ज्र की अज़ान";
+"fajr_athan_use" = "फ़ज्र की अज़ान चलाएँ";
+"fajr_athan_info" = "फ़ज्र की अज़ान में “अस्सलातु ख़ैरुम मिनन नौम” भी कहा जाता है। फ़ज्र के वक़्त Athan Utility खुला हो तो यह चलती है। नोटिफ़िकेशन में आपकी आम अज़ान ही रहती है।";
+"fajr_athan_match" = "मेरी अज़ान जैसी";
+"fajr_athan_short_tone" = "आपकी अज़ान की आवाज़ एक छोटी टोन है, इसलिए फ़ज्र में भी वही चलेगी।";
+"fajr_athan_off" = "बंद";
+"fajr_athan_quba" = "मस्जिद क़ुबा";
+"ack_fajr_athan_detail" = "यह रिकॉर्डिंग Creative Commons Attribution (CC BY) लाइसेंस के तहत है। इसे छोटा किया गया है और आवाज़ ठीक की गई है।";

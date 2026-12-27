@@ -511,3 +511,12 @@
 "siri_syn_maghrib_2" = "Sunset";
 "siri_syn_isha_1" = "Esha";
 "siri_syn_isha_2" = "Ishaa";
+
+"fajr_athan" = "Fajr Athan";
+"fajr_athan_use" = "Use a Fajr Athan";
+"fajr_athan_info" = "The Fajr athan adds “prayer is better than sleep.” It plays when Athan Utility is open at Fajr. Notifications keep your regular athan sound.";
+"fajr_athan_match" = "Match My Athan";
+"fajr_athan_short_tone" = "Your athan sound is a short tone, so Fajr uses it too.";
+"fajr_athan_off" = "Off";
+"fajr_athan_quba" = "Quba Mosque";
+"ack_fajr_athan_detail" = "Recording used under Creative Commons Attribution (CC BY). Trimmed, with the volume adjusted.";

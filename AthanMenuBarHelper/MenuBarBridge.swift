@@ -314,6 +314,7 @@ final class MenuBarController: NSObject, MenuBarActionDelegate {
         let m = AthanManager.shared
         guard let updated = m.notificationSettings.copy() as? NotificationSettings else { return }
         updated.silentMode = silent
+        if silent { NoteSoundPlayer.fadeAndStopAudio() } // an athan already playing
         m.notificationSettings = updated       // didSet archives
         m.reloadSettingsAndNotifications()      // reschedule with the new sound
         pushSnapshot()

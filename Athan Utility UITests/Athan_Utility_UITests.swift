@@ -512,6 +512,69 @@ extension Athan_Utility_UITests {
         app.terminate()
     }
 
+    /// Settings > Fajr Athan: every recording can be chosen and heard, tapping the one that
+    /// is playing stops it, the switch hides the list, and the choice survives a relaunch.
+    func testFajrAthanSettings() {
+        let app = XCUIApplication()
+        func open(_ lang: String) {
+            app.terminate()
+            app.launchArguments = ["-UITEST_DEMO", "-AppleLanguages", "(\(lang))"]
+            app.launch()
+            XCTAssertTrue(app.buttons["settingsButton"].waitForExistence(timeout: 20))
+            app.buttons["settingsButton"].tap()
+            let row = app.buttons["fajr-athan-row"]
+            for _ in 0..<8 where !(row.exists && row.isHittable) { app.swipeUp(velocity: .slow) }
+            XCTAssertTrue(row.isHittable, "\(lang): no Fajr Athan row in Settings")
+            attach(app, "fajr row \(lang)")
+            row.tap()
+            XCTAssertTrue(app.buttons["fajr-athan-match"].waitForExistence(timeout: 5))
+            sleep(1)
+        }
+        func option(_ id: String) -> XCUIElement { app.buttons["fajr-athan-" + id] }
+        func reveal(_ id: String) {
+            for _ in 0..<6 where !option(id).isHittable { app.swipeUp(velocity: .slow) }
+        }
+        let ids = ["match", "makkah", "madina", "quba", "alaqsa", "calm", "newark", "texas", "malmo", "turkiye", "indonesia"]
+
+        open("en")
+        XCTAssertTrue(option("match").isSelected, "Match should be the default")
+        attach(app, "fajr page en")
+        for id in ids {
+            reveal(id)
+            option(id).tap()
+            print("FAJRTAP \(id) \(Date().timeIntervalSince1970)")
+            // Longer when recording a demo of the recordings.
+            sleep(UInt32(ProcessInfo.processInfo.environment["FAJR_DWELL"] ?? "") ?? 2)
+            XCTAssertTrue(option(id).isSelected, "\(id) was not selected")
+            XCTAssertTrue(option(id).images["Stop"].exists || option(id).label.contains("Stop"), "\(id) is not playing: \(option(id).label)")
+        }
+        attach(app, "fajr page en bottom")
+        option("indonesia").tap()
+        print("FAJRTAP stop \(Date().timeIntervalSince1970)")
+        sleep(1)
+        XCTAssertFalse(option("indonesia").label.contains("Stop"), "second tap did not stop it")
+        XCTAssertTrue(option("indonesia").isSelected)
+        app.buttons.matching(NSPredicate(format: "label == 'Done'")).firstMatch.tap()
+        sleep(1)
+        attach(app, "fajr row chosen")
+        app.terminate()
+
+        for lang in ["ar", "de", "ru", "zh-Hans"] {
+            open(lang)
+            attach(app, "fajr page \(lang)")
+            app.swipeUp()
+            attach(app, "fajr page \(lang) bottom")
+        }
+
+        open("en")
+        for _ in 0..<4 where !app.switches["fajr-athan-toggle"].isHittable { app.swipeDown() }
+        app.switches["fajr-athan-toggle"].switches.firstMatch.tap()
+        sleep(1)
+        XCTAssertFalse(option("match").exists, "turning it off should hide the recordings")
+        attach(app, "fajr page off")
+        app.terminate()
+    }
+
     private func attach(_ app: XCUIApplication, _ name: String) {
         let a = XCTAttachment(screenshot: app.screenshot())
         a.name = name

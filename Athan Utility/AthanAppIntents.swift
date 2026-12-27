@@ -141,22 +141,32 @@ enum AthanSiriSupport {
 struct PrayerAnswerView: View {
     let answer: AthanSiriSupport.Answer
 
+    /// "New York" from "New York, NY": the card is narrow, and the city is enough.
+    private var city: String {
+        let name = AthanManager.shared.locationSettings.locationName
+        let first = name.split(whereSeparator: { ",،、，".contains($0) }).first.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
+        return first.contains(where: \.isLetter) ? first : name
+    }
+
     var body: some View {
-        HStack(spacing: 14) {
+        // Lined up on the first line, so a city that wraps grows downwards and leaves the
+        // prayer's name level with its time.
+        HStack(alignment: .firstTextBaseline, spacing: 14) {
             Image(systemName: answer.prayer.sfSymbolName())
                 .font(.title2)
                 .foregroundColor(.accentColor)
                 .frame(width: 34)
             VStack(alignment: .leading, spacing: 2) {
                 Text(answer.prayer.localizedOrCustomString()).font(.headline)
-                if !AthanManager.shared.locationSettings.locationName.isEmpty {
-                    Text(AthanManager.shared.locationSettings.locationName)
-                        .font(.footnote).foregroundColor(.secondary).lineLimit(1)
+                if !city.isEmpty {
+                    Text(city)
+                        .font(.footnote).foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 2) {
-                Text(answer.date, style: .time).font(.title2.weight(.semibold))
+                Text(answer.date, style: .time).font(.title2.weight(.semibold)).lineLimit(1)
                 Text(answer.date, style: .relative)
                     .font(.footnote).foregroundColor(.secondary)
                     .multilineTextAlignment(.trailing)
